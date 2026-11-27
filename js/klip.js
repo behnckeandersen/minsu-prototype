@@ -77,7 +77,7 @@
     var dato = d.idag.split("-");
     $("klip-dato").textContent = "Status " + Number(dato[2]) + ". " + MDR_LANG[Number(dato[1]) - 1] + " " + dato[0];
     var brugtIalt = d.klip.brugt || 0;
-    $("klip-status").textContent = "Du har " + klip(RAMME - brugtIalt) + " tilbage";
+    $("klip-status").textContent = "Du har " + klip(RAMME - brugtIalt) + " tilbage i dag";
     var nu = d.klip.forloeb.filter(function (b) { return b.slags === "uddannelse"; })[0];
     if (!nu) { $("klip-status-tekst").textContent = "Du har " + RAMME + " klip i alt."; return; }
     var u = katalog[nu.uddannelseId];
@@ -95,8 +95,8 @@
   // Resultatet af det forløb, man afprøver
   function tegnStatus(res) {
     $("forloeb-status").textContent = res.mangler > 0
-      ? "Med dette forløb mangler du " + klip(res.mangler) + "."
-      : "Med dette forløb har du " + klip(res.tilbage) + " tilbage.";
+      ? "Dette forløb kræver " + klip(res.mangler) + " mere, end du har."
+      : "Efter dette forløb har du " + klip(res.tilbage) + " tilbage.";
   }
 
   // ---------- Muligheder ----------
@@ -260,7 +260,7 @@
     });
 
     // Klip tilbage: altid sidst, også når der mangler klip
-    var titelRest = res.tilbage ? "Klip tilbage" : "Tilføj mere til dit forløb";
+    var titelRest = res.tilbage ? "Klip tilbage efter forløbet" : "Tilføj mere til dit forløb";
     var gr = gruppe("rest", "forloeb-rest", titelRest, res.tilbage ? klip(res.tilbage) : "Ingen klip tilbage", "plus");
     udfyldRest(gr.indhold);
     if (res.tilbage) {
@@ -270,7 +270,7 @@
     }
     ul.appendChild(gr.li);
 
-    if (res.tilbage) forklaring.tilbage = { cls: "klip klip-tilbage", tekst: "Klip tilbage" };
+    if (res.tilbage) forklaring.tilbage = { cls: "klip klip-tilbage", tekst: "Klip tilbage efter forløbet" };
     if (res.mangler) forklaring.mangler = { cls: "klip klip-mangler", tekst: "Ikke dækket af dine klip" };
     var liste = $("klip-forklaring");
     liste.innerHTML = "";

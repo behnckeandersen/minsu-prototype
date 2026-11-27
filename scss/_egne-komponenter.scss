@@ -136,7 +136,8 @@ $klip-kant: #A9B8C4;
 @each $nr, $farve in $klip-farver {
     .klip-farve-#{$nr} { background-color: $farve; }
     .klip-farve-#{$nr}.klip-afventer {
-        background: repeating-linear-gradient(45deg, $farve 0 3px, rgba($farve, 0.45) 3px 6px);
+        background: repeating-linear-gradient(45deg, rgba($farve, 0.3) 0 3px, rgba($farve, 0.12) 3px 6px), #fff;
+        box-shadow: inset 0 0 0 1px rgba($farve, 0.6);
     }
     .klods.klods-farve-#{$nr} { border-left-color: $farve; }
     .klip-farve-#{$nr}.klip-planlagt { background-color: rgba($farve, 0.4); }
@@ -478,8 +479,9 @@ ul.forloeb { list-style: none; > li::before { content: none !important; } }
 // Afventer: lysere striber, så teksten kan læses
 @each $nr, $farve in $klip-farver {
     .klip-felter-stor .klip-farve-#{$nr}.klip-afventer {
-        background: repeating-linear-gradient(45deg, rgba($farve, 0.35) 0 4px, rgba($farve, 0.18) 4px 8px);
-        box-shadow: inset 0 0 0 2px $farve;
+        // Svag skravering på lys bund, så månedsteksten kan læses
+        background: repeating-linear-gradient(45deg, rgba($farve, 0.16) 0 5px, rgba($farve, 0.08) 5px 10px), #fff;
+        box-shadow: inset 0 0 0 1px rgba($farve, 0.6);
     }
 }
 
