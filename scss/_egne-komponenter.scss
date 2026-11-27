@@ -948,68 +948,51 @@ a.forside-kort {
 }
 
 // ------------------------------------------------------------
-// Forsidens personlige overblik (dashboard, version 3: året som tidslinje)
+// Forsidens personlige overblik (version 2): ét fokuskort + en liste
 // ------------------------------------------------------------
-.dash { display: grid; gap: func.units(4); }
-.dash-ansoegning p:last-child { margin-bottom: 0; }
-.dash-aar {
-    background: #fff;
-    border: func.border('very-low-contrast');
+.fokus {
+    background: su.$su-blaa;
+    color: #fff;
     border-radius: func.border-radius('medium');
     padding: func.units(5);
-    &.dash-aar-advar { border-left: 6px solid su.$su-orange; }
+    &.fokus-advar { background: su.$su-orange-darker; }
+    a { color: #fff; }
+    a:focus { outline-color: #fff; }
 }
-.dash-titel { margin: 0; font-size: 1.6rem; font-weight: 400; color: func.color('gray-600'); }
-.dash-aar-hoved { margin: func.units(1) 0 0; font-size: 2.2rem; font-weight: 700; line-height: 1.25; color: su.$su-blaa; max-width: none;
-    @include mixins.media-breakpoint-up(md) { font-size: 2.6rem; } }
-.aar-graf {
-    --graense: 50%;
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 4px;
-    margin-top: func.units(5);
-    @include mixins.media-breakpoint-up(md) { gap: 8px; }
+.fokus-sub { margin: 0; color: #D4DCE2; font-size: 1.5rem; }
+.fokus-advar .fokus-sub { color: #F6E3D6; }
+.fokus-titel { margin: func.units(1) 0 0; color: #fff; font-size: 2.4rem; line-height: 1.2;
+    @include mixins.media-breakpoint-up(md) { font-size: 3.2rem; } }
+.fokus-tekst { margin: func.units(3) 0 0; color: #fff; max-width: 60ch; }
+.fokus-note { margin: func.units(2) 0 0; font-size: 1.4rem; color: #F6E3D6; }
+.fokus-link { margin: func.units(4) 0 0; font-weight: 600; }
+.fokus-bar { height: 14px; border-radius: 7px; background: rgba(#fff, 0.3); overflow: hidden; margin-top: func.units(4);
+    i { display: block; height: 100%; background: #F5C400; border-radius: 7px; } }
+ol.fokus-trin {
+    list-style: none; margin: func.units(4) 0 0; padding: 0;
+    > li { position: relative; margin: 0; padding: 0 0 func.units(3) 28px; color: #fff;
+        &::before { content: none !important; }
+        > span[aria-hidden] { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #D4DCE2; }
+        &.ok > span[aria-hidden] { background: #7FD19B; border-color: #7FD19B; }
+        &.nu { font-weight: 700; }
+        &.nu > span[aria-hidden] { background: #fff; border-color: #fff; box-shadow: 0 0 0 4px rgba(#fff, 0.3); }
+        &:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 22px; bottom: 0; width: 2px; background: rgba(#fff, 0.35); }
+    }
 }
-.aar-m { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.aar-stolpe { height: 110px; width: 100%; display: flex; align-items: flex-end; justify-content: center;
-    @include mixins.media-breakpoint-up(md) { height: 150px; }
-    i { display: block; width: 72%; max-width: 28px; background: #9FB3C4; border-radius: 2px 2px 0 0; }
+ul.overblik-liste {
+    list-style: none; margin: func.units(4) 0 0; padding: 0;
+    border-top: 1px solid #D4DCE2;
+    > li { margin: 0; padding: 0; border-bottom: 1px solid #D4DCE2; &::before { content: none !important; } }
 }
-.aar-su .aar-stolpe i { background: su.$su-blaa; }
-.aar-strib { height: 6px; width: 100%; border-radius: 3px; background: #EEF0F2; }
-.aar-su .aar-strib { background: $ans-groen; }
-.aar-senere .aar-strib { opacity: 0.4; }
-.aar-m span { font-size: 1.2rem; line-height: 1.4; color: #3F4A54; padding: 0 3px; border-radius: 2px; }
-.aar-nu span { font-weight: 700; color: #1a1a1a; background: #FFF1C2; }
-// Grænsen ligger over stolperne, målt fra stolpernes bund
-.aar-graense {
-    position: absolute;
-    left: 0; right: 0;
-    bottom: calc(6px + 4px + 1.2rem * 1.4 + 4px + (110px * var(--graense) / 100%));
-    border-top: 2px dashed su.$su-orange;
-    pointer-events: none;
-    @include mixins.media-breakpoint-up(md) { bottom: calc(6px + 4px + 1.2rem * 1.4 + 4px + (150px * var(--graense) / 100%)); }
-}
-ul.aar-forklaring {
-    list-style: none; margin: func.units(3) 0 0; padding: 0;
-    display: flex; flex-wrap: wrap; gap: func.units(2) func.units(4);
-    font-size: 1.3rem; color: #3F4A54;
-    > li { margin: 0; padding: 0; display: flex; align-items: center; gap: 6px; &::before { content: none !important; } }
-    i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
-    .aar-f-su { background: $ans-groen; }
-    .aar-f-ind { background: su.$su-blaa; }
-    .aar-f-graense { height: 0; width: 16px; border-top: 2px dashed su.$su-orange; border-radius: 0; }
-}
-.dash-aar-tekst { margin: func.units(3) 0 0; }
-.dash-duo { display: grid; grid-template-columns: 1fr 1fr; gap: func.units(4);
-    .card { height: 100%; }
-    .card-heading { margin-top: 0; font-size: 2.2rem; }
-}
-.dash-udbetaling { background: #fff; }
-.dash-hvorfor { margin: 0; font-size: 1.4rem; color: #3F4A54; padding-top: func.units(3); border-top: 1px dashed #C5D1DB; }
+.ol-raekke { display: flex; align-items: center; gap: func.units(3); padding: func.units(3) func.units(2); color: #1a1a1a; text-decoration: none; }
+a.ol-raekke { &:hover { background: #F2F5F8; } &:hover .ol-titel { text-decoration: underline; } }
+.ol-tekst { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.ol-titel { font-weight: 600; }
+.ol-lille { font-size: 1.4rem; color: #3F4A54; }
+.ol-vaerdi { font-weight: 700; color: su.$su-blaa; text-align: right; }
+.ol-pil { color: su.$su-blaa; font-size: 2.4rem; line-height: 1; }
+.dash-hvorfor { margin: func.units(4) 0 0; font-size: 1.4rem; color: #3F4A54; padding-top: func.units(3); border-top: 1px dashed #C5D1DB; }
 @include mixins.media-breakpoint-up(lg) {
-    .dash { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
-    .dash-ansoegning, .dash-hvorfor { grid-column: 1 / -1; }
-    .dash-duo { grid-template-columns: 1fr; }
+    .fokus-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: func.units(7); align-items: start; }
+    ul.overblik-liste { margin-top: 0; }
 }
