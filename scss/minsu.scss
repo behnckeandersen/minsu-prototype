@@ -13,6 +13,9 @@
     $theme-color-link-focus:    su.$su-blaa
 );
 
+// Hjemmelavede komponenter i FDS-stil.
+@use 'egne-komponenter';
+
 // Eneste afvigelse fra FDS' standard: overskrifter i su.dk's blå, som på su.dk.
 h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
     color: su.$su-blaa;

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>minSU (prototype)</title>
+  <title>Forside – minSU (prototype)</title>
   <link rel="stylesheet" href="css/minsu.css">
 </head>
 <body>
@@ -24,25 +24,54 @@
     </div>
   </header>
 
-  <div class="container page-container">
-    <main id="main-content" class="col-12 col-lg-9 px-0">
-      <div class="alert alert-warning mt-6" role="alert">
-        <svg class="icon-svg alert-icon" aria-label="Advarsel" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#warning"></use></svg>
-        <div class="alert-body">
-          <h2 class="alert-heading">Dette er en studieprototype</h2>
-          <p class="alert-text">Siden er lavet i et bachelorprojekt. Den er ikke en officiel side fra Udbetaling Danmark, og du kan ikke søge eller ændre SU her. Alle data er opdigtede.</p>
-        </div>
+  <main id="main-content">
+    <div class="container">
+      <h1 id="hilsen" class="mt-7">Hej</h1>
+      <p class="font-lead">Her er dit overblik over din SU.</p>
+
+      <ul class="card-row row mt-6" aria-label="Overblik">
+        <li class="col-12 col-md-6">
+          <div class="card">
+            <div class="card-content">
+              <span class="card-subheading">Din SU-ansøgning</span>
+              <h2 class="card-heading"><span id="ansoegning-status" class="badge">Status</span></h2>
+              <p id="ansoegning-tekst"></p>
+              <p><a href="#ansoegning">Se status på din ansøgning</a></p>
+            </div>
+          </div>
+        </li>
+        <li class="col-12 col-md-6">
+          <div class="card">
+            <div class="card-content">
+              <span class="card-subheading">Dine klip</span>
+              <h2 class="card-heading" id="klip-tal"></h2>
+              <p id="klip-tekst"></p>
+              <p><a href="#klip">Se, hvad dine klip rækker til</a></p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <section class="baand-su" aria-labelledby="situation-overskrift">
+      <div class="container">
+        <h2 id="situation-overskrift">Hvad skal du?</h2>
+        <p class="mb-6">Vælg den situation, der passer på dig. Så viser vi kun det, der gælder for dig.</p>
+        <ul id="situationer" class="card-row row"></ul>
       </div>
+    </section>
+  </main>
 
-      <h1 class="mt-7">minSU-prototype</h1>
-      <p class="font-lead">Her kommer en prototype på et nyt design af minSU.</p>
-      <p>Prototypen er under udarbejdelse. Den er bygget med Det Fælles Designsystem og su.dk's farver, og den indeholder ingen rigtige personoplysninger.</p>
-      <p class="mt-6 mb-8">
-        <a class="button button-primary" href="https://www.su.dk">Gå til den rigtige su.dk</a>
-      </p>
-    </main>
-  </div>
+  <footer>
+    <div class="footer prototype-note">
+      <div class="container">
+        <p><strong>Studieprototype fra et bachelorprojekt.</strong> Dette er ikke en officiel side fra Udbetaling Danmark. Alle data er opdigtede. Den rigtige SU-side er <a href="https://www.su.dk">su.dk</a>.</p>
+      </div>
+    </div>
+  </footer>
 
+  <script src="data/freja.js"></script>
+  <script src="js/forside.js"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
 </body>

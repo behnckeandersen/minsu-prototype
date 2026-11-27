@@ -14,3 +14,10 @@ Prototypen vises på: https://behnckeandersen.github.io/minsu-prototype/
 - FDS' skrifttyper, ikoner og JavaScript ligger i `assets/fds/`, og den færdige CSS i `css/minsu.css`, så siden virker uden byggetrin.
 
 Ombygning af CSS efter ændringer i `scss/`: `npm install` og derefter `npm run build`.
+
+## Filer
+
+- `index.html`: forsiden efter login (overblik og "Hvad skal du?").
+- `data/freja.js`: Frejas opdigtede data. Alt om brugeren hentes herfra.
+- `js/forside.js`: fylder forsiden med data.
+- `scss/_egne-komponenter.scss`: hjemmelavede komponenter, der ikke findes i FDS (bånd i su.dk's blågrå, situationskort med ikon).

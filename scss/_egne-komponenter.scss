@@ -1,0 +1,47 @@
+// Egne komponenter bygget af FDS' byggesten (farver, afstande, ikoner).
+// Hver komponent her er hjemmelavet og findes ikke i FDS.
+@use 'tema-su' as su;
+@use 'dkfds/src/stylesheets/functions' as func;
+@use 'dkfds/src/stylesheets/mixins' as mixins;
+
+// Bånd med baggrundsfarve i fuld bredde, som su.dk's blågrå topmodul.
+.baand-su {
+    background-color: su.$su-blaagraa;
+    padding-top: func.units(7);
+    padding-bottom: func.units(5);
+}
+
+// Situationskort: FDS' navigationskort med et ikon.
+// Mobil: ikon til venstre for teksten, så listen fylder mindre.
+// Fra sm (576 px): ikon over teksten, som i et gitter.
+.situationskort {
+    background-color: func.color('white');
+
+    .card-content {
+        display: grid;
+        grid-template-columns: 3.2rem 1fr;
+        column-gap: func.units(4);
+        align-items: start;
+    }
+    .situationskort-ikon {
+        width: 3.2rem;
+        height: 3.2rem;
+        fill: su.$su-blaa;
+        grid-row: span 2;
+    }
+    .card-heading { margin-top: 0; }
+
+    @include mixins.media-breakpoint-up(sm) {
+        .card-content { display: block; }
+        .situationskort-ikon {
+            width: 4.8rem;
+            height: 4.8rem;
+            margin-bottom: func.units(3);
+        }
+    }
+}
+
+// Prototype-bjælke nederst, så det altid er tydeligt, at siden ikke er officiel.
+.prototype-note {
+    border-top: func.border('low-contrast');
+}
