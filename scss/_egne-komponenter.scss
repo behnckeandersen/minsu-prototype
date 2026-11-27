@@ -931,3 +931,11 @@ ol.ans-tidslinje {
     padding: func.units(4) func.units(5);
     border-radius: func.border-radius('medium');
 }
+// "Trin for trin" på samme blege panel som klipværktøjet
+.ans-vej {
+    .ans-trin:not(:last-child)::after { background: $klip-kant; }
+    .ans-trin.ans-trin-faerdig:not(:last-child)::after { background: $ans-groen; }
+    .ans-trin-nu .ans-trin-indhold { background: #fff; box-shadow: 0 0 0 1px $vt-linje; }
+    .ans-trin-naar, .ans-trin-senere .ans-trin-titel { color: $vt-daempet; }
+    .ans-note { background: $vt-spor; margin-bottom: 0; }
+}
