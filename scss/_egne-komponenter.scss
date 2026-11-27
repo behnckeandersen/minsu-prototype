@@ -80,18 +80,31 @@ $klip-kant: #A9B8C4;
 }
 .klip-overblik-tekst { margin-top: func.units(2); }
 
-// Klippekortet: ét felt pr. klip. 10 pr. række på mobil, 20 fra md.
+// Klippekortet: ét felt pr. klip, 12 pr. række = ét år.
 .klippekort {
-    display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    gap: 4px;
     margin-top: func.units(5);
-    max-width: 56rem;
-    @include mixins.media-breakpoint-up(md) {
-        grid-template-columns: repeat(20, 1fr);
-        max-width: none;
-    }
 }
+.klip-raekke {
+    display: grid;
+    grid-template-columns: 3.6rem 1fr 3.2rem;
+    align-items: center;
+    gap: func.units(2);
+    margin-bottom: 4px;
+    justify-content: start;
+    @include mixins.media-breakpoint-up(md) { grid-template-columns: 4.4rem minmax(0, 48rem) 4rem; }
+}
+.klip-felter {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+    max-width: 48rem;
+}
+.klip-aar, .klip-sum {
+    font-size: 1.4rem;
+    color: func.color('gray-600');
+    white-space: nowrap;
+}
+.klip-sum { text-align: right; font-variant-numeric: tabular-nums; }
 .klip {
     display: inline-block;
     aspect-ratio: 1 / 1;

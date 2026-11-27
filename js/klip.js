@@ -91,6 +91,20 @@
     for (var j = 0; j < res.tilbage; j++) kort.appendChild(el("span", "klip klip-tilbage"));
     for (var k = 0; k < res.mangler; k++) kort.appendChild(el("span", "klip klip-mangler"));
 
+    // Del felterne op i rækker med 12 klip, så hver række svarer til ét år.
+    var felter = Array.prototype.slice.call(kort.children);
+    kort.innerHTML = "";
+    for (var r0 = 0; r0 < felter.length; r0 += 12) {
+      var raekke = el("div", "klip-raekke");
+      raekke.appendChild(el("span", "klip-aar", "År " + (r0 / 12 + 1)));
+      var felt = el("div", "klip-felter");
+      felter.slice(r0, r0 + 12).forEach(function (f) { felt.appendChild(f); });
+      raekke.appendChild(felt);
+      var slut = Math.min(r0 + 12, felter.length);
+      raekke.appendChild(el("span", "klip-sum", slut > RAMME && r0 < RAMME ? RAMME + "+" : String(slut)));
+      kort.appendChild(raekke);
+    }
+
     kort.setAttribute("aria-label", "Klippekort: " + res.brugt + " af " + RAMME + " klip brugt" +
       (res.mangler ? ", " + res.mangler + " klip mangler" : ", " + res.tilbage + " klip tilbage"));
 
