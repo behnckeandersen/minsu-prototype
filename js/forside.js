@@ -24,7 +24,7 @@
     badge.textContent = statusTekst[0];
     badge.className = "badge " + statusTekst[1];
   }
-  tekst("ansoegning-tekst", "Du sendte din ansøgning " + dato(d.ansoegning.sendt) + " til " + d.uddannelse.navn + ".");
+  tekst("ansoegning-tekst", "Du sendte din ansøgning " + dato(d.ansoegning.sendt) + " til " + d.uddannelse.navn.toLowerCase() + ".");
 
   tekst("klip-tal", (d.klip.samlet - d.klip.brugt) + " klip tilbage i dag");
   tekst("klip-tekst", d.klip.brugt

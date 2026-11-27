@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Forside – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202611271812">
+  <link rel="stylesheet" href="css/minsu.css?v=202611271815">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -31,24 +31,25 @@
 
       <ul class="card-row row mt-6" aria-label="Overblik">
         <li class="col-12 col-md-6" id="ansoegning-boks">
-          <div class="card">
+          <a class="card forside-kort" href="ansoegning.html">
             <div class="card-content">
               <span class="card-subheading">Din SU-ansøgning</span>
-              <h2 class="card-heading"><span id="ansoegning-status" class="badge">Status</span></h2>
+              <h2 class="card-heading">Se status på din ansøgning</h2>
+              <p><span id="ansoegning-status" class="badge">Status</span></p>
               <p id="ansoegning-tekst"></p>
-              <p><a href="ansoegning.html">Se status på din ansøgning</a></p>
             </div>
-          </div>
+            <svg class="icon-svg card-icon" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#arrow-forward"></use></svg>
+          </a>
         </li>
         <li class="col-12 col-md-6">
-          <div class="card">
+          <a class="card forside-kort" href="klip.html">
             <div class="card-content">
               <span class="card-subheading">Dine klip</span>
               <h2 class="card-heading" id="klip-tal"></h2>
               <p id="klip-tekst"></p>
-              <p><a href="klip.html">Se, hvad dine klip rækker til</a></p>
             </div>
-          </div>
+            <svg class="icon-svg card-icon" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#arrow-forward"></use></svg>
+          </a>
         </li>
       </ul>
     </div>
@@ -70,9 +71,9 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202611271812"></script>
-  <script src="js/scenarie.js?v=202611271812"></script>
-  <script src="js/forside.js?v=202611271812"></script>
+  <script src="data/freja.js?v=202611271815"></script>
+  <script src="js/scenarie.js?v=202611271815"></script>
+  <script src="js/forside.js?v=202611271815"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
 </body>

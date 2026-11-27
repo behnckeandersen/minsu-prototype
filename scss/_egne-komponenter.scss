@@ -939,3 +939,10 @@ ol.ans-tidslinje {
     .ans-trin-naar, .ans-trin-senere .ans-trin-titel { color: $vt-daempet; }
     .ans-note { background: $vt-spor; margin-bottom: 0; }
 }
+
+// Forsidens to statuskort: hele kortet er et link (FDS' navigationskort)
+a.forside-kort {
+    background-color: func.color('white');
+    .card-heading { margin-top: 0; }
+    p:last-child { margin-bottom: 0; }
+}
