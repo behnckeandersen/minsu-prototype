@@ -105,7 +105,7 @@
 
   function raekke(label, indhold, sum, ekstraCls) {
     var r = el("div", "klip-raekke" + (ekstraCls ? " " + ekstraCls : ""));
-    r.appendChild(el("span", "klip-aar", label));
+    r.appendChild(typeof label === "string" ? el("span", "klip-aar", label) : label);
     r.appendChild(indhold);
     r.appendChild(el("span", "klip-sum", sum));
     return r;
@@ -179,16 +179,22 @@
         var brugtNu = b.stopEfter ? 0 : Math.min(b.brugt || 0, r.behov);
         var brugtCls = "klip klip-farve-" + r.farve;
         if (brugtNu) fcls += " klip-planlagt";
-        // Fordel uddannelsens klip på semestre, for eksempel 34 = 6+6+6+6+5+5.
-        var sem = SEMESTRE[u.type] || 6;
-        var base = Math.floor(u.klip / sem), rest = u.klip % sem, k = 0;
+        // Semestre efter studiestart i september. SU udbetales hele året, også om sommeren:
+        // efterår = sep.-jan. (5 klip), forår = feb.-aug. (7 klip), men sidste forår slutter i juni (5 klip).
+        // Bachelor: 5+7+5+7+5+5 = 34. Kandidat: 5+7+5+5 = 22. Professionsbachelor: 5+7+5+7+5+7+5 = 41.
+        var sem = SEMESTRE[u.type] || 6, k = 0;
         for (var si = 0; si < sem && k < r.behov; si++) {
-          var antal = Math.min(base + (si < rest ? 1 : 0), r.behov - k);
+          var efteraar = si % 2 === 0, sidste = si === sem - 1;
+          var plan = efteraar ? 5 : (sidste ? 5 : 7);
+          var periode = efteraar ? "sep.–jan." : (sidste ? "feb.–jun." : "feb.–aug.");
+          var antal = Math.min(plan, r.behov - k);
           var felt = el("div", "klip-felter");
           for (var x = 0; x < antal; x++, k++, talt++) {
             felt.appendChild(el("span", talt >= RAMME ? "klip klip-mangler" : b.stopEfter ? "klip klip-stoppet" : (k < brugtNu ? brugtCls : fcls)));
           }
-          g.felter.appendChild(raekke((si + 1) + ". sem.", felt, sumTekst()));
+          var label = el("span", "klip-aar");
+          label.innerHTML = (si + 1) + ". sem.<span class=\"klip-periode\">" + periode + "</span>";
+          g.felter.appendChild(raekke(label, felt, sumTekst()));
         }
         if (brugtNu) forklaring["brugt" + b.id] = { cls: brugtCls, tekst: "Brugt indtil nu" };
         if (b.stopEfter) forklaring.stoppet = { cls: "klip klip-stoppet", tekst: "Brugt klip" };
@@ -201,9 +207,9 @@
     var titelRest = res.tilbage ? "Klip tilbage" : "Tilføj mere til dit forløb";
     var gr = gruppe("rest", "forloeb-rest", titelRest, res.tilbage ? klip(res.tilbage) : "Ingen klip tilbage", "plus");
     udfyldRest(gr.indhold);
-    for (var t0 = 0; t0 < res.tilbage; t0 += 6) {
+    for (var t0 = 0; t0 < res.tilbage; t0 += 7) {
       var f2 = el("div", "klip-felter");
-      for (var y = t0; y < Math.min(t0 + 6, res.tilbage); y++) { f2.appendChild(el("span", "klip klip-tilbage")); talt++; }
+      for (var y = t0; y < Math.min(t0 + 7, res.tilbage); y++) { f2.appendChild(el("span", "klip klip-tilbage")); talt++; }
       gr.felter.appendChild(raekke("", f2, String(talt)));
     }
     ul.appendChild(gr.li);
