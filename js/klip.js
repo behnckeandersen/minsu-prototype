@@ -64,11 +64,15 @@
       var cls = "klip klip-farve-" + r.farve;
       if (r.blok.afventer) cls += " klip-afventer";
       if (r.blok.stopEfter) cls = "klip klip-stoppet";
-      for (var i = 0; i < r.bruger; i++) kort.appendChild(el("span", cls));
+      var brugtNu = r.blok.stopEfter ? 0 : Math.min(r.blok.brugt || 0, r.bruger);
+      var brugtCls = "klip klip-farve-" + r.farve;
+      if (brugtNu) cls += " klip-planlagt";
+      for (var i = 0; i < r.bruger; i++) kort.appendChild(el("span", i < brugtNu ? brugtCls : cls));
+      if (brugtNu) forklaring["brugt" + r.index] = { cls: brugtCls, tekst: "Brugt indtil nu på " + r.u.navn.toLowerCase() };
       var noegle = r.blok.stopEfter ? "stoppet" : ("u" + r.index);
       forklaring[noegle] = r.blok.stopEfter
         ? { cls: "klip klip-stoppet", tekst: "Brugt, kommer ikke igen" }
-        : { cls: cls, tekst: r.u.type + " i " + r.u.navn.toLowerCase() + (r.blok.afventer ? " (afventer)" : "") };
+        : { cls: cls, tekst: (brugtNu ? "Resten af " : "") + r.u.type.toLowerCase().replace(/^./, function (c) { return brugtNu ? c : c.toUpperCase(); }) + " i " + r.u.navn.toLowerCase() + (r.blok.afventer ? " (afventer)" : "") };
     });
     for (var j = 0; j < res.tilbage; j++) kort.appendChild(el("span", "klip klip-tilbage"));
     for (var k = 0; k < res.mangler; k++) kort.appendChild(el("span", "klip klip-mangler"));
@@ -123,8 +127,10 @@
         li.classList.add(b.stopEfter ? "klods-stoppet" : "klods-farve-" + r.farve);
         titel.innerHTML = '<span class="klods-type">' + r.u.type + (b.afventer ? ' <span class="badge badge-warning">Afventer</span>' : '') + '</span><h3 class="klods-navn">' + r.u.navn + '</h3>';
         meta.textContent = b.stopEfter
-          ? "Du stopper efter " + maaneder(b.stopEfter) + ". De brugte klip kommer ikke igen."
-          : "Normeret til " + r.u.aar + (b.afventer ? ". Din ansøgning er under behandling." : ".");
+          ? "Du stopper efter " + maaneder(b.stopEfter) + ". De " + b.stopEfter + " brugte klip kommer ikke igen."
+          : b.brugt
+            ? "Du har brugt " + b.brugt + " af " + r.u.klip + " klip. Der er " + (r.u.klip - b.brugt) + " tilbage på uddannelsen."
+            : "Normeret til " + r.u.aar + (b.afventer ? ". Din ansøgning er under behandling." : ".");
         tal.innerHTML = '<span class="klods-tal-stort">' + r.behov + '</span> klip' +
           (r.mangler ? '<span class="klods-mangler">' + r.mangler + ' mangler</span>' : '');
       } else if (b.slags === "pause") {
@@ -149,19 +155,24 @@
         if (b.stopEfter) {
           handl.appendChild(knap("Gennemfør hele uddannelsen", "undo", function () { delete b.stopEfter; opdater(); }));
         } else {
+          if (b.brugt) {
+            (function (blok) {
+              handl.appendChild(knap("Skift nu, efter " + maaneder(blok.brugt), "sync", function () { blok.stopEfter = blok.brugt; opdater(); }));
+            })(b);
+          }
           var stopId = "stop-" + i;
           var wrap = el("div", "klods-stop");
-          wrap.innerHTML = '<label class="form-label" for="' + stopId + '">Skifter du undervejs? Stop efter</label>';
+          wrap.innerHTML = '<label class="form-label" for="' + stopId + '">' + (b.brugt ? "Eller stop senere, efter" : "Skifter du undervejs? Stop efter") + '</label>';
           var sel = el("select", "form-select");
           sel.id = stopId;
           sel.appendChild(new Option("Vælg antal måneder", ""));
-          for (var m = 1; m < r.u.klip; m++) sel.appendChild(new Option(maaneder(m), m));
+          for (var m = Math.max(1, (b.brugt || 0) + 1); m < r.u.klip; m++) sel.appendChild(new Option(maaneder(m), m));
           sel.addEventListener("change", function () { if (sel.value) { b.stopEfter = Number(sel.value); opdater(); } });
           wrap.appendChild(sel);
           handl.appendChild(wrap);
         }
       }
-      if (!b.afventer) {
+      if (!b.afventer && !b.brugt) {
         handl.appendChild(knap("Fjern", "delete", function () { forloeb.splice(i, 1); opdater(); }));
       }
       li.appendChild(handl);

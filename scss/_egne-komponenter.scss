@@ -104,6 +104,7 @@ $klip-kant: #A9B8C4;
         background: repeating-linear-gradient(45deg, $farve 0 3px, rgba($farve, 0.45) 3px 6px);
     }
     .klods.klods-farve-#{$nr} { border-left-color: $farve; }
+    .klip-farve-#{$nr}.klip-planlagt { background-color: rgba($farve, 0.4); }
 }
 .klip-stoppet { background-color: $klip-stoppet; }
 .klip-tilbage { background-color: func.color('white'); box-shadow: inset 0 0 0 1px $klip-kant; }
@@ -237,3 +238,53 @@ $klip-kant: #A9B8C4;
     padding-top: func.units(4);
     p { max-width: 60ch; }
 }
+
+// Klip, der allerede er brugt på den igangværende uddannelse
+
+
+// ------------------------------------------------------------
+// Scenarievælger i headeren (kun til test af prototypen)
+// ------------------------------------------------------------
+.solution-info-inner { position: relative; }
+.scenarie-vaelger {
+    margin-left: auto;
+    padding-left: func.units(4);
+    align-self: center;
+}
+.scenarie-knap {
+    font-size: 1.4rem;
+    color: func.color('gray-600');
+    white-space: nowrap;
+}
+.scenarie-boks {
+    position: absolute;
+    right: func.units(4);
+    top: 100%;
+    z-index: 1000;
+    width: min(36rem, calc(100vw - 3.2rem));
+    background: func.color('white');
+    border: func.border('low-contrast');
+    border-radius: func.border-radius('medium');
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    padding: func.units(4);
+}
+.scenarie-boks-titel { margin: 0 0 func.units(3) 0; font-weight: 600; }
+.scenarie-boks-note { margin: func.units(3) 0 0 0; font-size: 1.4rem; color: func.color('gray-600'); }
+.scenarie-liste {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    > li { margin: 0 0 func.units(2) 0; padding: 0; &::before { content: none; } }
+}
+.scenarie-valg {
+    display: block;
+    padding: func.units(3);
+    border: func.border('low-contrast');
+    border-radius: func.border-radius('medium');
+    text-decoration: none;
+    color: inherit;
+    &:hover { border-color: su.$su-blaa; }
+    &.valgt { border: 2px solid su.$su-blaa; background-color: su.$su-graa-baggrund; }
+}
+.scenarie-valg-titel { display: block; font-weight: 600; color: su.$su-blaa; }
+.scenarie-valg-tekst { display: block; font-size: 1.4rem; margin-top: func.units(1); }

@@ -14,13 +14,22 @@
     "godkendt": ["Godkendt", "badge-success"],
     "afvist": ["Afvist", "badge-error"]
   }[d.ansoegning.status];
+  // Når ansøgningen er godkendt, forsvinder boksen fra forsiden.
+  if (d.ansoegning.status === "godkendt") {
+    var boks = document.getElementById("ansoegning-boks");
+    if (boks) boks.parentNode.removeChild(boks);
+  }
   var badge = document.getElementById("ansoegning-status");
-  badge.textContent = statusTekst[0];
-  badge.className = "badge " + statusTekst[1];
+  if (badge) {
+    badge.textContent = statusTekst[0];
+    badge.className = "badge " + statusTekst[1];
+  }
   tekst("ansoegning-tekst", "Du sendte din ansøgning " + dato(d.ansoegning.sendt) + " til " + d.uddannelse.navn + ".");
 
-  tekst("klip-tal", (d.klip.samlet - d.klip.brugt) + " klip");
-  tekst("klip-tekst", "Du har ikke brugt nogen endnu. Din uddannelse varer " + d.uddannelse.normeretMaaneder + " måneder.");
+  tekst("klip-tal", (d.klip.samlet - d.klip.brugt) + " klip tilbage");
+  tekst("klip-tekst", d.klip.brugt
+    ? "Du har brugt " + d.klip.brugt + " klip på " + d.uddannelse.navn.toLowerCase() + "."
+    : "Du har ikke brugt nogen endnu. Din bachelor er normeret til " + d.uddannelse.normeretMaaneder + " klip.");
 
   var liste = document.getElementById("situationer");
   d.situationer.forEach(function (s) {
