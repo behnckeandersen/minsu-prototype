@@ -101,6 +101,24 @@
   // ---------- Forløbet: én liste med klippekort og valg ----------
   var talt = 0; // løbende antal klip i hele forløbet, bruges til "I alt"
 
+  // Kalender: hvilken måned hvert klip svarer til. Starter ved Frejas studiestart.
+  var MDR = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+  var kurs = { y: 0, m: 0 };
+  function nulstilKurs() {
+    var p = window.PROTOTYPE_DATA.uddannelse.studiestart.split("-");
+    kurs = { y: Number(p[0]), m: Number(p[1]) - 1 };
+  }
+  function normaliser() { while (kurs.m > 11) { kurs.m -= 12; kurs.y++; } }
+  function startSeptember() { if (kurs.m > 8) { kurs.y++; } kurs.m = 8; }
+  function maanedTekst(k) { return MDR[k.m] + " " + k.y; }
+  function maanedsFelt(cls) {
+    var f = el("span", cls);
+    f.innerHTML = '<span class="klip-md">' + MDR[kurs.m] + '</span><span class="klip-aarstal">' + kurs.y + '</span>';
+    f.title = MDR[kurs.m] + " " + kurs.y;
+    kurs.m++; normaliser();
+    return f;
+  }
+
   function sumTekst() { return talt > RAMME ? "+" + (talt - RAMME) : String(talt); }
 
   function raekke(label, indhold, sum, ekstraCls) {
@@ -145,6 +163,7 @@
     var ul = $("forloeb");
     ul.innerHTML = "";
     talt = 0;
+    nulstilKurs();
     var forklaring = {};
 
     res.blokke.forEach(function (r) {
@@ -158,7 +177,10 @@
           ? "En pause eller orlov uden SU bruger ingen klip. Forløbet bliver " + maaneder(b.maaneder) + " længere."
           : "Du får højst SU i den normerede tid. De ekstra måneder er derfor uden SU."));
         g0.indhold.appendChild(funktionsKnap("Fjern " + (b.slags === "pause" ? "pausen" : "forsinkelsen"), "delete", function () { fjern(b); }));
-        g0.felter.appendChild(raekke("", el("span", "klip-tom-tekst", maaneder(b.maaneder) + " uden SU · 0 klip"), sumTekst(), "klip-raekke-pause"));
+        var fra = maanedTekst(kurs);
+        kurs.m += b.maaneder; normaliser();
+        var tilK = { y: kurs.y, m: kurs.m - 1 }; if (tilK.m < 0) { tilK.m = 11; tilK.y--; }
+        g0.felter.appendChild(el("p", "klip-tom-tekst", (b.maaneder === 1 ? fra : fra + " – " + maanedTekst(tilK)) + " · uden SU · 0 klip"));
         ul.appendChild(g0.li);
         return;
       }
@@ -179,23 +201,15 @@
         var brugtNu = b.stopEfter ? 0 : Math.min(b.brugt || 0, r.behov);
         var brugtCls = "klip klip-farve-" + r.farve;
         if (brugtNu) fcls += " klip-planlagt";
-        // Semestre efter studiestart i september. SU udbetales hele året, også om sommeren:
-        // efterår = sep.-jan. (5 klip), forår = feb.-aug. (7 klip), men sidste forår slutter i juni (5 klip).
-        // Bachelor: 5+7+5+7+5+5 = 34. Kandidat: 5+7+5+5 = 22. Professionsbachelor: 5+7+5+7+5+7+5 = 41.
-        var sem = SEMESTRE[u.type] || 6, k = 0;
-        for (var si = 0; si < sem && k < r.behov; si++) {
-          var efteraar = si % 2 === 0, sidste = si === sem - 1;
-          var plan = efteraar ? 5 : (sidste ? 5 : 7);
-          var periode = efteraar ? "sep.–jan." : (sidste ? "feb.–jun." : "feb.–aug.");
-          var antal = Math.min(plan, r.behov - k);
-          var felt = el("div", "klip-felter");
-          for (var x = 0; x < antal; x++, k++, talt++) {
-            felt.appendChild(el("span", talt >= RAMME ? "klip klip-mangler" : b.stopEfter ? "klip klip-stoppet" : (k < brugtNu ? brugtCls : fcls)));
-          }
-          var label = el("span", "klip-aar");
-          label.innerHTML = (si + 1) + ". sem.<span class=\"klip-periode\">" + periode + "</span>";
-          g.felter.appendChild(raekke(label, felt, sumTekst()));
+        // Ét felt pr. klip med måneden skrevet i. Uddannelser starter i september.
+        startSeptember();
+        var felt = el("div", "klip-felter klip-felter-stor");
+        for (var k = 0; k < r.behov; k++, talt++) {
+          var fc = talt >= RAMME ? "klip klip-mangler" : b.stopEfter ? "klip klip-stoppet" : (k < brugtNu ? brugtCls : fcls);
+          felt.appendChild(maanedsFelt(fc));
         }
+        g.felter.appendChild(felt);
+        g.felter.appendChild(el("p", "klip-ialt", "I alt " + Math.min(talt, RAMME) + " af " + RAMME + " klip" + (talt > RAMME ? ", " + (talt - RAMME) + " mangler" : "")));
         if (brugtNu) forklaring["brugt" + b.id] = { cls: brugtCls, tekst: "Brugt indtil nu" };
         if (b.stopEfter) forklaring.stoppet = { cls: "klip klip-stoppet", tekst: "Brugt klip" };
         else forklaring["u" + b.id] = { cls: fcls, tekst: (brugtNu ? "Resten af " + u.type.toLowerCase() : u.type) + " i " + u.navn.toLowerCase() };
@@ -207,10 +221,10 @@
     var titelRest = res.tilbage ? "Klip tilbage" : "Tilføj mere til dit forløb";
     var gr = gruppe("rest", "forloeb-rest", titelRest, res.tilbage ? klip(res.tilbage) : "Ingen klip tilbage", "plus");
     udfyldRest(gr.indhold);
-    for (var t0 = 0; t0 < res.tilbage; t0 += 7) {
-      var f2 = el("div", "klip-felter");
-      for (var y = t0; y < Math.min(t0 + 7, res.tilbage); y++) { f2.appendChild(el("span", "klip klip-tilbage")); talt++; }
-      gr.felter.appendChild(raekke("", f2, String(talt)));
+    if (res.tilbage) {
+      var f2 = el("div", "klip-felter klip-felter-stor");
+      for (var y = 0; y < res.tilbage; y++) f2.appendChild(el("span", "klip klip-tilbage"));
+      gr.felter.appendChild(f2);
     }
     ul.appendChild(gr.li);
 

@@ -414,3 +414,37 @@ ul.forloeb > .forloeb-rest { border: 2px dashed $klip-kant; }
 }
 .forloeb-pause-valg { margin-top: func.units(5); }
 ul.forloeb { list-style: none; > li::before { content: none !important; } }
+
+// Store felter med måned, 8 pr. linje
+.klip-felter.klip-felter-stor {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    max-width: 48rem;
+    margin-left: func.units(2);
+    .klip {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        font-size: 1.1rem;
+        line-height: 1.15;
+        color: func.color('white');
+        text-align: center;
+        overflow: hidden;
+        @include mixins.media-breakpoint-up(md) { font-size: 1.3rem; }
+    }
+    // Lyse felter får mørk tekst, så kontrasten holder
+    .klip-farve-1, .klip-planlagt, .klip-stoppet, .klip-mangler, .klip-tilbage, .klip-afventer { color: #1a1a1a; }
+}
+.klip-md { font-weight: 600; }
+.klip-aarstal { font-size: 0.9em; }
+.klip-ialt { margin: func.units(3) 0 0 func.units(2); font-size: 1.4rem; color: func.color('gray-600'); }
+.klip-tom-tekst { margin: 0 0 0 func.units(2); }
+// Afventer: lysere striber, så teksten kan læses
+@each $nr, $farve in $klip-farver {
+    .klip-felter-stor .klip-farve-#{$nr}.klip-afventer {
+        background: repeating-linear-gradient(45deg, rgba($farve, 0.35) 0 4px, rgba($farve, 0.18) 4px 8px);
+        box-shadow: inset 0 0 0 2px $farve;
+    }
+}
