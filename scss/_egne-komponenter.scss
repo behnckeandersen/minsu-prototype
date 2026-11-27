@@ -288,3 +288,28 @@ $klip-kant: #A9B8C4;
 }
 .scenarie-valg-titel { display: block; font-weight: 600; color: su.$su-blaa; }
 .scenarie-valg-tekst { display: block; font-size: 1.4rem; margin-top: func.units(1); }
+
+// Forbindelse mellem klodserne, så forløbet læses som en kæde
+.klodsliste > .klods { position: relative; }
+.klodsliste > .klods + .klods { margin-top: func.units(6); }
+.klodsliste > .klods + .klods::after {
+    content: "";
+    position: absolute;
+    left: func.units(6);
+    top: calc(-1 * #{func.units(6)} - 1px);
+    height: func.units(6);
+    border-left: 2px solid $klip-kant;
+}
+
+// Tom "næste uddannelse"-klods
+.klods.klods-forslag {
+    border: 2px dashed $klip-kant;
+    background-color: transparent;
+}
+.klods-forslag-knapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: func.units(3);
+    margin-top: func.units(4);
+    .button { margin: 0; }
+}

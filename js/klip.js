@@ -34,6 +34,7 @@
         r.behov = behov;
         r.bruger = Math.min(behov, tilbage);
         r.mangler = behov - r.bruger;
+        r.nr = farveNr + 1;
         r.farve = farveNr++ % FARVER;
         brugt += r.bruger;
         mangler += r.mangler;
@@ -125,7 +126,7 @@
 
       if (b.slags === "uddannelse") {
         li.classList.add(b.stopEfter ? "klods-stoppet" : "klods-farve-" + r.farve);
-        titel.innerHTML = '<span class="klods-type">' + r.u.type + (b.afventer ? ' <span class="badge badge-warning">Afventer</span>' : '') + '</span><h3 class="klods-navn">' + r.u.navn + '</h3>';
+        titel.innerHTML = '<span class="klods-type">Uddannelse ' + r.nr + ' · ' + r.u.type + (b.afventer ? ' <span class="badge badge-warning">Afventer</span>' : '') + '</span><h3 class="klods-navn">' + r.u.navn + '</h3>';
         meta.textContent = b.stopEfter
           ? "Du stopper efter " + maaneder(b.stopEfter) + ". De " + b.stopEfter + " brugte klip kommer ikke igen."
           : b.brugt
@@ -178,6 +179,41 @@
       li.appendChild(handl);
       ol.appendChild(li);
     });
+    ol.appendChild(forslagKlods());
+  }
+
+  // Tom klods sidst i forløbet, som viser, at man kan tage flere uddannelser efter hinanden.
+  function forslagKlods() {
+    var sidste = null;
+    for (var j = forloeb.length - 1; j >= 0; j--) if (forloeb[j].slags === "uddannelse") { sidste = forloeb[j]; break; }
+    var u = sidste ? katalog[sidste.uddannelseId] : null;
+    var li = el("li", "klods klods-forslag");
+    li.appendChild(el("p", "klods-type", "Næste uddannelse"));
+    li.appendChild(el("h3", "klods-navn", "Hvad vil du læse bagefter?"));
+    li.appendChild(el("p", "klods-meta", "Du kan tage flere uddannelser efter hinanden, for eksempel en kandidat efter din bachelor. Se, om dine klip rækker til det hele."));
+    var handl = el("div", "klods-forslag-knapper");
+    var kandidat = (u && !sidste.stopEfter && (u.type === "Bachelor" || u.type === "Professionsbachelor"))
+      ? (katalog["ka-" + u.id.split("-")[1]] || null) : null;
+    if (kandidat) {
+      var k = el("button", "button button-primary");
+      k.type = "button";
+      k.innerHTML = ikon("plus") + "Tilføj kandidat i " + kandidat.navn.toLowerCase() + " (" + kandidat.klip + " klip)";
+      k.addEventListener("click", function () { forloeb.push({ slags: "uddannelse", uddannelseId: kandidat.id }); opdater(); });
+      handl.appendChild(k);
+    }
+    var anden = el("button", "button " + (kandidat ? "button-secondary" : "button-primary"));
+    anden.type = "button";
+    anden.innerHTML = ikon("search") + (kandidat ? "Vælg en anden uddannelse" : "Find en uddannelse");
+    anden.addEventListener("click", function () {
+      if (aabentPanel !== "uddannelse") visPanel("uddannelse");
+      $("soeg-uddannelse").value = (u && (u.type === "Bachelor" || u.type === "Professionsbachelor") && !sidste.stopEfter) ? "Kandidat" : "";
+      soeg();
+      $("panel-uddannelse").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("soeg-uddannelse").focus();
+    });
+    handl.appendChild(anden);
+    li.appendChild(handl);
+    return li;
   }
 
   function forrigeUddannelse(i) {
