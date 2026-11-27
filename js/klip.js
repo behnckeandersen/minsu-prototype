@@ -229,7 +229,7 @@
     ul.appendChild(gr.li);
 
     if (res.tilbage) forklaring.tilbage = { cls: "klip klip-tilbage", tekst: "Klip tilbage" };
-    if (res.mangler) forklaring.mangler = { cls: "klip klip-mangler", tekst: "Mangler" };
+    if (res.mangler) forklaring.mangler = { cls: "klip klip-mangler", tekst: "Ikke dækket af dine klip" };
     var liste = $("klip-forklaring");
     liste.innerHTML = "";
     Object.keys(forklaring).forEach(function (n) {
