@@ -75,10 +75,6 @@
     });
   } else dl.hidden = true;
 
-  $("ans-tryg").textContent = nu < 0
-    ? "Din afgørelse ligger i Digital Post."
-    : "Du behøver ikke søge igen eller ringe. Vi opdaterer siden her, hver gang din ansøgning er kommet et skridt videre.";
-
   // ---------- Tidslinjen ----------
   var tl = $("ans-tidslinje");
   trin.forEach(function (t, i) {
