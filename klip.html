@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Dine SU-klip – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202611271521">
+  <link rel="stylesheet" href="css/minsu.css?v=202611271526">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -46,13 +46,14 @@
           <h2 id="forloeb-overskrift">Afprøv dit forløb</h2>
           <p>Prøv for eksempel at skifte uddannelse, tilføje en kandidat, holde pause eller afmelde SU i en måned. Det ændrer ikke din SU.</p>
           <p>Tryk på en uddannelse for at ændre den, eller på "Klip tilbage efter forløbet" for at tilføje noget nyt. Hvert felt er et klip, altså én måned med SU.</p>
+          <div class="forloeb-spor">
           <div class="forloeb-resultat" aria-live="polite">
             <p class="forloeb-resultat-tal" id="forloeb-status"></p>
             <ul id="klip-forklaring" class="klip-forklaring" aria-label="Forklaring til klippekortet"></ul>
           </div>
 
           <!-- Muligheder, når klippene ikke rækker -->
-          <div id="muligheder" class="alert alert-info mt-5" hidden>
+          <div id="muligheder" class="alert alert-info" hidden>
             <svg class="icon-svg alert-icon" aria-label="Information" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#info"></use></svg>
             <div class="alert-body">
               <h3 class="alert-heading h4" id="muligheder-overskrift"></h3>
@@ -60,7 +61,8 @@
             </div>
           </div>
 
-          <ul id="forloeb" class="forloeb no-max-width mt-5"></ul>
+          <ul id="forloeb" class="forloeb no-max-width"></ul>
+          </div>
 
           <div class="vaerktoej-note">
             <p class="weight-semibold">Det her er et regneeksempel, ikke en afgørelse</p>
@@ -81,12 +83,12 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202611271521"></script>
-  <script src="js/scenarie.js?v=202611271521"></script>
-  <script src="data/uddannelser.js?v=202611271521"></script>
+  <script src="data/freja.js?v=202611271526"></script>
+  <script src="js/scenarie.js?v=202611271526"></script>
+  <script src="data/uddannelser.js?v=202611271526"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
   <!-- klip.js styrer selv fold-ud i listen (FDS accordion-knapper uden FDS accordion-JS) -->
-  <script src="js/klip.js?v=202611271521"></script>
+  <script src="js/klip.js?v=202611271526"></script>
 </body>
 </html>
