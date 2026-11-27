@@ -110,7 +110,9 @@
     res.blokke.forEach(function (r) {
       var b = r.blok;
       if (b.slags !== "uddannelse") {
-        stak.appendChild(el("div", "bjaelke-pause"));
+        var pd = el("div", "bjaelke-pause");
+        pd.dataset.anker = "b" + r.index;
+        stak.appendChild(pd);
         return;
       }
       if (r.ugyldig) return;
@@ -119,12 +121,14 @@
       if (brugtNu) {
         var sb = el("div", "bjaelke-del bjaelke-" + farve + " bjaelke-brugt");
         sb.style.setProperty("--n", brugtNu);
+        sb.dataset.anker = "b" + r.index;
         stak.appendChild(sb);
       }
       var rest = r.bruger - brugtNu;
       if (rest > 0) {
         var d = el("div", "bjaelke-del bjaelke-" + farve + (brugtNu ? " bjaelke-planlagt" : "") + (b.afventer ? " bjaelke-afventer" : ""));
         d.style.setProperty("--n", rest);
+        d.dataset.anker = "b" + r.index;
         if (r.bruger >= 3) d.appendChild(el("span", "bjaelke-tal", String(r.bruger)));
         stak.appendChild(d);
       } else if (brugtNu && brugtNu >= 3) {
@@ -133,11 +137,19 @@
       if (r.mangler > 0) {
         var m = el("div", "bjaelke-del bjaelke-mangler bjaelke-" + farve);
         m.style.setProperty("--n", r.mangler);
+        m.dataset.anker = "rest";
         m.appendChild(el("span", "bjaelke-tal", "+" + r.mangler));
         stak.appendChild(m);
       }
       beskrivelse.push(r.u.type + " i " + r.u.navn.toLowerCase() + ": " + klip(r.bruger) + (b.stopEfter ? " brugt" : "") + (r.mangler ? ", " + r.mangler + " ikke dækket" : ""));
     });
+    // Usynlig plads for de klip, der er tilbage (forankrer "Klip tilbage" i listen)
+    if (res.tilbage) {
+      var tb = el("div", "bjaelke-del bjaelke-tilbage");
+      tb.style.setProperty("--n", res.tilbage);
+      tb.dataset.anker = "rest";
+      stak.appendChild(tb);
+    }
     bj.appendChild(stak);
     // Markering ved 58 og skala
     var linje = el("div", "bjaelke-rammelinje");
@@ -170,12 +182,14 @@
     top.innerHTML = '<span class="bjaelke-farve ' + (res.mangler ? "bjaelke-mangler bjaelke-farve-mangler" : "bjaelke-tom") + '" aria-hidden="true"></span>' +
       '<span class="bjaelke-punkt-tekst"><span class="bjaelke-navn">' + (res.mangler ? "Ikke dækket af dine klip" : "Klip tilbage") + '</span>' +
       '<span class="bjaelke-meta">' + (res.mangler ? klip(res.mangler) + " mangler" : klip(res.tilbage)) + '</span></span>';
+    top.dataset.anker = "rest";
     ol.appendChild(top);
 
     for (var i = res.blokke.length - 1; i >= 0; i--) {
       (function (r, t) {
         var b = r.blok;
         var li = el("li", "bjaelke-punkt");
+        li.dataset.anker = "b" + r.index;
         if (b.slags !== "uddannelse") {
           li.className += " bjaelke-punkt-pause";
           li.innerHTML = '<span class="bjaelke-farve bjaelke-farve-pause" aria-hidden="true"></span>' +
@@ -343,6 +357,61 @@
     rk.setAttribute("aria-expanded", rf.hidden ? "false" : "true");
   });
 
+  // ---------- Hver forklaring ud for sin blok ----------
+  // Punkterne i listen placeres i højde med deres del af bjælken og forbindes med en streg.
+  function placerForklaringer() {
+    var layout = document.querySelector(".bjaelke-layout"), ol = $("bjaelke-liste"), bj = $("bjaelke");
+    if (!layout || !ol) return;
+    var items = Array.prototype.slice.call(ol.children);
+    ol.classList.add("bjaelke-liste-placeret");
+    var olR = ol.getBoundingClientRect(), bjR = bj.getBoundingClientRect(), lR = layout.getBoundingClientRect();
+    var GAB = 6, pos = [];
+    items.forEach(function (li) {
+      var dele = bj.querySelectorAll('[data-anker="' + li.dataset.anker + '"]'), mid = null;
+      if (dele.length) {
+        var top = Infinity, bund = -Infinity;
+        Array.prototype.forEach.call(dele, function (d) { var r = d.getBoundingClientRect(); top = Math.min(top, r.top); bund = Math.max(bund, r.bottom); });
+        mid = (top + bund) / 2 - olR.top;
+      }
+      pos.push({ li: li, h: li.offsetHeight, mid: mid });
+    });
+    // Ønsket placering: punktets første linje ud for midten af blokken
+    var NAVN = 12;
+    pos.forEach(function (p, i) { p.top = p.mid === null ? (i ? pos[i - 1].top + pos[i - 1].h + GAB : 0) : p.mid - NAVN; });
+    // Ingen overlap (fremad), hold inden for bjælkens højde (bagud), og fremad igen
+    var maks = bjR.bottom - olR.top;
+    pos.forEach(function (p, i) { p.top = Math.max(p.top, i ? pos[i - 1].top + pos[i - 1].h + GAB : 0); });
+    for (var i = pos.length - 1; i >= 0; i--) {
+      var graense = i === pos.length - 1 ? maks : pos[i + 1].top - GAB;
+      if (pos[i].top + pos[i].h > graense) pos[i].top = graense - pos[i].h;
+    }
+    pos.forEach(function (p, i) { p.top = Math.max(p.top, i ? pos[i - 1].top + pos[i - 1].h + GAB : 0); });
+    var hoejde = 0;
+    pos.forEach(function (p) { p.li.style.top = p.top + "px"; hoejde = Math.max(hoejde, p.top + p.h); });
+    ol.style.height = hoejde + "px";
+    // Streger fra blok til punkt
+    var svg = layout.querySelector(".bjaelke-streger");
+    if (!svg) {
+      svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "bjaelke-streger");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      layout.appendChild(svg);
+    }
+    olR = ol.getBoundingClientRect(); lR = layout.getBoundingClientRect(); bjR = bj.getBoundingClientRect();
+    svg.setAttribute("width", lR.width); svg.setAttribute("height", lR.height);
+    var x1 = bjR.right - lR.left + 3, x2 = olR.left - lR.left - 4, xm = x1 + (x2 - x1) / 2, d = "";
+    pos.forEach(function (p) {
+      if (p.mid === null) return;
+      var y1 = olR.top - lR.top + p.mid, y2 = olR.top - lR.top + p.top + NAVN;
+      d += "M" + x1 + " " + y1 + "H" + xm + "V" + y2 + "H" + x2;
+    });
+    svg.innerHTML = '<path d="' + d + '" fill="none" stroke="#3F4A54" stroke-width="1"/>';
+  }
+  var placerVent;
+  window.addEventListener("resize", function () { clearTimeout(placerVent); placerVent = setTimeout(placerForklaringer, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placerForklaringer);
+
   function opdater() {
     var res = R.beregn(forloeb, katalog, RAMME, FARVER);
     tegnStatus(res);
@@ -350,6 +419,7 @@
     tegnBjaelke(res);
     tegnListe(res);
     tegnTilfoej();
+    placerForklaringer();
     if (fokusEfter) {
       var f = $(fokusEfter);
       if (f) { if (fokusEfter === "forloeb-status") f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); }

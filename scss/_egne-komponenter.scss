@@ -691,6 +691,14 @@ $bj-tekst-lys: (0: true, 1: false, 2: true, 3: false); // hvid tekst på farven?
     bottom: calc(var(--ramme) * var(--u));
     border-top: 2px solid #1a1a1a;
 }
+.bjaelke-tilbage { box-shadow: none; }
+.bjaelke-streger { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.bjaelke-layout { position: relative; }
+ol.bjaelke-liste.bjaelke-liste-placeret {
+    position: relative;
+    align-self: stretch;
+    > li.bjaelke-punkt { position: absolute; left: 0; right: 0; padding: 0 !important; border-bottom: 0; }
+}
 .bjaelke-skala {
     position: absolute;
     right: calc(100% + 6px);
