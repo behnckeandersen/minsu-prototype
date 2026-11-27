@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Forside – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202611271815">
+  <link rel="stylesheet" href="css/minsu.css?v=202611271827">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -27,21 +27,32 @@
   <main id="main-content">
     <div class="container">
       <h1 id="hilsen" class="mt-7">Hej</h1>
-      <p class="font-lead">Her er dit overblik over din SU.</p>
+      <p class="font-lead">Her er det vigtigste for dig lige nu.</p>
 
-      <ul class="card-row row mt-6" aria-label="Overblik">
-        <li class="col-12 col-md-6" id="ansoegning-boks">
-          <a class="card forside-kort" href="ansoegning.html">
-            <div class="card-content">
-              <span class="card-subheading">Din SU-ansøgning</span>
-              <h2 class="card-heading">Se status på din ansøgning</h2>
-              <p><span id="ansoegning-status" class="badge">Status</span></p>
-              <p id="ansoegning-tekst"></p>
-            </div>
-            <svg class="icon-svg card-icon" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#arrow-forward"></use></svg>
-          </a>
-        </li>
-        <li class="col-12 col-md-6">
+      <!-- Personligt overblik. Byggeklodserne er faste; rækkefølge og fremhævning følger regler i js/forside.js -->
+      <div class="dash mt-6 mb-8" id="dash">
+        <a class="card forside-kort dash-ansoegning" id="dash-ansoegning" href="ansoegning.html" hidden>
+          <div class="card-content">
+            <span class="card-subheading">Din SU-ansøgning</span>
+            <h2 class="card-heading">Se status på din ansøgning</h2>
+            <p><span class="badge badge-warning">I gang</span> <span id="dash-ansoegning-tekst"></span></p>
+          </div>
+          <svg class="icon-svg card-icon" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#arrow-forward"></use></svg>
+        </a>
+
+        <section class="dash-aar" id="dash-aar" aria-labelledby="dash-aar-titel">
+          <h2 class="dash-titel" id="dash-aar-titel"></h2>
+          <p class="dash-aar-hoved" id="dash-aar-hoved"></p>
+          <div class="aar-graf" id="aar-graf" role="img"></div>
+          <ul class="aar-forklaring no-max-width" aria-hidden="true">
+            <li><i class="aar-f-su"></i>Måneder med SU</li>
+            <li><i class="aar-f-ind"></i>Din indkomst</li>
+            <li><i class="aar-f-graense"></i>Grænse pr. SU-måned</li>
+          </ul>
+          <p class="dash-aar-tekst" id="dash-aar-tekst"></p>
+        </section>
+
+        <div class="dash-duo">
           <a class="card forside-kort" href="klip.html">
             <div class="card-content">
               <span class="card-subheading">Dine klip</span>
@@ -50,8 +61,17 @@
             </div>
             <svg class="icon-svg card-icon" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#arrow-forward"></use></svg>
           </a>
-        </li>
-      </ul>
+          <div class="card dash-udbetaling">
+            <div class="card-content">
+              <span class="card-subheading">Næste udbetaling</span>
+              <h2 class="card-heading" id="udb-tal"></h2>
+              <p id="udb-tekst"></p>
+            </div>
+          </div>
+        </div>
+
+        <p class="dash-hvorfor" id="dash-hvorfor" hidden></p>
+      </div>
     </div>
 
     <section class="baand-su" aria-labelledby="situation-overskrift">
@@ -71,9 +91,9 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202611271815"></script>
-  <script src="js/scenarie.js?v=202611271815"></script>
-  <script src="js/forside.js?v=202611271815"></script>
+  <script src="data/freja.js?v=202611271827"></script>
+  <script src="js/scenarie.js?v=202611271827"></script>
+  <script src="js/forside.js?v=202611271827"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
 </body>
