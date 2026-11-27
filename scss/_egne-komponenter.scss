@@ -603,3 +603,163 @@ $vt-daempet: #3F4A54;     // ca. 8:1 på $vt-spor
     border-top: 1px solid $vt-linje;
     p { max-width: 60ch; }
 }
+
+// ------------------------------------------------------------
+// Version B: klipbjælken (klip-b.html). Lodret bjælke 0-58 + forløbet som liste.
+// ------------------------------------------------------------
+$bj-tekst-lys: (0: true, 1: false, 2: true, 3: false); // hvid tekst på farven?
+.bjaelke-layout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: func.units(5);
+    align-items: end;
+    padding: func.units(5) func.units(4) func.units(5) func.units(6);
+    border-bottom: 1px solid $vt-linje;
+    --u: 7px;
+    @include mixins.media-breakpoint-up(md) { --u: 9px; gap: func.units(7); padding-left: func.units(8); }
+}
+.bjaelke-kolonne { display: flex; flex-direction: column; align-items: center; gap: func.units(3); }
+.bjaelke-ramme-knap {
+    background: none;
+    border: 0;
+    padding: 2px 4px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: su.$su-blaa;
+    text-decoration: underline;
+    cursor: pointer;
+    &:focus-visible { outline: 3px solid su.$su-blaa; outline-offset: 2px; }
+}
+.bjaelke {
+    position: relative;
+    width: 64px;
+    height: calc(var(--enheder) * var(--u));
+    @include mixins.media-breakpoint-up(md) { width: 80px; }
+    // Rammen: de 58 klip som en hvid ramme
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        height: calc(var(--ramme) * var(--u));
+        background-color: #fff;
+        box-shadow: inset 0 0 0 1px $klip-kant;
+        border-radius: 4px;
+    }
+}
+.bjaelke-stak {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    border-radius: 4px;
+    overflow: visible;
+}
+.bjaelke-del {
+    height: calc(var(--n) * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -1px 0 #fff;
+    color: #1a1a1a;
+    &:first-child { border-radius: 0 0 4px 4px; }
+}
+.bjaelke-tal { font-size: 1.3rem; font-weight: 700; line-height: 1; }
+@each $nr, $farve in $klip-farver {
+    .bjaelke-farve-#{$nr} { background-color: $farve; @if map-get($bj-tekst-lys, $nr) { color: #fff; } }
+    .bjaelke-farve-#{$nr}.bjaelke-planlagt { background-color: rgba($farve, 0.4); color: #1a1a1a; }
+    .bjaelke-farve-#{$nr}.bjaelke-afventer {
+        background: repeating-linear-gradient(45deg, rgba($farve, 0.3) 0 5px, rgba($farve, 0.14) 5px 10px), #fff;
+        box-shadow: inset 0 0 0 1px rgba($farve, 0.7);
+        color: #1a1a1a;
+    }
+    .bjaelke-farve-#{$nr}.bjaelke-mangler {
+        background: repeating-linear-gradient(45deg, rgba($farve, 0.55) 0 3px, #fff 3px 7px);
+        outline: 2px dashed su.$su-blaa;
+        outline-offset: -2px;
+        color: #1a1a1a;
+    }
+}
+.bjaelke-stoppet { background-color: $klip-stoppet; color: #1a1a1a; }
+.bjaelke-stoppet.bjaelke-mangler { background: repeating-linear-gradient(45deg, rgba($klip-stoppet, 0.6) 0 3px, #fff 3px 7px); }
+.bjaelke-del.bjaelke-mangler { min-height: 20px; }
+.bjaelke-mangler .bjaelke-tal { background: #fff; padding: 1px 4px; border-radius: 2px; }
+.bjaelke-pause { height: 0; border-top: 2px dashed #3F4A54; margin: 0 -6px; }
+.bjaelke-rammelinje {
+    position: absolute;
+    left: -8px; right: -8px;
+    bottom: calc(var(--ramme) * var(--u));
+    border-top: 2px solid #1a1a1a;
+}
+.bjaelke-skala {
+    position: absolute;
+    right: calc(100% + 6px);
+    bottom: calc(var(--t) * var(--u));
+    transform: translateY(50%);
+    font-size: 1.2rem;
+    color: $vt-daempet;
+}
+
+// Listen ved siden af bjælken
+ol.bjaelke-liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-self: end;
+    > li { margin: 0; padding: 0; max-width: none; &::before { content: none !important; } }
+}
+.bjaelke-punkt {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    gap: func.units(3);
+    align-items: start;
+    padding: func.units(3) 0 !important;
+    border-bottom: 1px solid $vt-linje;
+    &:last-child { border-bottom: 0; }
+}
+.bjaelke-farve {
+    width: 16px; height: 16px;
+    margin-top: 3px;
+    border-radius: 3px;
+}
+.bjaelke-tom { background: #fff; box-shadow: inset 0 0 0 1px $klip-kant; }
+.bjaelke-farve-mangler { background: repeating-linear-gradient(45deg, rgba(su.$su-blaa, 0.5) 0 2px, #fff 2px 5px); outline: 1.5px dashed su.$su-blaa; outline-offset: -1.5px; }
+.bjaelke-farve-pause { background: none; border: 2px dashed #3F4A54; }
+.bjaelke-farve-ugyldig { background: none; border: 2px dashed $klip-stoppet; }
+.bjaelke-punkt-tekst { display: flex; flex-direction: column; min-width: 0; }
+.bjaelke-navn { font-weight: 600; .badge { margin-left: func.units(2); font-weight: 400; } }
+.bjaelke-meta { font-size: 1.4rem; color: $vt-daempet; }
+.bjaelke-handlinger { display: flex; align-items: center; gap: func.units(3); .function-link { white-space: nowrap; } }
+.bjaelke-fjern {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid $vt-linje;
+    background: #fff;
+    font-size: 2rem;
+    line-height: 1;
+    color: #1a1a1a;
+    cursor: pointer;
+    &:hover { border-color: su.$su-blaa; }
+    &:focus-visible { outline: 3px solid su.$su-blaa; outline-offset: 1px; }
+}
+.bjaelke-punkt-panel { padding-bottom: func.units(3) !important; border-bottom: 1px solid $vt-linje; .erstat-panel { margin-top: 0; } }
+.ramme-forklaring {
+    padding: func.units(4) func.units(5);
+    border-bottom: 1px solid $vt-linje;
+    p { max-width: 60ch; }
+    p:first-child { margin-top: 0; }
+}
+.bjaelke-tilfoej {
+    padding: func.units(5);
+    .button-primary { margin-top: func.units(3); }
+    .form-group { margin-top: func.units(5); }
+}
+.bjaelke-tilfoej-titel { margin: 0; font-size: 1.8rem; }
+.erstat-plads { padding: func.units(4) func.units(5); border-bottom: 1px solid $vt-linje; .erstat-panel { margin-top: 0; } }
+// Mobil: handlinger under teksten, smallere bjælke, så listen får plads
+@include mixins.media-breakpoint-down(sm) {
+    .bjaelke { width: 52px; }
+    .bjaelke-layout { gap: func.units(4); padding-left: func.units(5); padding-right: func.units(3); }
+    .bjaelke-punkt { grid-template-columns: 16px minmax(0, 1fr); }
+    .bjaelke-handlinger { grid-column: 2; }
+}

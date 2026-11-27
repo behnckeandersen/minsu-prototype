@@ -29,46 +29,13 @@
   function ikon(navn) { return '<svg class="icon-svg" aria-hidden="true" focusable="false"><use href="' + IKON + navn + '"></use></svg>'; }
   function maaneder(n) { return n + (n === 1 ? " måned" : " måneder"); }
   function klip(n) { return n + " klip"; }
-  function erGrund(u) { return u.type === "Bachelor" || u.type === "Professionsbachelor"; }
+  var erGrund = window.KlipRegler.erGrund;
 
-  function bachelorFoer(index) {
-    for (var j = 0; j < index && j < forloeb.length; j++) {
-      var b = forloeb[j];
-      if (b.slags === "uddannelse" && !b.stopEfter && erGrund(katalog[b.uddannelseId])) return true;
-    }
-    return false;
-  }
+  function bachelorFoer(index) { return window.KlipRegler.bachelorFoer(forloeb, katalog, index); }
 
   // ---------- Beregning ----------
-  function beregn() {
-    var brugt = 0, mangler = 0, udenSU = 0, farveNr = 0;
-    var blokke = forloeb.map(function (b, i) {
-      var r = { blok: b, index: i };
-      if (b.slags === "uddannelse") {
-        var u = katalog[b.uddannelseId];
-        var maanederIalt = b.stopEfter ? b.stopEfter : u.klip;
-        var afm = b.stopEfter ? 0 : Object.keys(b.afmeldt || {}).length;
-        var behov = maanederIalt - afm;
-        r.maanederIalt = maanederIalt;
-        var tilbage = Math.max(0, RAMME - brugt);
-        r.u = u;
-        r.behov = behov;
-        r.ugyldig = u.type === "Kandidat" && !bachelorFoer(i);
-        r.bruger = r.ugyldig ? 0 : Math.min(behov, tilbage);
-        r.mangler = r.ugyldig ? 0 : behov - r.bruger;
-        r.nr = farveNr + 1;
-        r.farve = farveNr++ % FARVER;
-        brugt += r.bruger;
-        mangler += r.mangler;
-      } else if (b.slags === "forsinkelse") {
-        udenSU += b.maaneder;
-      }
-      return r;
-    });
-    return { blokke: blokke, brugt: brugt, mangler: mangler, tilbage: Math.max(0, RAMME - brugt), udenSU: udenSU };
-  }
+  function beregn() { return window.KlipRegler.beregn(forloeb, katalog, RAMME, FARVER); }
 
-  // ---------- Status øverst ----------
   var MDR_LANG = ["januar","februar","marts","april","maj","juni","juli","august","september","oktober","november","december"];
 
   // Øjebliksbillede øverst: fast, bygger kun på de rigtige data
