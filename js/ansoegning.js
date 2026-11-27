@@ -62,18 +62,6 @@
     fase === 3 ? "Din afgørelse er klar" :
     "Din ansøgning er på vej";
 
-  var FASER = ["Modtaget", "Behandles", "Afgørelse", "Udbetalt"];
-  var ol = $("ans-faser");
-  FASER.forEach(function (navn, f) {
-    var li = document.createElement("li");
-    var tilstand = f < fase ? "faerdig" : f === fase ? "nu" : "senere";
-    li.className = "ans-fase ans-fase-" + tilstand;
-    if (tilstand === "nu") li.setAttribute("aria-current", "step");
-    li.innerHTML = '<span class="ans-fase-prik" aria-hidden="true"></span><span class="ans-fase-navn">' + navn +
-      '<span class="sr-only">' + (tilstand === "faerdig" ? ", færdig" : tilstand === "nu" ? ", i gang" : ", kommer senere") + '</span></span>';
-    ol.appendChild(li);
-  });
-
   $("ans-nu").innerHTML = nu < 0
     ? "Din SU er beregnet, og din første udbetaling er sendt. Næste udbetaling kommer den sidste bankdag i måneden."
     : "<strong>Lige nu:</strong> " + trin[nu].titel + ". Forventet færdig " + smaat(trin[nu].naar) + ".";
