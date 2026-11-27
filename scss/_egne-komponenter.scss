@@ -272,9 +272,9 @@ $klip-kant: #A9B8C4;
 // Scenarievælger i headeren (kun til test af prototypen)
 // ------------------------------------------------------------
 .solution-info-inner { position: relative; }
+.solution-info-inner .additional-info { margin-left: auto; }
 .scenarie-vaelger {
-    margin-left: auto;
-    padding-left: func.units(4);
+    margin-left: func.units(5);
     align-self: center;
 }
 .scenarie-knap {
@@ -362,3 +362,54 @@ $klip-kant: #A9B8C4;
     &:hover { border-color: inherit; }
 }
 .soeg-kraever { display: block; font-size: 1.4rem; color: func.color('gray-600'); margin-top: func.units(1); }
+
+// ------------------------------------------------------------
+// Forløbet som én liste: FDS-accordion pr. uddannelse + klippekort
+// ------------------------------------------------------------
+ul.forloeb {
+    margin-top: func.units(4);
+    max-width: none;
+    padding: 0;
+}
+ul.forloeb > .forloeb-gruppe {
+    background-color: func.color('white');
+    border: func.border('very-low-contrast');
+    border-left: 6px solid $klip-kant;
+    border-radius: func.border-radius('medium');
+    margin-bottom: func.units(3);
+    overflow: hidden;
+}
+@each $nr, $farve in $klip-farver {
+    ul.forloeb > .forloeb-farve-#{$nr} { border-left-color: $farve; }
+}
+ul.forloeb > .forloeb-stoppet { border-left-color: $klip-stoppet; }
+ul.forloeb > .forloeb-ugyldig { border-left-style: dashed; }
+ul.forloeb > .forloeb-pause { border-left: 6px dashed $klip-stoppet; background-color: su.$su-graa-baggrund; }
+ul.forloeb > .forloeb-rest { border: 2px dashed $klip-kant; }
+
+.forloeb-gruppe-hoved { margin: 0; }
+.forloeb-gruppe .accordion-button {
+    border-radius: 0;
+    .badge { margin-left: func.units(2); font-weight: 400; }
+    .icon_text { color: su.$su-blaa; font-weight: 600; }
+}
+.forloeb-gruppe .accordion-content {
+    border-radius: 0;
+    > p { max-width: 60ch; }
+    .button { margin-top: func.units(3); }
+}
+.forloeb-felter {
+    padding: func.units(3) func.units(4) func.units(3) func.units(2);
+    &:empty { display: none; }
+}
+.forloeb-note { margin: 0 0 0 func.units(3); color: func.color('gray-600'); max-width: 60ch; }
+.forloeb-funktion { display: flex; margin-top: func.units(4); }
+.forloeb-stop { margin-top: func.units(4); }
+.forloeb-knapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: func.units(3);
+    .button { margin-top: func.units(3); }
+}
+.forloeb-pause-valg { margin-top: func.units(5); }
+ul.forloeb { list-style: none; > li::before { content: none !important; } }
