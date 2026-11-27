@@ -80,31 +80,44 @@ $klip-kant: #A9B8C4;
 }
 .klip-overblik-tekst { margin-top: func.units(2); }
 
-// Klippekortet: ét felt pr. klip, 12 pr. række = ét år.
-.klippekort {
-    margin-top: func.units(5);
-}
+// Klippekortet som tidslinje: én række pr. semester.
+.klippekort { margin-top: func.units(5); }
 .klip-raekke {
     display: grid;
-    grid-template-columns: 3.6rem 1fr 3.2rem;
-    align-items: center;
-    gap: func.units(2);
-    margin-bottom: 4px;
+    grid-template-columns: 6.4rem minmax(0, 24rem) 3.6rem;
     justify-content: start;
-    @include mixins.media-breakpoint-up(md) { grid-template-columns: 4.4rem minmax(0, 48rem) 4rem; }
+    align-items: center;
+    gap: func.units(3);
+    margin-bottom: 4px;
 }
 .klip-felter {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 4px;
-    max-width: 48rem;
 }
 .klip-aar, .klip-sum {
     font-size: 1.4rem;
     color: func.color('gray-600');
     white-space: nowrap;
 }
+.klip-aar { text-align: right; }
 .klip-sum { text-align: right; font-variant-numeric: tabular-nums; }
+.klip-kolonner { margin-bottom: func.units(1); }
+.klip-gruppe {
+    margin: func.units(4) 0 func.units(2) 0;
+    padding-left: calc(6.4rem + #{func.units(3)});
+    font-weight: 600;
+    font-size: 1.6rem;
+}
+.klip-raekke-pause { margin: func.units(3) 0; }
+.klip-tom-tekst {
+    display: block;
+    padding: func.units(1) func.units(3);
+    border: 2px dashed $klip-kant;
+    border-radius: 2px;
+    font-size: 1.4rem;
+    color: func.color('gray-600');
+}
 .klip {
     display: inline-block;
     aspect-ratio: 1 / 1;

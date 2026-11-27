@@ -8,6 +8,8 @@
   var RAMME = window.PROTOTYPE_DATA.klip.samlet;
   var IKON = "assets/fds/img/all-svg-icons.svg#";
   var FARVER = 4; // antal farver til uddannelser, se scss/_egne-komponenter.scss
+  // Antal semestre pr. uddannelsestype (bruges kun til at tegne klippekortet).
+  var SEMESTRE = { "Bachelor": 6, "Kandidat": 4, "Professionsbachelor": 7 };
 
   var katalog = {};
   window.UDDANNELSER.forEach(function (u) { katalog[u.id] = u; });
@@ -73,36 +75,69 @@
     var kort = $("klippekort");
     kort.innerHTML = "";
     var forklaring = {};
+    var talt = 0; // klip talt indtil nu i hele forløbet
+
+    function raekke(label, indhold, sum, ekstraCls) {
+      var r = el("div", "klip-raekke" + (ekstraCls ? " " + ekstraCls : ""));
+      r.appendChild(el("span", "klip-aar", label));
+      r.appendChild(indhold);
+      r.appendChild(el("span", "klip-sum", sum));
+      kort.appendChild(r);
+    }
+    function sumTekst() { return talt > RAMME ? "+" + (talt - RAMME) : String(talt); }
+
+    var top = el("div", "klip-raekke klip-kolonner");
+    top.appendChild(el("span", "klip-aar", "Semester"));
+    top.appendChild(el("span", "", ""));
+    top.appendChild(el("span", "klip-sum", "I alt"));
+    kort.appendChild(top);
+
     res.blokke.forEach(function (r) {
-      if (r.blok.slags !== "uddannelse" || r.ugyldig) return;
+      var b = r.blok;
+      if (b.slags === "pause" || b.slags === "forsinkelse") {
+        var tekst = el("span", "klip-tom-tekst", maaneder(b.maaneder) + " uden SU · 0 klip");
+        raekke(b.slags === "pause" ? "Pause" : "Ekstra", tekst, sumTekst(), "klip-raekke-pause");
+        return;
+      }
+      if (r.ugyldig) return;
+
       var cls = "klip klip-farve-" + r.farve;
-      if (r.blok.afventer) cls += " klip-afventer";
-      if (r.blok.stopEfter) cls = "klip klip-stoppet";
-      var brugtNu = r.blok.stopEfter ? 0 : Math.min(r.blok.brugt || 0, r.bruger);
+      if (b.afventer) cls += " klip-afventer";
+      var brugtNu = b.stopEfter ? 0 : Math.min(b.brugt || 0, r.behov);
       var brugtCls = "klip klip-farve-" + r.farve;
       if (brugtNu) cls += " klip-planlagt";
-      for (var i = 0; i < r.bruger; i++) kort.appendChild(el("span", i < brugtNu ? brugtCls : cls));
-      if (brugtNu) forklaring["brugt" + r.index] = { cls: brugtCls, tekst: "Brugt indtil nu på " + r.u.navn.toLowerCase() };
-      var noegle = r.blok.stopEfter ? "stoppet" : ("u" + r.index);
-      forklaring[noegle] = r.blok.stopEfter
-        ? { cls: "klip klip-stoppet", tekst: "Brugt klip" }
-        : { cls: cls, tekst: (brugtNu ? "Resten af " : "") + r.u.type.toLowerCase().replace(/^./, function (c) { return brugtNu ? c : c.toUpperCase(); }) + " i " + r.u.navn.toLowerCase() + (r.blok.afventer ? " (afventer)" : "") };
-    });
-    for (var j = 0; j < res.tilbage; j++) kort.appendChild(el("span", "klip klip-tilbage"));
-    for (var k = 0; k < res.mangler; k++) kort.appendChild(el("span", "klip klip-mangler"));
 
-    // Del felterne op i rækker med 12 klip, så hver række svarer til ét år.
-    var felter = Array.prototype.slice.call(kort.children);
-    kort.innerHTML = "";
-    for (var r0 = 0; r0 < felter.length; r0 += 12) {
-      var raekke = el("div", "klip-raekke");
-      raekke.appendChild(el("span", "klip-aar", "År " + (r0 / 12 + 1)));
-      var felt = el("div", "klip-felter");
-      felter.slice(r0, r0 + 12).forEach(function (f) { felt.appendChild(f); });
-      raekke.appendChild(felt);
-      var slut = Math.min(r0 + 12, felter.length);
-      raekke.appendChild(el("span", "klip-sum", slut > RAMME && r0 < RAMME ? RAMME + "+" : String(slut)));
-      kort.appendChild(raekke);
+      kort.appendChild(el("p", "klip-gruppe", r.u.type + " i " + r.u.navn.toLowerCase() +
+        (b.stopEfter ? ", stopper efter " + maaneder(b.stopEfter) : "") + (b.afventer ? " (afventer)" : "")));
+
+      // Fordel uddannelsens klip på semestre, for eksempel 34 = 6+6+6+6+5+5.
+      var sem = SEMESTRE[r.u.type] || 6;
+      var base = Math.floor(r.u.klip / sem), rest = r.u.klip % sem;
+      var k = 0;
+      for (var si = 0; si < sem && k < r.behov; si++) {
+        var antal = Math.min(base + (si < rest ? 1 : 0), r.behov - k);
+        var felt = el("div", "klip-felter");
+        for (var x = 0; x < antal; x++, k++, talt++) {
+          var c = talt >= RAMME ? "klip klip-mangler" : b.stopEfter ? "klip klip-stoppet" : (k < brugtNu ? brugtCls : cls);
+          felt.appendChild(el("span", c));
+        }
+        raekke((si + 1) + ".", felt, sumTekst());
+      }
+
+      if (brugtNu) forklaring["brugt" + r.index] = { cls: brugtCls, tekst: "Brugt indtil nu på " + r.u.navn.toLowerCase() };
+      var noegle = b.stopEfter ? "stoppet" : ("u" + r.index);
+      forklaring[noegle] = b.stopEfter
+        ? { cls: "klip klip-stoppet", tekst: "Brugt klip" }
+        : { cls: cls, tekst: (brugtNu ? "Resten af " : "") + r.u.type.toLowerCase().replace(/^./, function (c) { return brugtNu ? c : c.toUpperCase(); }) + " i " + r.u.navn.toLowerCase() + (b.afventer ? " (afventer)" : "") };
+    });
+
+    if (res.tilbage) {
+      kort.appendChild(el("p", "klip-gruppe", "Klip tilbage"));
+      for (var t0 = 0; t0 < res.tilbage; t0 += 6) {
+        var f2 = el("div", "klip-felter");
+        for (var y = t0; y < Math.min(t0 + 6, res.tilbage); y++) { f2.appendChild(el("span", "klip klip-tilbage")); talt++; }
+        raekke("", f2, String(talt));
+      }
     }
 
     kort.setAttribute("aria-label", "Klippekort: " + res.brugt + " af " + RAMME + " klip brugt" +
