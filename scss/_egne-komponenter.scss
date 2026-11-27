@@ -79,6 +79,14 @@ $klip-kant: #A9B8C4;
     @include mixins.media-breakpoint-up(md) { font-size: 3.6rem; }
 }
 .klip-overblik-tekst { margin-top: func.units(2); }
+.forloeb-resultat {
+    border-left: 4px solid #28506E;
+    background-color: #F1F2F1;
+    padding: func.units(4) func.units(5);
+    margin-top: func.units(5);
+    .klip-forklaring { margin-top: func.units(3); }
+}
+.forloeb-resultat-tal { margin: 0; font-size: 1.8rem; font-weight: 600; color: #28506E; }
 
 // Klippekortet som tidslinje: én række pr. semester.
 .klippekort { margin-top: func.units(5); }

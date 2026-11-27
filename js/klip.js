@@ -69,14 +69,34 @@
   }
 
   // ---------- Status øverst ----------
-  function tegnStatus(res) {
-    if (res.mangler > 0) {
-      $("klip-status").textContent = "mangler du " + klip(res.mangler);
-      $("klip-status-tekst").textContent = "Forløbet kræver " + (res.brugt + res.mangler) + " klip, og du har " + RAMME + ". Se dine muligheder nedenfor.";
+  var MDR_LANG = ["januar","februar","marts","april","maj","juni","juli","august","september","oktober","november","december"];
+
+  // Øjebliksbillede øverst: fast, bygger kun på de rigtige data
+  function tegnOejebliksbillede() {
+    var d = window.PROTOTYPE_DATA;
+    var dato = d.idag.split("-");
+    $("klip-dato").textContent = "Status " + Number(dato[2]) + ". " + MDR_LANG[Number(dato[1]) - 1] + " " + dato[0];
+    var brugtIalt = d.klip.brugt || 0;
+    $("klip-status").textContent = "Du har " + klip(RAMME - brugtIalt) + " tilbage";
+    var nu = d.klip.forloeb.filter(function (b) { return b.slags === "uddannelse"; })[0];
+    if (!nu) { $("klip-status-tekst").textContent = "Du har " + RAMME + " klip i alt."; return; }
+    var u = katalog[nu.uddannelseId];
+    var navn = u.type.toLowerCase() + " i " + u.navn.toLowerCase();
+    var t;
+    if (nu.afventer) {
+      t = "Du har søgt SU til en " + navn + ". Ansøgningen er under behandling. Uddannelsen giver " + klip(u.klip) + ", og du har ikke brugt nogen endnu.";
     } else {
-      $("klip-status").textContent = "har du " + klip(res.tilbage) + " tilbage";
-      $("klip-status-tekst").textContent = "Du bruger " + res.brugt + " af dine " + RAMME + " klip.";
+      var b = nu.brugt || 0;
+      t = "Du er i gang med en " + navn + ", som giver " + klip(u.klip) + ". Du har brugt " + b + " af dem, så der er " + (u.klip - b) + " tilbage på uddannelsen.";
     }
+    $("klip-status-tekst").textContent = t + " I alt har du " + RAMME + " klip til videregående uddannelser.";
+  }
+
+  // Resultatet af det forløb, man afprøver
+  function tegnStatus(res) {
+    $("forloeb-status").textContent = res.mangler > 0
+      ? "Med dette forløb mangler du " + klip(res.mangler) + "."
+      : "Med dette forløb har du " + klip(res.tilbage) + " tilbage.";
   }
 
   // ---------- Muligheder ----------
@@ -86,7 +106,7 @@
     boks.hidden = false;
     var dele = [];
     if (res.mangler) {
-      $("muligheder-overskrift").textContent = "Du mangler " + klip(res.mangler) + ". Det kan du gøre";
+      $("muligheder-overskrift").textContent = "Det kan du gøre, når klippene ikke rækker";
       dele.push("<p>Når dine klip er brugt, kan du stadig gøre din uddannelse færdig. Det er de mest almindelige muligheder:</p>");
     } else {
       $("muligheder-overskrift").textContent = "Du har " + maaneder(res.udenSU) + " uden SU. Det kan du gøre";
@@ -147,7 +167,8 @@
     knap.addEventListener("click", function () {
       if (aabne[noegle]) delete aabne[noegle]; else aabne[noegle] = true;
       fokusEfter = "knap-" + noegle;
-      opdater();
+      tegnOejebliksbillede();
+  opdater();
     });
     knap.id = "knap-" + noegle;
     h.appendChild(knap);
@@ -273,7 +294,8 @@
         var n = forloeb[r.index + 1];
         delete b.stopEfter;
         if (n && n.slags === "uddannelse" && !n.brugt) forloeb.splice(r.index + 1, 1);
-        opdater();
+        tegnOejebliksbillede();
+  opdater();
       }));
     } else if (erstatter === b) {
       c.appendChild(erstatPanel(r.index, b));
@@ -394,7 +416,8 @@
     forloeb.splice(ved, 0, ny);
     aabne = {};                       // luk alt, så man ser resultatet
     fokusEfter = "knap-" + ny.id;
-    opdater();
+    tegnOejebliksbillede();
+  opdater();
     var g = $("knap-" + ny.id);
     if (g) g.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -402,7 +425,8 @@
     forloeb.splice(forloeb.indexOf(b), 1);
     delete aabne[b.id];
     if (erstatter === b) erstatter = null;
-    opdater();
+    tegnOejebliksbillede();
+  opdater();
   }
   function skiftAfmeldt(blok, nr) {
     var ny = {};
@@ -428,5 +452,6 @@
     if (fokusEfter) { var f = $(fokusEfter); if (f) f.focus({ preventScroll: fokusEfter.indexOf("knap-") === 0 }); fokusEfter = null; }
   }
 
+  tegnOejebliksbillede();
   opdater();
 })();
