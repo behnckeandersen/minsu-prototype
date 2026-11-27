@@ -313,3 +313,26 @@ $klip-kant: #A9B8C4;
     margin-top: func.units(4);
     .button { margin: 0; }
 }
+
+// Kandidat uden bachelor før: tæller ikke med
+.klods.klods-ugyldig {
+    border-left-style: dashed;
+    border-left-color: $klip-kant;
+    .klods-navn, .klods-tal-stort { color: func.color('gray-600'); }
+}
+
+// "Hvad skifter du til?" i den stoppede uddannelse
+.erstat-panel {
+    margin-top: func.units(4);
+    padding: func.units(4);
+    background-color: su.$su-graa-baggrund;
+    border-radius: func.border-radius('medium');
+}
+.erstat-titel { margin: 0; font-size: 1.8rem; }
+.soeg-resultat:disabled {
+    cursor: not-allowed;
+    background: su.$su-graa-baggrund;
+    .soeg-navn, .soeg-klip { color: func.color('gray-600'); }
+    &:hover { border-color: inherit; }
+}
+.soeg-kraever { display: block; font-size: 1.4rem; color: func.color('gray-600'); margin-top: func.units(1); }

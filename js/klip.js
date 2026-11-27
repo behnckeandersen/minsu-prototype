@@ -15,6 +15,18 @@
   // Forløbet startes fra Frejas data. Kopi, så data-filen ikke ændres.
   var forloeb = window.PROTOTYPE_DATA.klip.forloeb.map(function (b) { return Object.assign({}, b); });
 
+  var erstatter = null; // uddannelsen, man lige har valgt at stoppe på, og som skal erstattes
+
+  function erGrunduddannelse(u) { return u.type === "Bachelor" || u.type === "Professionsbachelor"; }
+  // En kandidat kræver en færdig bachelor tidligere i forløbet.
+  function bachelorFoer(index) {
+    for (var j = 0; j < index && j < forloeb.length; j++) {
+      var b = forloeb[j];
+      if (b.slags === "uddannelse" && !b.stopEfter && erGrunduddannelse(katalog[b.uddannelseId])) return true;
+    }
+    return false;
+  }
+
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function ikon(navn) { return '<svg class="icon-svg" aria-hidden="true" focusable="false"><use href="' + IKON + navn + '"></use></svg>'; }
@@ -32,8 +44,9 @@
         var tilbage = Math.max(0, RAMME - brugt);
         r.u = u;
         r.behov = behov;
-        r.bruger = Math.min(behov, tilbage);
-        r.mangler = behov - r.bruger;
+        r.ugyldig = u.type === "Kandidat" && !bachelorFoer(i);
+        r.bruger = r.ugyldig ? 0 : Math.min(behov, tilbage);
+        r.mangler = r.ugyldig ? 0 : behov - r.bruger;
         r.nr = farveNr + 1;
         r.farve = farveNr++ % FARVER;
         brugt += r.bruger;
@@ -61,7 +74,7 @@
     kort.innerHTML = "";
     var forklaring = {};
     res.blokke.forEach(function (r) {
-      if (r.blok.slags !== "uddannelse") return;
+      if (r.blok.slags !== "uddannelse" || r.ugyldig) return;
       var cls = "klip klip-farve-" + r.farve;
       if (r.blok.afventer) cls += " klip-afventer";
       if (r.blok.stopEfter) cls = "klip klip-stoppet";
@@ -134,6 +147,11 @@
             : "Normeret til " + r.u.aar + (b.afventer ? ". Din ansøgning er under behandling." : ".");
         tal.innerHTML = '<span class="klods-tal-stort">' + r.behov + '</span> klip' +
           (r.mangler ? '<span class="klods-mangler">' + r.mangler + ' mangler</span>' : '');
+        if (r.ugyldig) {
+          li.classList.add("klods-ugyldig");
+          meta.textContent = "En kandidat kræver en færdig bachelor. Sæt en bachelor før kandidaten, så tæller den med.";
+          tal.innerHTML = '<span class="klods-tal-stort">' + r.behov + '</span> klip<span class="klods-mangler">tæller ikke med</span>';
+        }
       } else if (b.slags === "pause") {
         titel.innerHTML = '<span class="klods-type">Pause eller orlov</span><h3 class="klods-navn">' + maaneder(b.maaneder) + ' uden SU</h3>';
         meta.textContent = "Bruger ingen klip. Forløbet bliver " + maaneder(b.maaneder) + " længere.";
@@ -154,11 +172,11 @@
       var handl = el("div", "klods-handlinger");
       if (b.slags === "uddannelse") {
         if (b.stopEfter) {
-          handl.appendChild(knap("Gennemfør hele uddannelsen", "undo", function () { delete b.stopEfter; opdater(); }));
+          handl.appendChild(knap("Gennemfør hele uddannelsen", "undo", function () { delete b.stopEfter; if (erstatter === b) erstatter = null; opdater(); }));
         } else {
           if (b.brugt) {
             (function (blok) {
-              handl.appendChild(knap("Skift nu, efter " + maaneder(blok.brugt), "sync", function () { blok.stopEfter = blok.brugt; opdater(); }));
+              handl.appendChild(knap("Skift nu, efter " + maaneder(blok.brugt), "sync", function () { blok.stopEfter = blok.brugt; erstatter = blok; opdater(); fokusErstat(); }));
             })(b);
           }
           var stopId = "stop-" + i;
@@ -168,7 +186,7 @@
           sel.id = stopId;
           sel.appendChild(new Option("Vælg antal måneder", ""));
           for (var m = Math.max(1, (b.brugt || 0) + 1); m < r.u.klip; m++) sel.appendChild(new Option(maaneder(m), m));
-          sel.addEventListener("change", function () { if (sel.value) { b.stopEfter = Number(sel.value); opdater(); } });
+          sel.addEventListener("change", function () { if (sel.value) { b.stopEfter = Number(sel.value); erstatter = b; opdater(); fokusErstat(); } });
           wrap.appendChild(sel);
           handl.appendChild(wrap);
         }
@@ -177,6 +195,7 @@
         handl.appendChild(knap("Fjern", "delete", function () { forloeb.splice(i, 1); opdater(); }));
       }
       li.appendChild(handl);
+      if (b === erstatter) li.appendChild(erstatPanel(i));
       ol.appendChild(li);
     });
     ol.appendChild(forslagKlods());
@@ -241,23 +260,64 @@
     if (aabentPanel === "uddannelse") { $("soeg-uddannelse").value = ""; soeg(); $("soeg-uddannelse").focus(); }
   }
 
-  function soeg() {
-    var q = $("soeg-uddannelse").value.trim().toLowerCase();
-    var ul = $("soeg-resultater");
+  // Viser søgeresultater. indsaetVed = pladsen i forløbet, hvor uddannelsen sættes ind.
+  function visResultater(ul, q, indsaetVed, valgt, undtag) {
+    q = q.trim().toLowerCase();
     ul.innerHTML = "";
+    var kanKandidat = bachelorFoer(indsaetVed);
     var hits = window.UDDANNELSER.filter(function (u) {
-      return !q || (u.type + " " + u.navn).toLowerCase().indexOf(q) > -1;
-    }).slice(0, 8);
+      return u.id !== undtag && (!q || (u.type + " " + u.navn).toLowerCase().indexOf(q) > -1);
+    });
+    // Uden en færdig bachelor vises bacheloruddannelser først.
+    if (!kanKandidat) hits.sort(function (a, b) { return (a.type === "Kandidat") - (b.type === "Kandidat"); });
+    hits = hits.slice(0, 8);
     if (!hits.length) { ul.appendChild(el("li", "soeg-tom", "Ingen uddannelser matcher din søgning.")); return; }
     hits.forEach(function (u) {
       var li = el("li");
       var b = el("button", "soeg-resultat");
       b.type = "button";
-      b.innerHTML = '<span><span class="soeg-type">' + u.type + '</span><span class="soeg-navn">' + u.navn + '</span></span><span class="soeg-klip">' + u.klip + ' klip</span>';
-      b.addEventListener("click", function () { forloeb.push({ slags: "uddannelse", uddannelseId: u.id }); visPanel("uddannelse"); opdater(); });
+      var spaerret = u.type === "Kandidat" && !kanKandidat;
+      b.innerHTML = '<span><span class="soeg-type">' + u.type + '</span><span class="soeg-navn">' + u.navn + '</span>' +
+        (spaerret ? '<span class="soeg-kraever">Kræver en færdig bachelor først</span>' : '') +
+        '</span><span class="soeg-klip">' + u.klip + ' klip</span>';
+      if (spaerret) { b.disabled = true; b.setAttribute("aria-disabled", "true"); }
+      else b.addEventListener("click", function () {
+        forloeb.splice(indsaetVed, 0, { slags: "uddannelse", uddannelseId: u.id });
+        valgt();
+        opdater();
+      });
       li.appendChild(b);
       ul.appendChild(li);
     });
+  }
+
+  function soeg() {
+    visResultater($("soeg-resultater"), $("soeg-uddannelse").value, forloeb.length, function () { visPanel("uddannelse"); });
+  }
+
+  // Panel i den stoppede uddannelse: hvad skifter man til?
+  function erstatPanel(i) {
+    var panel = el("div", "erstat-panel");
+    panel.innerHTML =
+      '<h4 class="erstat-titel">Hvad skifter du til?</h4>' +
+      '<p class="form-hint mt-0">Den nye uddannelse kommer lige efter. En kandidat kræver stadig en færdig bachelor.</p>' +
+      '<div class="form-group mt-3"><label class="form-label" for="erstat-soeg">Søg efter en uddannelse</label>' +
+      '<input class="form-input" type="search" id="erstat-soeg" autocomplete="off"></div>';
+    var ul = el("ul", "soeg-resultater");
+    ul.setAttribute("aria-live", "polite");
+    panel.appendChild(ul);
+    var luk = knap("Jeg ved det ikke endnu", "close", function () { erstatter = null; opdater(); });
+    panel.appendChild(luk);
+    var input = panel.querySelector("#erstat-soeg");
+    function vis() { visResultater(ul, input.value, i + 1, function () { erstatter = null; }, forloeb[i].uddannelseId); }
+    input.addEventListener("input", vis);
+    vis();
+    return panel;
+  }
+
+  function fokusErstat() {
+    var f = $("erstat-soeg");
+    if (f) { f.closest(".klods").scrollIntoView({ behavior: "smooth", block: "start" }); f.focus({ preventScroll: true }); }
   }
 
   function fyldMaaneder(id, max, standard) {
