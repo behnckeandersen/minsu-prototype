@@ -794,3 +794,140 @@ ol.bjaelke-liste {
     .bjaelke-punkt { grid-template-columns: 16px minmax(0, 1fr); }
     .bjaelke-handlinger { grid-column: 2; }
 }
+
+// ------------------------------------------------------------
+// Status på SU-ansøgningen (ansoegning.html). Som at følge en pakke:
+// statusboks med fire faser + lodret tidslinje med hvert trin og dato.
+// ------------------------------------------------------------
+$ans-groen: #2E7D4F;   // færdig (5,1:1 mod hvid)
+$ans-senere: #8A949D;  // kommende trin
+.ans-status {
+    background-color: func.color('white');
+    border: func.border('very-low-contrast');
+    border-top: 6px solid su.$su-blaa;
+    border-radius: func.border-radius('medium');
+    padding: func.units(5);
+    margin-top: func.units(6);
+}
+.ans-status-overskrift {
+    margin-top: func.units(1);
+    font-size: 2.6rem;
+    line-height: 1.2;
+    @include mixins.media-breakpoint-up(md) { font-size: 3.2rem; }
+}
+// Fire faser vandret med prikker og streg imellem
+ol.ans-faser {
+    list-style: none;
+    margin: func.units(5) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    > li { margin: 0; padding: 0; &::before { content: none !important; } }
+}
+.ans-fase {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    // streg til næste fase
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: calc(50% + 10px);
+        right: calc(-50% + 10px);
+        height: 3px;
+        border-radius: 2px;
+        background: #D4DCE2;
+    }
+    &.ans-fase-faerdig:not(:last-child)::after { background: $ans-groen; }
+}
+.ans-fase-prik {
+    width: 19px; height: 19px;
+    border-radius: 50%;
+    border: 3px solid $ans-senere;
+    background: #fff;
+    .ans-fase-faerdig & { border-color: $ans-groen; background: $ans-groen; }
+    .ans-fase-nu & { border-color: su.$su-blaa; box-shadow: 0 0 0 4px rgba(su.$su-blaa, 0.2); }
+}
+.ans-fase-navn {
+    margin-top: func.units(2);
+    font-size: 1.3rem;
+    line-height: 1.3;
+    color: #3F4A54;
+    .ans-fase-nu & { font-weight: 700; color: #1a1a1a; }
+}
+.ans-nu { margin-top: func.units(5); }
+dl.ans-noegletal {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: func.units(1) func.units(4);
+    margin: func.units(4) 0 0;
+    padding: func.units(3) 0;
+    border-top: 1px solid #D4DCE2;
+    border-bottom: 1px solid #D4DCE2;
+    dt { font-weight: 400; color: #3F4A54; margin: 0; }
+    dd { font-weight: 600; margin: 0; }
+}
+.ans-tryg {
+    margin-top: func.units(4);
+    padding-left: func.units(3);
+    border-left: 4px solid $ans-groen;
+}
+
+// Lodret tidslinje
+ol.ans-tidslinje {
+    list-style: none;
+    margin: func.units(5) 0 0;
+    padding: 0;
+    > li { margin: 0; padding: 0; &::before { content: none !important; } }
+}
+.ans-trin {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: func.units(4);
+    padding-bottom: func.units(5) !important;
+    // lodret streg til næste trin
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 13px;
+        top: 30px;
+        bottom: 2px;
+        width: 3px;
+        border-radius: 2px;
+        background: #D4DCE2;
+    }
+    &.ans-trin-faerdig:not(:last-child)::after { background: $ans-groen; }
+}
+.ans-trin-prik {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 3px solid $ans-senere;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    svg { width: 18px; height: 18px; }
+    .ans-trin-faerdig & { border-color: $ans-groen; background: $ans-groen; }
+    .ans-trin-nu & { border-color: su.$su-blaa; box-shadow: 0 0 0 5px rgba(su.$su-blaa, 0.18); }
+}
+.ans-trin-naar { margin: 2px 0 0; font-size: 1.4rem; color: #3F4A54; }
+.ans-badge { margin-left: func.units(2); }
+.ans-trin-titel { margin: func.units(1) 0 0; font-size: 1.8rem; }
+.ans-trin-senere .ans-trin-titel { color: #3F4A54; font-weight: 600; }
+.ans-trin-tekst { margin-top: func.units(1); }
+.ans-trin-nu .ans-trin-indhold {
+    background: #EEF2F6;
+    border-radius: func.border-radius('medium');
+    padding: func.units(3) func.units(4);
+    margin-top: -#{func.units(3)};
+}
+.ans-note {
+    background: su.$su-graa-baggrund;
+    padding: func.units(4) func.units(5);
+    border-radius: func.border-radius('medium');
+}

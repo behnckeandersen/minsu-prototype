@@ -10,7 +10,7 @@
       normeretMaaneder: 34                      // su.dk: 3-årig bachelor = 34 klip
     },
     situationer: [
-      { id: "start",     ikon: "student",           titel: "Jeg skal starte på en uddannelse", tekst: "Søg SU og følg din ansøgning." },
+      { id: "start",     ikon: "student",           titel: "Jeg skal starte på en uddannelse", tekst: "Søg SU og følg din ansøgning.", href: "ansoegning.html" },
       { id: "kandidat",  href: "klip.html", ikon: "flag", titel: "Jeg vil læse en kandidat", tekst: "Se, om dine klip rækker." },
       { id: "orlov",     ikon: "hourglass",         titel: "Jeg vil holde orlov eller pause",  tekst: "Se, hvad det betyder for din SU." },
       { id: "skift",     href: "klip.html", ikon: "sync", titel: "Jeg vil skifte uddannelse", tekst: "Se, hvad der sker med dine klip." },
@@ -25,10 +25,10 @@
 
   window.SCENARIER = {
     "1": med({
-      titel: "Freja har lige søgt SU",
-      beskrivelse: "10. august 2027. Ansøgningen er under behandling, og hun har ikke brugt nogen klip.",
-      idag: "2027-08-10",
-      ansoegning: { sendt: "2027-08-02", status: "under-behandling" }, // modtaget | under-behandling | godkendt | afvist
+      titel: "Freja søgte SU i går",
+      beskrivelse: "Onsdag 4. august 2027. Hun sendte sin ansøgning i går aftes og vil se, hvor langt den er. Hun har ikke brugt nogen klip.",
+      idag: "2027-08-04",
+      ansoegning: { sendt: "2027-08-03", kl: "21.14", status: "under-behandling" }, // modtaget | under-behandling | godkendt | afvist
       klip: {
         samlet: 58,
         brugt: 0,
