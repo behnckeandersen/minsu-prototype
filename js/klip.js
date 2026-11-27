@@ -189,7 +189,7 @@
       var u = r.u;
       var badge = b.afventer ? ' <span class="badge badge-warning">Afventer</span>' : '';
       var titel = u.type + " i " + u.navn.toLowerCase() + badge;
-      var opsum = b.stopEfter ? "Stopper efter " + maaneder(b.stopEfter) : r.ugyldig ? "Tæller ikke med" : klip(u.klip);
+      var opsum = b.stopEfter ? "Skiftet efter " + maaneder(b.stopEfter) : r.ugyldig ? "Tæller ikke med" : klip(u.klip);
       var cls = "forloeb-farve-" + r.farve + (b.stopEfter ? " forloeb-stoppet" : "") + (r.ugyldig ? " forloeb-ugyldig" : "");
       var g = gruppe(b.id, cls, titel, opsum, "edit");
       udfyldUddannelse(g.indhold, r, b);
@@ -241,34 +241,27 @@
   function udfyldUddannelse(c, r, b) {
     var u = r.u;
     var tekst = b.stopEfter
-      ? "Du stopper efter " + maaneder(b.stopEfter) + ". De " + b.stopEfter + " brugte klip kommer ikke igen."
+      ? "Du skifter efter " + maaneder(b.stopEfter) + ". De " + b.stopEfter + " brugte klip kommer ikke igen."
       : b.brugt
         ? "Du har brugt " + b.brugt + " af " + u.klip + " klip. Der er " + (u.klip - b.brugt) + " tilbage på uddannelsen."
         : "Normeret til " + u.aar + " og " + klip(u.klip) + "." + (b.afventer ? " Din ansøgning er under behandling." : "");
     c.appendChild(el("p", "", tekst));
 
     if (b.stopEfter) {
-      if (erstatter === b) c.appendChild(erstatPanel(r.index));
-      else c.appendChild(funktionsKnap("Vælg, hvad du skifter til", "sync", function () { erstatter = b; aabne[b.id] = true; fokusEfter = "erstat-soeg"; opdater(); }));
-      c.appendChild(funktionsKnap("Gennemfør hele uddannelsen", "refresh", function () { delete b.stopEfter; if (erstatter === b) erstatter = null; opdater(); }));
+      c.appendChild(funktionsKnap("Fortryd skiftet", "refresh", function () {
+        var n = forloeb[r.index + 1];
+        delete b.stopEfter;
+        if (n && n.slags === "uddannelse" && !n.brugt) forloeb.splice(r.index + 1, 1);
+        opdater();
+      }));
+    } else if (erstatter === b) {
+      c.appendChild(erstatPanel(r.index, b));
     } else {
-      if (b.brugt) {
-        var nu = el("button", "button button-primary");
-        nu.type = "button";
-        nu.innerHTML = ikon("sync") + "Skift nu, efter " + maaneder(b.brugt);
-        nu.addEventListener("click", function () { stop(b, b.brugt); });
-        c.appendChild(nu);
-      }
-      var stopId = "stop-" + b.id;
-      var wrap = el("div", "form-group forloeb-stop");
-      wrap.innerHTML = '<label class="form-label" for="' + stopId + '">' + (b.brugt ? "Eller stop senere, efter" : "Skifter du undervejs? Stop efter") + '</label>';
-      var sel = el("select", "form-select");
-      sel.id = stopId;
-      sel.appendChild(new Option("Vælg antal måneder", ""));
-      for (var m = Math.max(1, (b.brugt || 0) + 1); m < u.klip; m++) sel.appendChild(new Option(maaneder(m), m));
-      sel.addEventListener("change", function () { if (sel.value) stop(b, Number(sel.value)); });
-      wrap.appendChild(sel);
-      c.appendChild(wrap);
+      var sk = el("button", "button button-primary");
+      sk.type = "button";
+      sk.innerHTML = ikon("sync") + "Skift til en anden uddannelse";
+      sk.addEventListener("click", function () { erstatter = b; aabne[b.id] = true; fokusEfter = "erstat-soeg"; opdater(); });
+      c.appendChild(sk);
     }
     if (!b.afventer && !b.brugt) c.appendChild(funktionsKnap("Fjern uddannelsen", "delete", function () { fjern(b); }));
   }
@@ -319,26 +312,36 @@
   }
 
   // Panel i den stoppede uddannelse: hvad skifter man til?
-  function erstatPanel(i) {
+  function erstatPanel(i, gammel) {
     var panel = el("div", "erstat-panel");
     panel.innerHTML =
       '<h4 class="erstat-titel">Hvad skifter du til?</h4>' +
-      '<p class="form-hint mt-0">Den nye uddannelse kommer lige efter. En kandidat kræver stadig en færdig bachelor.</p>' +
+      '<p class="form-hint mt-0">' + (gammel.brugt ? "Du skifter nu. Dine " + gammel.brugt + " brugte klip kommer ikke igen, og den nye uddannelse starter i september." : "Den nye uddannelse kommer i stedet for " + katalog[gammel.uddannelseId].navn.toLowerCase() + ".") + ' En kandidat kræver en færdig bachelor.</p>' +
       '<div class="form-group mt-3"><label class="form-label" for="erstat-soeg">Søg efter en uddannelse</label>' +
       '<input class="form-input" type="search" id="erstat-soeg" autocomplete="off"></div>';
     var ul = el("ul", "soeg-resultater");
     ul.setAttribute("aria-live", "polite");
     panel.appendChild(ul);
-    panel.appendChild(funktionsKnap("Jeg ved det ikke endnu", "close", function () { erstatter = null; opdater(); }));
+    panel.appendChild(funktionsKnap("Annuller", "close", function () { erstatter = null; opdater(); }));
     var input = panel.querySelector("#erstat-soeg");
-    function vis() { visResultater(ul, input.value, i + 1, forloeb[i].uddannelseId); }
+    function vaelg(u) {
+      erstatter = null;
+      if (gammel.brugt) { gammel.stopEfter = gammel.brugt; tilfoej({ slags: "uddannelse", uddannelseId: u.id }, i + 1); }
+      else { gammel.uddannelseId = u.id; aabne = {}; fokusEfter = "knap-" + gammel.id; opdater(); }
+    }
+    function vis() {
+      // Den gamle uddannelse bliver ikke færdig, så den tæller ikke som bachelor før en kandidat
+      if (gammel.brugt) gammel.stopEfter = gammel.brugt;
+      visResultater(ul, input.value, gammel.brugt ? i + 1 : i, gammel.uddannelseId, 8, vaelg);
+      if (gammel.brugt) delete gammel.stopEfter;
+    }
     input.addEventListener("input", vis);
     vis();
     return panel;
   }
 
   // Søgeresultater. indsaetVed = pladsen i forløbet, hvor uddannelsen sættes ind.
-  function visResultater(ul, q, indsaetVed, undtag, max) {
+  function visResultater(ul, q, indsaetVed, undtag, max, vaelg) {
     q = q.trim().toLowerCase();
     ul.innerHTML = "";
     var kanKandidat = bachelorFoer(indsaetVed);
@@ -358,7 +361,7 @@
         (spaerret ? '<span class="soeg-kraever">Kræver en færdig bachelor først</span>' : '') +
         '</span><span class="soeg-klip">' + u.klip + ' klip</span>';
       if (spaerret) b.disabled = true;
-      else b.addEventListener("click", function () { erstatter = null; tilfoej({ slags: "uddannelse", uddannelseId: u.id }, indsaetVed); });
+      else b.addEventListener("click", function () { if (vaelg) { vaelg(u); return; } erstatter = null; tilfoej({ slags: "uddannelse", uddannelseId: u.id }, indsaetVed); });
       li.appendChild(b);
       ul.appendChild(li);
     });
@@ -378,13 +381,6 @@
     forloeb.splice(forloeb.indexOf(b), 1);
     delete aabne[b.id];
     if (erstatter === b) erstatter = null;
-    opdater();
-  }
-  function stop(b, efter) {
-    b.stopEfter = efter;
-    erstatter = b;
-    aabne[b.id] = true;
-    fokusEfter = "erstat-soeg";
     opdater();
   }
   function funktionsKnap(tekst, ikonNavn, fn) {
