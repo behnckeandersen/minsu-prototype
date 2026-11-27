@@ -60,7 +60,7 @@
   $("ans-status-overskrift").textContent =
     nu < 0 ? "Du får SU" :
     fase === 3 ? "Din afgørelse er klar" :
-    "Din ansøgning er på vej";
+    "Vi er i gang";
 
   $("ans-nu").innerHTML = nu < 0
     ? "Din SU er beregnet, og din første udbetaling er sendt. Næste udbetaling kommer den sidste bankdag i måneden."
