@@ -4,28 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>minSU-prototype (studieprojekt)</title>
-  <style>
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f5f5f5; color: #1a1a1a; line-height: 1.5; }
-    .advarsel { background: #ffe9a8; border-bottom: 2px solid #c79a00; padding: 12px 16px; font-weight: 600; }
-    main { max-width: 640px; margin: 0 auto; padding: 32px 16px; }
-    h1 { font-size: 1.6rem; margin: 0 0 12px; }
-    .kort { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 20px; }
-    small { color: #555; }
-  </style>
+  <title>minSU (prototype)</title>
+  <link rel="stylesheet" href="css/minsu.css">
 </head>
 <body>
-  <div class="advarsel" role="note">
-    Dette er en studieprototype fra et bachelorprojekt. Det er ikke en officiel side fra Udbetaling Danmark, og du kan ikke søge eller ændre SU her.
-  </div>
-  <main>
-    <h1>minSU-prototype</h1>
-    <div class="kort">
-      <p>Her kommer en prototype på et nyt design af minSU, lavet som en del af et bachelorprojekt.</p>
-      <p>Prototypen er under udarbejdelse. Alle data i den er opdigtede, og den indeholder ingen rigtige personoplysninger.</p>
-      <p>Den officielle selvbetjening for SU finder du på <a href="https://www.su.dk">su.dk</a>.</p>
+  <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
+
+  <header class="header">
+    <div class="solution-info">
+      <div class="solution-info-inner container">
+        <div class="solution-heading">
+          <a href="./" aria-label="minSU prototype, forside">minSU (prototype)</a>
+        </div>
+        <div class="additional-info">
+          <p><strong class="authority-name">Studieprojekt</strong></p>
+          <p>Ikke en officiel side fra Udbetaling Danmark</p>
+        </div>
+      </div>
     </div>
-    <p><small>Status: pladsholderside, november 2026.</small></p>
-  </main>
+  </header>
+
+  <div class="container page-container">
+    <main id="main-content" class="col-12 col-lg-9 px-0">
+      <div class="alert alert-warning mt-6" role="alert">
+        <svg class="icon-svg alert-icon" aria-label="Advarsel" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#warning"></use></svg>
+        <div class="alert-body">
+          <h2 class="alert-heading">Dette er en studieprototype</h2>
+          <p class="alert-text">Siden er lavet i et bachelorprojekt. Den er ikke en officiel side fra Udbetaling Danmark, og du kan ikke søge eller ændre SU her. Alle data er opdigtede.</p>
+        </div>
+      </div>
+
+      <h1 class="mt-7">minSU-prototype</h1>
+      <p class="font-lead">Her kommer en prototype på et nyt design af minSU.</p>
+      <p>Prototypen er under udarbejdelse. Den er bygget med Det Fælles Designsystem og su.dk's farver, og den indeholder ingen rigtige personoplysninger.</p>
+      <p class="mt-6 mb-8">
+        <a class="button button-primary" href="https://www.su.dk">Gå til den rigtige su.dk</a>
+      </p>
+    </main>
+  </div>
+
+  <script src="assets/fds/js/dkfds.min.js"></script>
+  <script>DKFDS.init();</script>
 </body>
 </html>

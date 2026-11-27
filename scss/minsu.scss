@@ -1,0 +1,19 @@
+// minSU-prototype: FDS med su.dk's farver.
+@use 'tema-su' as su;
+
+@use 'dkfds/src/stylesheets/dkfds' with (
+    $font-path:                 '../assets/fds/fonts/IBMPlexSans/',
+    $image-path:                '../assets/fds/img/',
+    $icons-folder-path:         '../assets/fds/img/svg-icons/',
+    $custom-colors:             su.$custom-colors,
+    $theme-color-primary:       su.$su-orange,
+    $theme-color-primary-dark:  su.$su-orange-dark,
+    $theme-color-primary-darker: su.$su-orange-darker,
+    $theme-color-link:          su.$su-blaa,
+    $theme-color-link-focus:    su.$su-blaa
+);
+
+// Eneste afvigelse fra FDS' standard: overskrifter i su.dk's blå, som på su.dk.
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+    color: su.$su-blaa;
+}

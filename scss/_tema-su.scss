@@ -1,0 +1,28 @@
+// ----------------------------------------
+// Tema: su.dk's farver oven på FDS
+// Bygget som FDS' egne temaer (se dkfds/src/stylesheets/themes/_virkdk.scss).
+// Farverne er målt på su.dk 27. nov. 2026.
+// ----------------------------------------
+
+// Primærfarve: su.dk's orange (knapper). Hvid tekst på #B45F28 giver kontrast 4,56:1 (WCAG AA).
+$su-orange:         #B45F28;
+$su-orange-dark:    #9A4F1F;   // 5,98:1 mod hvid
+$su-orange-darker:  #7F4119;   // 7,86:1 mod hvid
+
+// Sekundær: su.dk's mørkeblå (overskrifter). 8,53:1 mod hvid.
+$su-blaa:           #28506E;
+$su-blaa-dark:      #1E3D55;
+
+// Baggrunde fra su.dk
+$su-graa-baggrund:  #F1F2F1;
+$su-blaagraa:       #D4DCE2;
+
+$custom-colors: (
+    'su-orange':        $su-orange,
+    'su-orange-dark':   $su-orange-dark,
+    'su-orange-darker': $su-orange-darker,
+    'su-blaa':          $su-blaa,
+    'su-blaa-dark':     $su-blaa-dark,
+    'su-graa-baggrund': $su-graa-baggrund,
+    'su-blaagraa':      $su-blaagraa
+);
