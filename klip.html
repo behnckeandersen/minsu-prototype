@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Dine SU-klip – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202611271504">
+  <link rel="stylesheet" href="css/minsu.css?v=202611271507">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -26,21 +26,22 @@
 
   <main id="main-content" class="container">
     <div class="row">
-      <div class="col-12 col-lg-8">
+      <div class="col-12">
         <div class="mt-5"><a href="./" class="back-link"><svg class="icon-svg" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#chevron-left"></use></svg>Forside</a></div>
 
         <h1 class="mt-5">Dine SU-klip</h1>
         <p class="font-lead">Se hvor mange klip du har tilbage, og afprøv forskellige forløb.</p>
 
         <!-- Øjebliksbillede: fast, ændrer sig ikke, når man afprøver -->
-        <section class="klip-overblik" aria-labelledby="klip-status">
+        <div class="klip-layout">
+        <section class="klip-overblik klip-layout-side" aria-labelledby="klip-status">
           <p class="klip-overblik-label" id="klip-dato"></p>
           <h2 id="klip-status" class="klip-overblik-tal"></h2>
           <p id="klip-status-tekst" class="klip-overblik-tekst"></p>
         </section>
 
         <!-- Værktøjet: afprøv scenarier -->
-        <section class="mt-8" aria-labelledby="forloeb-overskrift">
+        <section class="klip-layout-hoved" aria-labelledby="forloeb-overskrift">
           <h2 id="forloeb-overskrift">Afprøv dit forløb</h2>
           <p>Prøv for eksempel at skifte uddannelse, tilføje en kandidat, holde pause eller afmelde SU i en måned. Det er kun et regneeksempel og ændrer ikke din SU.</p>
           <p>Tryk på en uddannelse for at ændre den, eller på "Klip tilbage" for at tilføje noget nyt. Hvert felt er et klip, altså én måned med SU.</p>
@@ -58,10 +59,11 @@
             </div>
           </div>
 
-          <ul id="forloeb" class="forloeb mt-5"></ul>
+          <ul id="forloeb" class="forloeb no-max-width mt-5"></ul>
         </section>
+        </div>
 
-        <div class="klip-note mt-8 mb-8">
+        <div class="klip-note klip-layout-note mt-8 mb-8">
           <p class="weight-semibold">Det her er et regneeksempel, ikke en afgørelse</p>
           <p>Beregningen bygger på dine oplysninger i minSU og på su.dk's standardtal. Den rigtige normering af en uddannelse kan være anderledes. Din afgørelse om SU får du i Digital Post. Har du spørgsmål, kan du tale med en SU-vejleder på dit uddannelsessted.</p>
         </div>
@@ -77,12 +79,12 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202611271504"></script>
-  <script src="js/scenarie.js?v=202611271504"></script>
-  <script src="data/uddannelser.js?v=202611271504"></script>
+  <script src="data/freja.js?v=202611271507"></script>
+  <script src="js/scenarie.js?v=202611271507"></script>
+  <script src="data/uddannelser.js?v=202611271507"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
   <!-- klip.js styrer selv fold-ud i listen (FDS accordion-knapper uden FDS accordion-JS) -->
-  <script src="js/klip.js?v=202611271504"></script>
+  <script src="js/klip.js?v=202611271507"></script>
 </body>
 </html>

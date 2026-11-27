@@ -406,6 +406,7 @@ ul.forloeb {
     padding: 0;
 }
 ul.forloeb > .forloeb-gruppe {
+    max-width: none;
     background-color: func.color('white');
     border: func.border('very-low-contrast');
     border-left: 6px solid $klip-kant;
@@ -480,4 +481,28 @@ ul.forloeb { list-style: none; > li::before { content: none !important; } }
         background: repeating-linear-gradient(45deg, rgba($farve, 0.35) 0 4px, rgba($farve, 0.18) 4px 8px);
         box-shadow: inset 0 0 0 2px $farve;
     }
+}
+
+// Klip-siden: på desktop ligger øjebliksbilledet til højre og værktøjet til venstre
+.klip-layout-hoved { margin-top: func.units(8); }
+@include mixins.media-breakpoint-up(lg) {
+    .klip-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        column-gap: func.units(7);
+        align-items: start;
+    }
+    .klip-layout-side {
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: func.units(5);
+        margin-top: func.units(6);
+    }
+    .klip-layout-hoved { grid-column: 1; grid-row: 1; margin-top: func.units(6); }
+    .klip-layout-hoved > h2 { margin-top: 0; }
+    .klip-layout-note { max-width: 66.666%; }
+}
+.klip-layout ul.forloeb.forloeb, .klip-layout ul.forloeb-forklaring {
+    max-width: none;
 }
