@@ -508,3 +508,36 @@ ul.forloeb { list-style: none; > li::before { content: none !important; } }
 .klip-layout ul.forloeb.forloeb, .klip-layout ul.forloeb-forklaring {
     max-width: none;
 }
+
+// Værktøjet står på mørk blå baggrund (inspireret af HK's dagpengeberegner),
+// så det er tydeligt, at her afprøver man noget. Det er ikke en afgørelse.
+.vaerktoej {
+    background-color: #28506E;
+    color: #fff;
+    padding: func.units(6) func.units(4) func.units(5);
+    margin-left: -16px;
+    margin-right: -16px;
+    @include mixins.media-breakpoint-up(md) {
+        margin-left: 0;
+        margin-right: 0;
+        padding: func.units(7) func.units(6) func.units(6);
+        border-radius: func.border-radius('medium');
+    }
+    > h2, > p { color: #fff; }
+    > h2 { margin-top: func.units(2); }
+}
+.vaerktoej-maerke {
+    display: inline-block;
+    margin: 0;
+    padding: 2px func.units(3);
+    border: 1px solid rgba(#fff, 0.7);
+    border-radius: 999px;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+.vaerktoej-note {
+    margin-top: func.units(6);
+    padding-top: func.units(4);
+    border-top: 1px solid rgba(#fff, 0.35);
+    p { color: #fff; max-width: 60ch; }
+}
