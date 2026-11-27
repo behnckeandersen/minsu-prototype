@@ -1,0 +1,245 @@
+// Klipberegner: regner Frejas forløb igennem og tegner klippekortet.
+// Regler (su.dk, læst 27. nov. 2026):
+// - Rammen er 58 klip. Hver måned med SU bruger ét klip.
+// - En uddannelse giver højst det antal klip, den er normeret til.
+// - Brugte klip kommer ikke igen, heller ikke ved studieskift.
+// - Pause uden SU bruger ingen klip. Forsinkelse ud over normeret tid giver måneder uden SU.
+(function () {
+  var RAMME = window.PROTOTYPE_DATA.klip.samlet;
+  var IKON = "assets/fds/img/all-svg-icons.svg#";
+  var FARVER = 4; // antal farver til uddannelser, se scss/_egne-komponenter.scss
+
+  var katalog = {};
+  window.UDDANNELSER.forEach(function (u) { katalog[u.id] = u; });
+
+  // Forløbet startes fra Frejas data. Kopi, så data-filen ikke ændres.
+  var forloeb = window.PROTOTYPE_DATA.klip.forloeb.map(function (b) { return Object.assign({}, b); });
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function ikon(navn) { return '<svg class="icon-svg" aria-hidden="true" focusable="false"><use href="' + IKON + navn + '"></use></svg>'; }
+  function maaneder(n) { return n + (n === 1 ? " måned" : " måneder"); }
+  function klip(n) { return n + " klip"; }
+
+  // ---------- Beregning ----------
+  function beregn() {
+    var brugt = 0, mangler = 0, udenSU = 0, farveNr = 0, mangelUddannelser = [];
+    var blokke = forloeb.map(function (b, i) {
+      var r = { blok: b, index: i };
+      if (b.slags === "uddannelse") {
+        var u = katalog[b.uddannelseId];
+        var behov = b.stopEfter ? b.stopEfter : u.klip;
+        var tilbage = Math.max(0, RAMME - brugt);
+        r.u = u;
+        r.behov = behov;
+        r.bruger = Math.min(behov, tilbage);
+        r.mangler = behov - r.bruger;
+        r.farve = farveNr++ % FARVER;
+        brugt += r.bruger;
+        mangler += r.mangler;
+        if (r.mangler > 0) mangelUddannelser.push(u);
+      } else if (b.slags === "forsinkelse") {
+        udenSU += b.maaneder;
+      }
+      return r;
+    });
+    return { blokke: blokke, brugt: brugt, mangler: mangler, tilbage: Math.max(0, RAMME - brugt), udenSU: udenSU, mangelUddannelser: mangelUddannelser };
+  }
+
+  // ---------- Overblik ----------
+  function tegnOverblik(res) {
+    if (res.mangler > 0) {
+      $("klip-status").textContent = "mangler du " + klip(res.mangler);
+      $("klip-status-tekst").textContent = "Forløbet kræver " + (res.brugt + res.mangler) + " klip, og du har " + RAMME + ". Se dine muligheder nedenfor.";
+    } else {
+      $("klip-status").textContent = "har du " + klip(res.tilbage) + " tilbage";
+      $("klip-status-tekst").textContent = "Du bruger " + res.brugt + " af dine " + RAMME + " klip.";
+    }
+
+    var kort = $("klippekort");
+    kort.innerHTML = "";
+    var forklaring = {};
+    res.blokke.forEach(function (r) {
+      if (r.blok.slags !== "uddannelse") return;
+      var cls = "klip klip-farve-" + r.farve;
+      if (r.blok.afventer) cls += " klip-afventer";
+      if (r.blok.stopEfter) cls = "klip klip-stoppet";
+      for (var i = 0; i < r.bruger; i++) kort.appendChild(el("span", cls));
+      var noegle = r.blok.stopEfter ? "stoppet" : ("u" + r.index);
+      forklaring[noegle] = r.blok.stopEfter
+        ? { cls: "klip klip-stoppet", tekst: "Brugt, kommer ikke igen" }
+        : { cls: cls, tekst: r.u.type + " i " + r.u.navn.toLowerCase() + (r.blok.afventer ? " (afventer)" : "") };
+    });
+    for (var j = 0; j < res.tilbage; j++) kort.appendChild(el("span", "klip klip-tilbage"));
+    for (var k = 0; k < res.mangler; k++) kort.appendChild(el("span", "klip klip-mangler"));
+
+    kort.setAttribute("aria-label", "Klippekort: " + res.brugt + " af " + RAMME + " klip brugt" +
+      (res.mangler ? ", " + res.mangler + " klip mangler" : ", " + res.tilbage + " klip tilbage"));
+
+    var liste = $("klip-forklaring");
+    liste.innerHTML = "";
+    Object.keys(forklaring).forEach(function (n) {
+      var li = el("li"); li.appendChild(el("span", forklaring[n].cls)); li.appendChild(document.createTextNode(forklaring[n].tekst)); liste.appendChild(li);
+    });
+    if (res.tilbage) { var t = el("li"); t.appendChild(el("span", "klip klip-tilbage")); t.appendChild(document.createTextNode("Tilbage")); liste.appendChild(t); }
+    if (res.mangler) { var m = el("li"); m.appendChild(el("span", "klip klip-mangler")); m.appendChild(document.createTextNode("Mangler")); liste.appendChild(m); }
+  }
+
+  // ---------- Muligheder ----------
+  function tegnMuligheder(res) {
+    var boks = $("muligheder");
+    if (!res.mangler && !res.udenSU) { boks.hidden = true; return; }
+    boks.hidden = false;
+    var dele = [];
+    if (res.mangler) {
+      $("muligheder-overskrift").textContent = "Du mangler " + klip(res.mangler) + ". Det kan du gøre";
+      dele.push("<p>Når dine klip er brugt, kan du stadig gøre din uddannelse færdig. Det er de mest almindelige muligheder:</p>");
+    } else {
+      $("muligheder-overskrift").textContent = "Du har " + maaneder(res.udenSU) + " uden SU. Det kan du gøre";
+      dele.push("<p>En uddannelse giver højst SU i den tid, den er normeret til. Bliver du forsinket, får du ikke SU i de ekstra måneder, men der er muligheder:</p>");
+    }
+    dele.push('<ul>' +
+      '<li><strong>Slutlån.</strong> Du kan låne i op til 24 måneder til at gøre din uddannelse færdig. Dit uddannelsessted skal bekræfte, at du kan blive færdig inden for den tid.</li>' +
+      (res.udenSU ? '<li><strong>Ekstra klip ved sygdom og andre særlige forhold.</strong> Er du forsinket af for eksempel sygdom, kan du søge om ekstra klip.</li>' : '') +
+      (res.mangler ? '<li><strong>Udvidelse af rammen.</strong> Nogle forløb er normeret til mere end 58 måneder i alt, for eksempel medicin. Så kan rammen blive udvidet.</li>' : '') +
+      '<li><strong>Tal med en SU-vejleder.</strong> SU-vejlederen på dit uddannelsessted kan hjælpe dig med at planlægge dit forløb.</li>' +
+      '</ul>');
+    $("muligheder-indhold").innerHTML = dele.join("");
+  }
+
+  // ---------- Klodser ----------
+  function tegnForloeb(res) {
+    var ol = $("forloeb");
+    ol.innerHTML = "";
+    res.blokke.forEach(function (r, i) {
+      var b = r.blok;
+      var li = el("li", "klods klods-" + b.slags);
+      var hoved = el("div", "klods-hoved");
+      var titel = el("div", "klods-titel");
+      var meta = el("p", "klods-meta");
+      var tal = el("p", "klods-tal");
+
+      if (b.slags === "uddannelse") {
+        li.classList.add(b.stopEfter ? "klods-stoppet" : "klods-farve-" + r.farve);
+        titel.innerHTML = '<span class="klods-type">' + r.u.type + (b.afventer ? ' <span class="badge badge-warning">Afventer</span>' : '') + '</span><h3 class="klods-navn">' + r.u.navn + '</h3>';
+        meta.textContent = b.stopEfter
+          ? "Du stopper efter " + maaneder(b.stopEfter) + ". De brugte klip kommer ikke igen."
+          : "Normeret til " + r.u.aar + (b.afventer ? ". Din ansøgning er under behandling." : ".");
+        tal.innerHTML = '<span class="klods-tal-stort">' + r.behov + '</span> klip' +
+          (r.mangler ? '<span class="klods-mangler">' + r.mangler + ' mangler</span>' : '');
+      } else if (b.slags === "pause") {
+        titel.innerHTML = '<span class="klods-type">Pause eller orlov</span><h3 class="klods-navn">' + maaneder(b.maaneder) + ' uden SU</h3>';
+        meta.textContent = "Bruger ingen klip. Forløbet bliver " + maaneder(b.maaneder) + " længere.";
+        tal.innerHTML = '<span class="klods-tal-stort">0</span> klip';
+      } else {
+        var forrige = forrigeUddannelse(i);
+        titel.innerHTML = '<span class="klods-type">Forsinkelse' + (forrige ? ' på ' + forrige.navn.toLowerCase() : '') + '</span><h3 class="klods-navn">' + maaneder(b.maaneder) + ' ekstra</h3>';
+        meta.textContent = "Du får højst SU i den normerede tid, så de ekstra måneder er uden SU.";
+        tal.innerHTML = '<span class="klods-tal-stort">0</span> klip';
+      }
+
+      hoved.appendChild(titel);
+      hoved.appendChild(tal);
+      li.appendChild(hoved);
+      li.appendChild(meta);
+
+      // Handlinger
+      var handl = el("div", "klods-handlinger");
+      if (b.slags === "uddannelse") {
+        if (b.stopEfter) {
+          handl.appendChild(knap("Gennemfør hele uddannelsen", "undo", function () { delete b.stopEfter; opdater(); }));
+        } else {
+          var stopId = "stop-" + i;
+          var wrap = el("div", "klods-stop");
+          wrap.innerHTML = '<label class="form-label" for="' + stopId + '">Skifter du undervejs? Stop efter</label>';
+          var sel = el("select", "form-select");
+          sel.id = stopId;
+          sel.appendChild(new Option("Vælg antal måneder", ""));
+          for (var m = 1; m < r.u.klip; m++) sel.appendChild(new Option(maaneder(m), m));
+          sel.addEventListener("change", function () { if (sel.value) { b.stopEfter = Number(sel.value); opdater(); } });
+          wrap.appendChild(sel);
+          handl.appendChild(wrap);
+        }
+      }
+      if (!b.afventer) {
+        handl.appendChild(knap("Fjern", "delete", function () { forloeb.splice(i, 1); opdater(); }));
+      }
+      li.appendChild(handl);
+      ol.appendChild(li);
+    });
+  }
+
+  function forrigeUddannelse(i) {
+    for (var j = i - 1; j >= 0; j--) if (forloeb[j].slags === "uddannelse") return katalog[forloeb[j].uddannelseId];
+    return null;
+  }
+
+  function knap(tekst, ikonNavn, fn) {
+    var b = el("button", "function-link");
+    b.type = "button";
+    b.innerHTML = ikon(ikonNavn === "undo" ? "refresh" : ikonNavn) + tekst;
+    b.addEventListener("click", fn);
+    return b;
+  }
+
+  // ---------- Tilføj ----------
+  var aabentPanel = null;
+  function visPanel(navn) {
+    ["uddannelse", "pause", "forsinkelse"].forEach(function (p) {
+      var vis = p === navn && aabentPanel !== navn;
+      $("panel-" + p).hidden = !vis;
+      document.querySelector('[data-tilfoej="' + p + '"]').setAttribute("aria-expanded", vis ? "true" : "false");
+    });
+    aabentPanel = aabentPanel === navn ? null : navn;
+    if (aabentPanel === "uddannelse") { $("soeg-uddannelse").value = ""; soeg(); $("soeg-uddannelse").focus(); }
+  }
+
+  function soeg() {
+    var q = $("soeg-uddannelse").value.trim().toLowerCase();
+    var ul = $("soeg-resultater");
+    ul.innerHTML = "";
+    var hits = window.UDDANNELSER.filter(function (u) {
+      return !q || (u.type + " " + u.navn).toLowerCase().indexOf(q) > -1;
+    }).slice(0, 8);
+    if (!hits.length) { ul.appendChild(el("li", "soeg-tom", "Ingen uddannelser matcher din søgning.")); return; }
+    hits.forEach(function (u) {
+      var li = el("li");
+      var b = el("button", "soeg-resultat");
+      b.type = "button";
+      b.innerHTML = '<span><span class="soeg-type">' + u.type + '</span><span class="soeg-navn">' + u.navn + '</span></span><span class="soeg-klip">' + u.klip + ' klip</span>';
+      b.addEventListener("click", function () { forloeb.push({ slags: "uddannelse", uddannelseId: u.id }); visPanel("uddannelse"); opdater(); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+
+  function fyldMaaneder(id, max, standard) {
+    var s = $(id);
+    for (var m = 1; m <= max; m++) s.appendChild(new Option(maaneder(m), m, m === standard, m === standard));
+  }
+
+  // ---------- Start ----------
+  function opdater() {
+    var res = beregn();
+    tegnOverblik(res);
+    tegnMuligheder(res);
+    tegnForloeb(res);
+  }
+
+  document.querySelectorAll("[data-tilfoej]").forEach(function (b) {
+    b.addEventListener("click", function () { visPanel(b.getAttribute("data-tilfoej")); });
+  });
+  document.querySelectorAll("[data-bekraeft]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var slags = b.getAttribute("data-bekraeft");
+      forloeb.push({ slags: slags, maaneder: Number($(slags + "-maaneder").value) });
+      visPanel(slags);
+      opdater();
+    });
+  });
+  $("soeg-uddannelse").addEventListener("input", soeg);
+  fyldMaaneder("pause-maaneder", 12, 6);
+  fyldMaaneder("forsinkelse-maaneder", 12, 6);
+
+  opdater();
+})();

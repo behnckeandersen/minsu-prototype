@@ -45,3 +45,195 @@
 .prototype-note {
     border-top: func.border('low-contrast');
 }
+
+// ------------------------------------------------------------
+// Klipberegner (hjemmelavet). Alt herunder findes ikke i FDS.
+// ------------------------------------------------------------
+
+// Farver til uddannelsesklodser: su.dk's blå + tre dæmpede toner.
+$klip-farver: (
+    0: su.$su-blaa,
+    1: #6F97B8,
+    2: #4E7A5C,
+    3: #8C6E9E
+);
+$klip-stoppet: #9AA0A6;
+$klip-kant: #A9B8C4;
+
+// Overblik med det store tal og klippekortet
+.klip-overblik {
+    background-color: func.color('white');
+    border: func.border('very-low-contrast');
+    border-radius: func.border-radius('medium');
+    padding: func.units(5);
+    margin-top: func.units(6);
+}
+.klip-overblik-label {
+    margin: 0;
+    color: func.color('gray-600');
+}
+.klip-overblik-tal {
+    margin-top: 0;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    @include mixins.media-breakpoint-up(md) { font-size: 3.6rem; }
+}
+.klip-overblik-tekst { margin-top: func.units(2); }
+
+// Klippekortet: ét felt pr. klip. 10 pr. række på mobil, 20 fra md.
+.klippekort {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    margin-top: func.units(5);
+    max-width: 56rem;
+    @include mixins.media-breakpoint-up(md) {
+        grid-template-columns: repeat(20, 1fr);
+        max-width: none;
+    }
+}
+.klip {
+    display: inline-block;
+    aspect-ratio: 1 / 1;
+    border-radius: 2px;
+    min-width: 1.2rem;
+}
+@each $nr, $farve in $klip-farver {
+    .klip-farve-#{$nr} { background-color: $farve; }
+    .klip-farve-#{$nr}.klip-afventer {
+        background: repeating-linear-gradient(45deg, $farve 0 3px, rgba($farve, 0.45) 3px 6px);
+    }
+    .klods.klods-farve-#{$nr} { border-left-color: $farve; }
+}
+.klip-stoppet { background-color: $klip-stoppet; }
+.klip-tilbage { background-color: func.color('white'); box-shadow: inset 0 0 0 1px $klip-kant; }
+.klip-mangler { background-color: transparent; box-shadow: none; outline: 2px dashed su.$su-blaa; outline-offset: -2px; }
+
+.klip-forklaring {
+    list-style: none;
+    padding: 0;
+    margin-top: func.units(4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: func.units(2) func.units(5);
+    li {
+        display: flex;
+        align-items: center;
+        gap: func.units(2);
+        margin: 0;
+        padding: 0;
+        &::before { content: none; }
+    }
+    .klip { width: 1.6rem; min-width: 1.6rem; }
+}
+
+// Klodserne i forløbet
+.klodsliste {
+    list-style: none;
+    padding: 0;
+    margin-top: func.units(4);
+    > li::before { content: none !important; }
+}
+.klods {
+    background-color: func.color('white');
+    border: func.border('very-low-contrast');
+    border-left: 6px solid $klip-kant;
+    border-radius: func.border-radius('medium');
+    padding: func.units(4);
+    margin: 0 0 func.units(3) 0;
+    max-width: none;
+}
+.klods.klods-pause, .klods.klods-forsinkelse {
+    border-left-style: dashed;
+    border-left-color: $klip-stoppet;
+    background-color: su.$su-graa-baggrund;
+}
+.klods.klods-stoppet { border-left-color: $klip-stoppet; }
+.klods-hoved {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: func.units(4);
+}
+.klods-type {
+    display: block;
+    font-size: 1.4rem;
+    color: func.color('gray-600');
+    .badge { margin-left: func.units(2); }
+}
+.klods-navn { margin: func.units(1) 0 0 0; font-size: 2rem; }
+.klods-meta { margin-top: func.units(2); max-width: none; }
+.klods-tal {
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+.klods-tal-stort { display: block; font-size: 2.8rem; font-weight: 600; line-height: 1; color: su.$su-blaa; }
+.klods-mangler {
+    display: block;
+    margin-top: func.units(1);
+    font-size: 1.4rem;
+    border-bottom: 2px dashed su.$su-blaa;
+}
+.klods-handlinger {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: func.units(3);
+    margin-top: func.units(3);
+    .form-label { margin-top: 0; font-weight: 400; }
+    .form-select { margin-top: func.units(1); }
+}
+.klods-stop { flex: 1 1 22rem; }
+
+// Tilføj-knapper og paneler
+.tilfoej-knapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: func.units(3);
+    .button { margin: 0; }
+}
+.tilfoej-panel {
+    margin-top: func.units(4);
+    padding: func.units(4);
+    background-color: su.$su-graa-baggrund;
+    border-radius: func.border-radius('medium');
+}
+
+// Søgeresultater som trykbare rækker
+.soeg-resultater {
+    list-style: none;
+    padding: 0;
+    margin-top: func.units(3);
+    max-width: none;
+    > li { margin: 0; padding: 0; &::before { content: none; } }
+}
+.soeg-resultat {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: func.units(3);
+    padding: func.units(3) func.units(4);
+    margin-bottom: func.units(2);
+    background: func.color('white');
+    border: func.border('low-contrast');
+    border-radius: func.border-radius('medium');
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    &:hover { border-color: su.$su-blaa; }
+    &:focus-visible { outline: 4px solid su.$su-blaa; outline-offset: 0; }
+}
+.soeg-type { display: block; font-size: 1.4rem; color: func.color('gray-600'); }
+.soeg-navn { display: block; font-weight: 600; }
+.soeg-klip { white-space: nowrap; font-weight: 600; color: su.$su-blaa; }
+.soeg-tom { color: func.color('gray-600'); }
+
+// Note om, at det ikke er en afgørelse
+.klip-note {
+    border-top: func.border('low-contrast');
+    padding-top: func.units(4);
+    p { max-width: 60ch; }
+}

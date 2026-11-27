@@ -27,7 +27,7 @@
     var li = document.createElement("li");
     li.className = "col-12 col-sm-6 col-lg-3";
     li.innerHTML =
-      '<a class="card situationskort" href="#situation-' + s.id + '">' +
+      '<a class="card situationskort" href="' + (s.href || ('#situation-' + s.id)) + '">' +
         '<div class="card-content">' +
           '<svg class="icon-svg situationskort-ikon" aria-hidden="true" focusable="false"><use href="' + ikoner + s.ikon + '"></use></svg>' +
           '<h3 class="card-heading">' + s.titel + '</h3>' +

@@ -21,3 +21,5 @@ Ombygning af CSS efter ændringer i `scss/`: `npm install` og derefter `npm run 
 - `data/freja.js`: Frejas opdigtede data. Alt om brugeren hentes herfra.
 - `js/forside.js`: fylder forsiden med data.
 - `scss/_egne-komponenter.scss`: hjemmelavede komponenter, der ikke findes i FDS (bånd i su.dk's blågrå, situationskort med ikon).
+- `klip.html` + `js/klip.js`: klipberegneren. Byg et forløb af klodser (uddannelse, pause, forsinkelse, studieskift) og se klippekortet.
+- `data/uddannelser.js`: eksempelliste over uddannelser med su.dk's standardtal (bachelor 34, kandidat 22, professionsbachelor 41 klip).

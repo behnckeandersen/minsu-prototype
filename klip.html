@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dine SU-klip – minSU (prototype)</title>
+  <link rel="stylesheet" href="css/minsu.css">
+</head>
+<body>
+  <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
+
+  <header class="header">
+    <div class="solution-info">
+      <div class="solution-info-inner container">
+        <div class="solution-heading">
+          <a href="./" aria-label="minSU prototype, forside">minSU (prototype)</a>
+        </div>
+        <div class="additional-info">
+          <p><strong class="authority-name">Studieprojekt</strong></p>
+          <p>Ikke en officiel side fra Udbetaling Danmark</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="row">
+      <div class="col-12 col-lg-8">
+        <div class="mt-5"><a href="./" class="back-link"><svg class="icon-svg" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#chevron-left"></use></svg>Forside</a></div>
+
+        <h1 class="mt-5">Dine SU-klip</h1>
+        <p class="font-lead">Byg dit forløb, og se hvor langt dine klip rækker. Hvert klip er én måned med SU.</p>
+
+        <!-- Overblik: tallet og klippekortet -->
+        <section class="klip-overblik" aria-labelledby="klip-status">
+          <p class="klip-overblik-label">Med dette forløb</p>
+          <h2 id="klip-status" class="klip-overblik-tal"></h2>
+          <p id="klip-status-tekst" class="klip-overblik-tekst"></p>
+
+          <div id="klippekort" class="klippekort" role="img"></div>
+          <ul id="klip-forklaring" class="klip-forklaring" aria-label="Forklaring til klippekortet"></ul>
+        </section>
+
+        <!-- Muligheder, når klippene ikke rækker -->
+        <div id="muligheder" class="alert alert-info mt-6" hidden>
+          <svg class="icon-svg alert-icon" aria-label="Information" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#info"></use></svg>
+          <div class="alert-body">
+            <h2 class="alert-heading" id="muligheder-overskrift"></h2>
+            <div id="muligheder-indhold"></div>
+          </div>
+        </div>
+
+        <!-- Forløbet som klodser -->
+        <section class="mt-7" aria-labelledby="forloeb-overskrift">
+          <h2 id="forloeb-overskrift">Dit forløb</h2>
+          <p>Klodserne står i den rækkefølge, du tager dem. Pauser og forsinkelser bruger ingen klip, men gør forløbet længere.</p>
+          <ol id="forloeb" class="klodsliste"></ol>
+
+          <div class="tilfoej mt-5">
+            <p class="weight-semibold mb-3">Tilføj til dit forløb</p>
+            <div class="tilfoej-knapper">
+              <button type="button" class="button button-secondary" data-tilfoej="uddannelse" aria-expanded="false" aria-controls="panel-uddannelse">
+                <svg class="icon-svg" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#plus"></use></svg>Uddannelse
+              </button>
+              <button type="button" class="button button-secondary" data-tilfoej="pause" aria-expanded="false" aria-controls="panel-pause">
+                <svg class="icon-svg" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#plus"></use></svg>Pause
+              </button>
+              <button type="button" class="button button-secondary" data-tilfoej="forsinkelse" aria-expanded="false" aria-controls="panel-forsinkelse">
+                <svg class="icon-svg" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#plus"></use></svg>Forsinkelse
+              </button>
+            </div>
+
+            <div id="panel-uddannelse" class="tilfoej-panel" hidden>
+              <div class="form-group mt-0">
+                <label class="form-label" for="soeg-uddannelse">Søg efter en uddannelse</label>
+                <span class="form-hint" id="soeg-hint">For eksempel "kandidat", "psykologi" eller "sygeplejerske"</span>
+                <input class="form-input" type="search" id="soeg-uddannelse" aria-describedby="soeg-hint" autocomplete="off">
+              </div>
+              <ul id="soeg-resultater" class="soeg-resultater" aria-live="polite"></ul>
+              <p class="form-hint mt-3">Klip er eksempler ud fra su.dk's standardtal: bachelor 34, kandidat 22, professionsbachelor 41.</p>
+            </div>
+
+            <div id="panel-pause" class="tilfoej-panel" hidden>
+              <div class="form-group mt-0">
+                <label class="form-label" for="pause-maaneder">Hvor lang en pause?</label>
+                <span class="form-hint">En pause eller orlov uden SU bruger ingen klip.</span>
+                <select class="form-select" id="pause-maaneder"></select>
+              </div>
+              <button type="button" class="button button-primary mt-4" data-bekraeft="pause">Tilføj pause</button>
+            </div>
+
+            <div id="panel-forsinkelse" class="tilfoej-panel" hidden>
+              <div class="form-group mt-0">
+                <label class="form-label" for="forsinkelse-maaneder">Hvor meget forsinket?</label>
+                <span class="form-hint">For eksempel en eksamen, du skal tage om. Forsinkelsen lægges på uddannelsen lige før.</span>
+                <select class="form-select" id="forsinkelse-maaneder"></select>
+              </div>
+              <button type="button" class="button button-primary mt-4" data-bekraeft="forsinkelse">Tilføj forsinkelse</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="klip-note mt-8 mb-8">
+          <p class="weight-semibold">Det her er et regneeksempel, ikke en afgørelse</p>
+          <p>Beregningen bygger på dine oplysninger i minSU og på su.dk's standardtal. Den rigtige normering af en uddannelse kan være anderledes. Din afgørelse om SU får du i Digital Post. Har du spørgsmål, kan du tale med en SU-vejleder på dit uddannelsessted.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer prototype-note">
+      <div class="container">
+        <p><strong>Studieprototype fra et bachelorprojekt.</strong> Dette er ikke en officiel side fra Udbetaling Danmark. Alle data er opdigtede. Den rigtige SU-side er <a href="https://www.su.dk">su.dk</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/freja.js"></script>
+  <script src="data/uddannelser.js"></script>
+  <script src="js/klip.js"></script>
+  <script src="assets/fds/js/dkfds.min.js"></script>
+  <script>DKFDS.init();</script>
+</body>
+</html>

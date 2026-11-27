@@ -18,13 +18,17 @@ window.PROTOTYPE_DATA = {
   },
   klip: {
     samlet: 58,
-    brugt: 0
+    brugt: 0,
+    // Frejas forløb, som klipberegneren starter med. Første blok er hendes ansøgning.
+    forloeb: [
+      { slags: "uddannelse", uddannelseId: "ba-soc", afventer: true }
+    ]
   },
   situationer: [
     { id: "start",    ikon: "student",          titel: "Jeg skal starte på en uddannelse", tekst: "Søg SU og følg din ansøgning." },
-    { id: "kandidat", ikon: "flag",             titel: "Jeg vil læse en kandidat",         tekst: "Se, om dine klip rækker." },
+    { id: "kandidat", href: "klip.html", ikon: "flag",             titel: "Jeg vil læse en kandidat",         tekst: "Se, om dine klip rækker." },
     { id: "orlov",    ikon: "hourglass",        titel: "Jeg vil holde orlov eller pause",  tekst: "Se, hvad det betyder for din SU." },
-    { id: "skift",    ikon: "sync",             titel: "Jeg vil skifte uddannelse",        tekst: "Se, hvad der sker med dine klip." },
+    { id: "skift", href: "klip.html", ikon: "sync",             titel: "Jeg vil skifte uddannelse",        tekst: "Se, hvad der sker med dine klip." },
     { id: "job",      ikon: "payments",         titel: "Jeg har et job ved siden af",      tekst: "Se, hvor meget du kan tjene." },
     { id: "foraelder",ikon: "person-add",       titel: "Jeg skal være forælder",           tekst: "Se, hvilken ekstra støtte du kan få." },
     { id: "udland",   ikon: "language",         titel: "Jeg skal studere i udlandet",      tekst: "Se, hvordan du tager SU med." },
