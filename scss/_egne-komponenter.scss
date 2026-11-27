@@ -509,59 +509,35 @@ ul.forloeb { list-style: none; > li::before { content: none !important; } }
     max-width: none;
 }
 
-// Værktøjet står på mørk blå baggrund (inspireret af HK's dagpengeberegner),
+// Værktøjet står på en bleg blå baggrund (idé fra HK's dagpengeberegner),
 // så det er tydeligt, at her afprøver man noget. Det er ikke en afgørelse.
+// Farverne er lyse toner af su.dk's blå (#28506E / #D4DCE2), så al tekst kan være sort.
+$vt-panel: #E4EBF1;       // panelet
+$vt-spor: #F2F5F8;        // sporet med resultat, muligheder og uddannelser
+$vt-linje: #C5D1DB;
+$vt-hover: #E9EEF3;
+$vt-tekst: #1a1a1a;
+$vt-daempet: #3F4A54;     // ca. 8:1 på $vt-spor
+
 .vaerktoej {
-    background-color: #28506E;
-    color: #fff;
+    background-color: $vt-panel;
+    color: $vt-tekst;
     padding: func.units(6) func.units(4) func.units(5);
     margin-left: -16px;
     margin-right: -16px;
     @include mixins.media-breakpoint-up(md) {
         margin-left: 0;
         margin-right: 0;
-        padding: func.units(7) func.units(6) func.units(6);
+        padding: func.units(6) func.units(6) func.units(6);
         border-radius: func.border-radius('medium');
     }
-    > h2, > p { color: #fff; }
-    > h2 { margin-top: func.units(2); }
-}
-.vaerktoej-maerke {
-    display: inline-block;
-    margin: 0;
-    padding: 2px func.units(3);
-    border: 1px solid rgba(#fff, 0.7);
-    border-radius: 999px;
-    font-size: 1.4rem;
-    font-weight: 600;
-}
-.vaerktoej-note {
-    margin-top: func.units(6);
-    padding-top: func.units(4);
-    border-top: 1px solid rgba(#fff, 0.35);
-    p { color: #fff; max-width: 60ch; }
-}
+    > h2 { margin-top: 0; }
+    > p { color: $vt-tekst; }
 
-// ------------------------------------------------------------
-// Værktøjet i mørk tilstand: ingen hvide bokse, ét sammenhængende forløb.
-// Samme blå familie som su.dk; lyse udgaver af klipfarverne, så
-// felter og tekst holder WCAG AA på mørk bund.
-// ------------------------------------------------------------
-$vt-bund: #1E3D55;        // sporet (mørkere end panelet)
-$vt-flade: #28506E;       // panelet
-$vt-tekst: #fff;
-$vt-daempet: #D4DCE2;     // su.dk's blågrå, ca. 9:1 på $vt-bund
-$vt-linje: rgba(#fff, 0.18);
-$vt-hover: rgba(#fff, 0.08);
-$vt-moerk-tekst: #0E2232; // tekst i lyse felter
-$vt-farver: (0: #8FB8DA, 1: #E3B58C, 2: #8CC79F, 3: #C1A8D6);
-$vt-graa: #AEB6BD;
-
-.vaerktoej {
-    // Sporet: resultat, muligheder og uddannelser i én flade
     .forloeb-spor {
         margin-top: func.units(5);
-        background-color: $vt-bund;
+        background-color: $vt-spor;
+        border: 1px solid $vt-linje;
         border-radius: func.border-radius('medium');
         overflow: hidden;
     }
@@ -572,20 +548,16 @@ $vt-graa: #AEB6BD;
         padding: func.units(4) func.units(5);
         border-bottom: 1px solid $vt-linje;
     }
-    .forloeb-resultat-tal { color: $vt-tekst; }
-    .klip-forklaring li { color: $vt-daempet; }
+    .klip-forklaring li { color: $vt-tekst; }
 
     // Muligheder: rolig info i samme flade
     #muligheder.alert {
         margin: 0;
-        background-color: rgba(#fff, 0.06);
+        background-color: transparent;
         border: 0;
-        border-left: 4px solid map-get($vt-farver, 0);
+        border-left: 4px solid su.$su-blaa;
         border-bottom: 1px solid $vt-linje;
         border-radius: 0;
-        color: $vt-tekst;
-        .alert-heading, p, li, strong { color: $vt-tekst; }
-        .alert-icon { fill: map-get($vt-farver, 0); color: map-get($vt-farver, 0); }
     }
 
     // Grupperne: ingen egne kasser, kun en farvet streg til venstre og en skillelinje
@@ -593,108 +565,41 @@ $vt-graa: #AEB6BD;
     ul.forloeb > .forloeb-gruppe {
         background: none;
         border: 0;
-        border-left: 6px solid $vt-graa;
+        border-left: 6px solid $klip-kant;
         border-bottom: 1px solid $vt-linje;
         border-radius: 0;
         margin: 0;
         &:last-child { border-bottom: 0; }
     }
-    @each $nr, $farve in $vt-farver {
+    @each $nr, $farve in $klip-farver {
         ul.forloeb > .forloeb-farve-#{$nr} { border-left-color: $farve; }
     }
-    ul.forloeb > .forloeb-stoppet { border-left-color: $vt-graa; }
-    ul.forloeb > .forloeb-pause { background: none; border-left: 6px dashed $vt-graa; }
-    ul.forloeb > .forloeb-rest { border: 0; border-left: 6px dashed rgba(#fff, 0.45); }
+    ul.forloeb > .forloeb-stoppet { border-left-color: $klip-stoppet; }
+    ul.forloeb > .forloeb-pause { background: none; border-left: 6px dashed $klip-stoppet; }
+    ul.forloeb > .forloeb-rest { border: 0; border-left: 6px dashed $klip-kant; }
 
     .forloeb-gruppe .accordion-button {
         background-color: transparent;
-        color: $vt-tekst;
-        box-shadow: none;
-        &:hover { background-color: $vt-hover; }
-        &:focus, &:focus-visible { outline: 3px solid $vt-tekst; outline-offset: -3px; }
-        .icon-svg { fill: $vt-tekst; color: $vt-tekst; }
-        .icon_text { color: $vt-daempet; }
-        &[aria-expanded="true"] { background-color: $vt-hover; }
+        &:hover, &[aria-expanded="true"] { background-color: $vt-hover; }
     }
     .forloeb-gruppe .accordion-content {
         background-color: $vt-hover;
         border: 0;
-        color: $vt-tekst;
-        p, .form-label, label, h4 { color: $vt-tekst; }
-        .form-hint { color: $vt-daempet; }
     }
-    .forloeb-note, .klip-hint, .klip-ialt, .klip-tom-tekst { color: $vt-daempet; }
+    .forloeb-note, .klip-hint, .klip-ialt, .klip-tom-tekst, .form-hint { color: $vt-daempet; }
 
-    // Funktionslinks (FDS) i lys udgave
-    .function-link {
-        color: $vt-tekst;
-        .icon-svg { fill: $vt-tekst; color: $vt-tekst; }
-        &:hover { color: $vt-daempet; }
-        &:focus { outline-color: $vt-tekst; }
-    }
-    // Sekundære knapper: gennemsigtige med lys kant
-    .button-secondary {
-        background-color: transparent;
-        color: $vt-tekst;
-        border-color: $vt-tekst;
-        box-shadow: none;
-        .icon-svg { fill: $vt-tekst; color: $vt-tekst; }
-        &:hover { background-color: $vt-hover; color: $vt-tekst; border-color: $vt-tekst; }
-    }
-
-    // Skift-panelet og søgeresultater
-    .erstat-panel { background-color: transparent; border: 1px solid $vt-linje; }
-    .erstat-titel { color: $vt-tekst; }
-    .soeg-resultat {
-        background-color: rgba(#fff, 0.06);
-        border: 1px solid $vt-linje;
-        color: $vt-tekst;
-        &:hover:not(:disabled) { background-color: rgba(#fff, 0.1); }
-        &:focus { outline: 3px solid $vt-tekst; outline-offset: 1px; }
-    }
+    // Skift-panel og søgeresultater i samme toner, ikke hvide kort
+    .erstat-panel { background-color: $vt-spor; border: 1px solid $vt-linje; }
+    .soeg-resultat { background-color: $vt-spor; border-color: $vt-linje; }
     .soeg-type, .soeg-tom, .soeg-kraever { color: $vt-daempet; }
-    .soeg-navn { color: $vt-tekst; }
-    .soeg-klip { color: $vt-tekst; }
-    .soeg-resultat:disabled {
-        opacity: 1;
-        background: none;
-        border-style: dashed;
-        .soeg-navn, .soeg-klip { color: $vt-daempet; }
-    }
+    .soeg-resultat:disabled { background: none; border-style: dashed; }
 
-    // Klipfelterne
-    .klip-felter-stor .klip { color: $vt-moerk-tekst; }
-    @each $nr, $farve in $vt-farver {
-        .klip-farve-#{$nr} { background-color: $farve; color: $vt-moerk-tekst; }
-        // Resten af en igangværende uddannelse: kant i farven, mørk bund
-        .klip-farve-#{$nr}.klip-planlagt {
-            background-color: rgba($farve, 0.14);
-            box-shadow: inset 0 0 0 2px $farve;
-        }
-        // Afventer: svag skravering i farven
-        .klip-farve-#{$nr}.klip-afventer,
-        .klip-felter-stor .klip-farve-#{$nr}.klip-afventer {
-            background: repeating-linear-gradient(45deg, rgba($farve, 0.22) 0 5px, rgba($farve, 0.1) 5px 10px);
-            box-shadow: inset 0 0 0 1px rgba($farve, 0.8);
-        }
-    }
-    .klip-felter-stor {
-        .klip-planlagt, .klip-afventer, .klip-tilbage, .klip-mangler, .klip-afmeldt { color: $vt-tekst; }
-    }
-    .klip-stoppet { background-color: $vt-graa; color: $vt-moerk-tekst; box-shadow: none; }
-    .klip-tilbage { background-color: transparent; box-shadow: inset 0 0 0 1px rgba(#fff, 0.45); border: 0; }
-    .klip-mangler {
-        background-color: transparent;
-        background-image: linear-gradient(to top right, transparent calc(50% - 1px), $vt-tekst calc(50% - 1px), $vt-tekst calc(50% + 1px), transparent calc(50% + 1px));
-        outline: 2px dashed $vt-tekst;
-    }
-    .klip-afmeldt {
-        background-color: transparent;
-        background-image: linear-gradient(to bottom right, transparent calc(50% - 1px), $vt-daempet calc(50% - 1px), $vt-daempet calc(50% + 1px), transparent calc(50% + 1px));
-        box-shadow: inset 0 0 0 1px rgba(#fff, 0.45);
-    }
-    button.klip {
-        &:hover { box-shadow: inset 0 0 0 2px $vt-tekst; }
-        &:focus-visible { outline: 3px solid $vt-tekst; outline-offset: 1px; }
-    }
+    // Ubrugte klip: samme bleghed som sporet
+    .klip-tilbage, .klip-mangler, .klip-afmeldt { background-color: $vt-spor; }
+}
+.vaerktoej-note {
+    margin-top: func.units(6);
+    padding-top: func.units(4);
+    border-top: 1px solid $vt-linje;
+    p { max-width: 60ch; }
 }
