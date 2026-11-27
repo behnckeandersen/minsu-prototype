@@ -46,7 +46,10 @@
       var r = { blok: b, index: i };
       if (b.slags === "uddannelse") {
         var u = katalog[b.uddannelseId];
-        var behov = b.stopEfter ? b.stopEfter : u.klip;
+        var maanederIalt = b.stopEfter ? b.stopEfter : u.klip;
+        var afm = b.stopEfter ? 0 : Object.keys(b.afmeldt || {}).length;
+        var behov = maanederIalt - afm;
+        r.maanederIalt = maanederIalt;
         var tilbage = Math.max(0, RAMME - brugt);
         r.u = u;
         r.behov = behov;
@@ -111,8 +114,8 @@
   function normaliser() { while (kurs.m > 11) { kurs.m -= 12; kurs.y++; } }
   function startSeptember() { if (kurs.m > 8) { kurs.y++; } kurs.m = 8; }
   function maanedTekst(k) { return MDR[k.m] + " " + k.y; }
-  function maanedsFelt(cls) {
-    var f = el("span", cls);
+  function maanedsFelt(cls, tag) {
+    var f = el(tag || "span", cls);
     f.innerHTML = '<span class="klip-md">' + MDR[kurs.m] + '</span><span class="klip-aarstal">' + kurs.y + '</span>';
     f.title = MDR[kurs.m] + " " + kurs.y;
     kurs.m++; normaliser();
@@ -189,7 +192,7 @@
       var u = r.u;
       var badge = b.afventer ? ' <span class="badge badge-warning">Afventer</span>' : '';
       var titel = u.type + " i " + u.navn.toLowerCase() + badge;
-      var opsum = b.stopEfter ? "Skiftet efter " + maaneder(b.stopEfter) : r.ugyldig ? "Tæller ikke med" : klip(u.klip);
+      var opsum = b.stopEfter ? "Skiftet efter " + maaneder(b.stopEfter) : r.ugyldig ? "Tæller ikke med" : klip(r.behov) + (r.behov < r.maanederIalt ? " · " + (r.maanederIalt - r.behov) + " mdr. afmeldt" : "");
       var cls = "forloeb-farve-" + r.farve + (b.stopEfter ? " forloeb-stoppet" : "") + (r.ugyldig ? " forloeb-ugyldig" : "");
       var g = gruppe(b.id, cls, titel, opsum, "edit");
       udfyldUddannelse(g.indhold, r, b);
@@ -203,10 +206,28 @@
         if (brugtNu) fcls += " klip-planlagt";
         // Ét felt pr. klip med måneden skrevet i. Uddannelser starter i september.
         startSeptember();
+        var kanAfmelde = !b.stopEfter;
+        if (kanAfmelde) g.felter.appendChild(el("p", "klip-hint", "Tryk på en måned for at afmelde SU i den måned."));
         var felt = el("div", "klip-felter klip-felter-stor");
-        for (var k = 0; k < r.behov; k++, talt++) {
-          var fc = talt >= RAMME ? "klip klip-mangler" : b.stopEfter ? "klip klip-stoppet" : (k < brugtNu ? brugtCls : fcls);
-          felt.appendChild(maanedsFelt(fc));
+        for (var k = 0; k < r.maanederIalt; k++) {
+          var afmeldt = !b.stopEfter && b.afmeldt && b.afmeldt[k];
+          var fc;
+          if (afmeldt) fc = "klip klip-afmeldt";
+          else { fc = talt >= RAMME ? "klip klip-mangler" : b.stopEfter ? "klip klip-stoppet" : (k < brugtNu ? brugtCls : fcls); talt++; }
+          var klikbar = kanAfmelde && k >= brugtNu;
+          var mf = maanedsFelt(fc, klikbar ? "button" : "span");
+          if (klikbar) {
+            mf.type = "button";
+            mf.id = "md-" + b.id + "-" + k;
+            mf.setAttribute("aria-pressed", afmeldt ? "true" : "false");
+            mf.setAttribute("aria-label", mf.title + (afmeldt ? ", SU afmeldt. Tryk for at få SU igen" : ", med SU. Tryk for at afmelde SU"));
+            if (afmeldt) mf.title += " · afmeldt SU";
+            (function (blok, nr, id) {
+              mf.addEventListener("click", function () { skiftAfmeldt(blok, nr); fokusEfter = id; opdater(); });
+            })(b, k, mf.id);
+          }
+          felt.appendChild(mf);
+          if (afmeldt) forklaring.afmeldt = { cls: "klip klip-afmeldt", tekst: "Afmeldt SU, bruger ikke klip" };
         }
         g.felter.appendChild(felt);
         g.felter.appendChild(el("p", "klip-ialt", "I alt " + Math.min(talt, RAMME) + " af " + RAMME + " klip" + (talt > RAMME ? ", " + (talt - RAMME) + " mangler" : "")));
@@ -382,6 +403,13 @@
     delete aabne[b.id];
     if (erstatter === b) erstatter = null;
     opdater();
+  }
+  function skiftAfmeldt(blok, nr) {
+    var ny = {};
+    var gl = blok.afmeldt || {};
+    Object.keys(gl).forEach(function (n) { if (Number(n) !== nr) ny[n] = true; });
+    if (!gl[nr]) ny[nr] = true;
+    blok.afmeldt = ny;
   }
   function funktionsKnap(tekst, ikonNavn, fn) {
     var b = el("button", "function-link forloeb-funktion");
