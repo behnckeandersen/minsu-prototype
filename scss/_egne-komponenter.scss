@@ -692,6 +692,29 @@ $bj-tekst-lys: (0: true, 1: false, 2: true, 3: false); // hvid tekst på farven?
     border-top: 2px solid #1a1a1a;
 }
 .bjaelke-tilbage { box-shadow: none; }
+// Én uddannelse = én blok: ingen hvid streg mellem brugte og kommende klip, fælles kant i uddannelsens farve
+.bjaelke-gruppe {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    &:empty { display: none; }
+    // Hvid skillelinje mod blokken nedenunder
+    .bjaelke-stak > * + &::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #fff; z-index: 1; }
+    > .bjaelke-del { box-shadow: none; border-radius: 0 !important; }
+    > .bjaelke-brugt + .bjaelke-del { border-bottom: 1px dashed rgba(#1a1a1a, 0.35); }
+}
+.bjaelke-stak > :first-child, .bjaelke-stak > :first-child > :first-child { border-radius: 0 0 4px 4px; }
+@each $nr, $farve in $klip-farver {
+    .bjaelke-gruppe-#{$nr}::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 2px solid $farve;
+        border-radius: inherit;
+        pointer-events: none;
+    }
+}
+.bjaelke-tal-brugt { font-size: 1.1rem; font-weight: 600; }
 .bjaelke-streger { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .bjaelke-layout { position: relative; }
 ol.bjaelke-liste.bjaelke-liste-placeret {

@@ -118,19 +118,22 @@
       if (r.ugyldig) return;
       var brugtNu = b.stopEfter ? 0 : Math.min(b.brugt || 0, r.bruger);
       var farve = b.stopEfter ? "stoppet" : "farve-" + r.farve;
+      // Brugte og kommende klip på samme uddannelse samles i én blok med fælles kant
+      var gruppe = el("div", "bjaelke-gruppe" + (b.stopEfter ? "" : " bjaelke-gruppe-" + r.farve));
+      gruppe.dataset.anker = "b" + r.index;
+      stak.appendChild(gruppe);
       if (brugtNu) {
         var sb = el("div", "bjaelke-del bjaelke-" + farve + " bjaelke-brugt");
         sb.style.setProperty("--n", brugtNu);
-        sb.dataset.anker = "b" + r.index;
-        stak.appendChild(sb);
+        if (brugtNu >= 3 && r.bruger > brugtNu) sb.appendChild(el("span", "bjaelke-tal bjaelke-tal-brugt", brugtNu + " brugt"));
+        gruppe.appendChild(sb);
       }
       var rest = r.bruger - brugtNu;
       if (rest > 0) {
         var d = el("div", "bjaelke-del bjaelke-" + farve + (brugtNu ? " bjaelke-planlagt" : "") + (b.afventer ? " bjaelke-afventer" : ""));
         d.style.setProperty("--n", rest);
-        d.dataset.anker = "b" + r.index;
         if (r.bruger >= 3) d.appendChild(el("span", "bjaelke-tal", String(r.bruger)));
-        stak.appendChild(d);
+        gruppe.appendChild(d);
       } else if (brugtNu && brugtNu >= 3) {
         sb.appendChild(el("span", "bjaelke-tal", String(brugtNu)));
       }
