@@ -85,7 +85,7 @@
       if (brugtNu) forklaring["brugt" + r.index] = { cls: brugtCls, tekst: "Brugt indtil nu på " + r.u.navn.toLowerCase() };
       var noegle = r.blok.stopEfter ? "stoppet" : ("u" + r.index);
       forklaring[noegle] = r.blok.stopEfter
-        ? { cls: "klip klip-stoppet", tekst: "Brugt, kommer ikke igen" }
+        ? { cls: "klip klip-stoppet", tekst: "Brugt klip" }
         : { cls: cls, tekst: (brugtNu ? "Resten af " : "") + r.u.type.toLowerCase().replace(/^./, function (c) { return brugtNu ? c : c.toUpperCase(); }) + " i " + r.u.navn.toLowerCase() + (r.blok.afventer ? " (afventer)" : "") };
     });
     for (var j = 0; j < res.tilbage; j++) kort.appendChild(el("span", "klip klip-tilbage"));
@@ -99,7 +99,7 @@
     Object.keys(forklaring).forEach(function (n) {
       var li = el("li"); li.appendChild(el("span", forklaring[n].cls)); li.appendChild(document.createTextNode(forklaring[n].tekst)); liste.appendChild(li);
     });
-    if (res.tilbage) { var t = el("li"); t.appendChild(el("span", "klip klip-tilbage")); t.appendChild(document.createTextNode("Tilbage")); liste.appendChild(t); }
+    if (res.tilbage) { var t = el("li"); t.appendChild(el("span", "klip klip-tilbage")); t.appendChild(document.createTextNode("Klip tilbage")); liste.appendChild(t); }
     if (res.mangler) { var m = el("li"); m.appendChild(el("span", "klip klip-mangler")); m.appendChild(document.createTextNode("Mangler")); liste.appendChild(m); }
   }
 
