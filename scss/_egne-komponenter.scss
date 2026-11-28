@@ -1036,13 +1036,6 @@ $kc-mangler: #FF6B4A;
     padding: func.units(5) func.units(5) func.units(6);
     box-shadow: 0 10px 30px rgba(20, 34, 46, 0.25);
     overflow: hidden;
-    // hak i siderne, som på en billet
-    &::before, &::after {
-        content: ""; position: absolute; top: 50%; width: 24px; height: 24px; margin-top: -12px;
-        border-radius: 50%; background: $vt-panel;
-    }
-    &::before { left: -12px; }
-    &::after { right: -12px; }
 }
 .kc-top { display: flex; justify-content: space-between; align-items: center; }
 .kc-navn { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C9D6E2; }
