@@ -1412,3 +1412,33 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
     grid-template-areas: "intro" "tid" "hvis" "plan" "note";
     @include mixins.media-breakpoint-up(lg) { grid-template-areas: "intro intro" "tid hvis" "plan hvis" "note hvis"; grid-template-rows: auto auto auto 1fr; }
 }
+// F: "Hvad nu hvis" er bygget ind i klippekortet, så det er ét værktøj (Rasmus 28. nov.)
+.kd.ke.kf {
+    grid-template-areas: "intro" "tid" "plan" "note";
+    @include mixins.media-breakpoint-up(lg) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "tid" "plan" "note"; grid-template-rows: auto; }
+}
+.kf .kd-plan { @include mixins.media-breakpoint-up(lg) { max-width: 60rem; } }
+.kf-kort-grid {
+    display: grid; gap: func.units(6);
+    @include mixins.media-breakpoint-up(lg) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: func.units(7); align-items: start; }
+}
+.kf .kc-kort .kf-hvis {
+    grid-area: auto; position: static;
+    background: rgba(#fff, 0.06); box-shadow: none; color: #fff;
+    border-radius: 16px; padding: func.units(5) func.units(4);
+    border-top: 1px solid rgba(#fff, 0.12);
+    .kd-h2 { color: #fff; }
+    .kd-chip { background: transparent; color: #fff; border-color: rgba(#fff, 0.4);
+        &:hover { background: rgba(#fff, 0.1); border-color: #fff; }
+        &:focus-visible { outline-color: #fff; } }
+    .kd-chip-aaben { background: #fff; color: $kc-kort; border-color: #fff; &:hover { background: #E4EBF1; } }
+    .kd-panel { border-top-color: rgba(#fff, 0.2); }
+    .kd-panel-titel, .form-label { color: #fff; }
+    .kd-panel-hint, .form-hint { color: #C9D6E2; }
+    .form-input, .form-select { border-color: #fff; }
+    .soeg-tom { color: #C9D6E2; }
+    .kd-kvittering, .kd-kvittering-tekst { color: #fff; }
+    .kd-kvittering { background: rgba(#7FD1B9, 0.16); border-left-color: #7FD1B9;
+        .function-link { color: #fff; } }
+    .button-primary { border-radius: 999px; }
+}
