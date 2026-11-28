@@ -1321,3 +1321,8 @@ $kd-kort-skygge: 0 1px 2px rgba(20, 34, 46, 0.06), 0 4px 16px rgba(20, 34, 46, 0
 .ke-aendret { outline: 3px solid $kd-aendret !important; outline-offset: 0; }
 .kd-prik.klip { min-width: 0; border-radius: 4px; }
 .ke-forklaring .klip { width: 18px; height: 18px; min-width: 0; flex: none; border-radius: 3px; }
+// E på mobil: klippekortet før "Hvad nu hvis" (Rasmus 28. nov.)
+.kd.ke {
+    grid-template-areas: "svar" "tid" "hvis" "plan" "note";
+    @include mixins.media-breakpoint-up(lg) { grid-template-areas: "svar svar" "tid hvis" "plan hvis" "note hvis"; }
+}
