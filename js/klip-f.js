@@ -484,7 +484,7 @@
   }
   function tegnKvittering() {
     var k = $("kd-kvittering");
-    if (!k) { k = el("div", "kd-kvittering"); k.id = "kd-kvittering"; k.setAttribute("tabindex", "-1"); $("kd-chips").insertAdjacentElement("afterend", k); }
+    if (!k) { k = el("div", "kd-kvittering"); k.id = "kd-kvittering"; k.setAttribute("tabindex", "-1"); $("kf-hvis-plan").insertAdjacentElement("afterend", k); }
     k.hidden = !kvittering;
     k.innerHTML = "";
     tomOgPlan();
