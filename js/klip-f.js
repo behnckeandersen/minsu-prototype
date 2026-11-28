@@ -105,7 +105,6 @@
 
   // ---------- Svaret øverst ----------
   function tegnSvar(a) {
-    $("kd-dato").textContent = "Status " + idag.d + ". " + MDR_LANG[idag.m] + " " + idag.y + " · " + (RAMME - (D.klip.brugt || 0)) + " af " + RAMME + " klip tilbage i dag";
     var res = a.res, titel, tekst = [];
     var svar = $("kd-svar");
     svar.classList.toggle("kd-svar-advar", !!res.mangler);
@@ -497,5 +496,24 @@
     }
   }
 
+  // ---------- Øjebliksbillede (fast, fra data) ----------
+  function tegnSnap() {
+    var brugt = D.klip.brugt || 0;
+    $("kd-dato").textContent = "Status " + idag.d + ". " + MDR_LANG[idag.m] + " " + idag.y;
+    $("kf-snap-titel").textContent = "Du har brugt " + brugt + " af dine " + RAMME + " klip";
+    $("kf-bar").firstChild.style.width = (brugt / RAMME * 100).toFixed(1) + "%";
+    var nuU = D.klip.forloeb.filter(function (b) { return b.slags === "uddannelse"; })[0];
+    var u = nuU ? katalog[nuU.uddannelseId] : null;
+    var tal = [["Brugt", String(brugt)], ["Tilbage", String(RAMME - brugt)]];
+    if (u) {
+      $("kf-snap-tekst").textContent = nuU.afventer
+        ? "Du har søgt SU til en " + lilleNavn(u) + ". Ansøgningen er under behandling, og du har ikke brugt nogen klip endnu."
+        : "Du er i gang med en " + lilleNavn(u) + ", som giver " + klip(u.klip) + ".";
+      tal.push(["Tilbage på din " + u.type.toLowerCase(), (u.klip - (nuU.brugt || 0)) + " af " + u.klip]);
+    }
+    $("kf-snap-tal").innerHTML = tal.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join("");
+  }
+
+  tegnSnap();
   opdater();
 })();

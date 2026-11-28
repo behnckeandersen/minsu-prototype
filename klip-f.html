@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Dine SU-klip (version F) – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202611281358">
+  <link rel="stylesheet" href="css/minsu.css?v=202611281404">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -30,13 +30,24 @@
         <div class="mt-5"><a href="./" class="back-link"><svg class="icon-svg" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#chevron-left"></use></svg>Forside</a></div>
 
         <h1 class="mt-5">Dine SU-klip</h1>
-        <p class="font-lead">Se hvor langt dine klip rækker, og hvad der sker, hvis du ændrer din plan.</p>
+        <p class="font-lead">Se hvor mange klip du har brugt, og afprøv, hvordan dit forløb kan se ud.</p>
+
+        <!-- Øjebliksbillede: hvor man reelt er. Ændrer sig ikke, når man afprøver noget (Rasmus 28. nov.) -->
+        <section class="kf-snap" aria-labelledby="kf-snap-titel">
+          <p class="kd-svar-dato" id="kd-dato"></p>
+          <h2 class="kd-svar-titel" id="kf-snap-titel"></h2>
+          <div class="kf-bar" id="kf-bar" aria-hidden="true"><i></i></div>
+          <p class="kd-svar-tekst" id="kf-snap-tekst"></p>
+          <dl class="kd-tal" id="kf-snap-tal"></dl>
+        </section>
 
         <div class="kd ke kf" id="kd">
-          <!-- Svaret: rækker klippene? Altid i tid, ikke kun i tal -->
-          <section class="kd-svar" id="kd-svar" aria-labelledby="kd-svar-titel" tabindex="-1">
-            <p class="kd-svar-dato" id="kd-dato"></p>
-            <h2 class="kd-svar-titel" id="kd-svar-titel"></h2>
+          <!-- Værktøjet: afprøv dit forløb. Svaret i tid for det forløb, man afprøver -->
+          <section class="kd-svar" id="kd-svar" aria-labelledby="kf-vt-titel" tabindex="-1">
+            <h2 class="kf-vt-titel" id="kf-vt-titel">Afprøv dit forløb</h2>
+            <p class="kf-vt-intro">Overvejer du at skifte, læse en kandidat eller holde pause? Her kan du se, hvad det betyder for dine klip. Det ændrer ikke din SU.</p>
+            <p class="kf-resultat-label">Med det forløb, du afprøver:</p>
+            <h3 class="kd-svar-titel kf-resultat-titel" id="kd-svar-titel"></h3>
             <p class="kd-svar-tekst" id="kd-svar-tekst"></p>
             <dl class="kd-tal" id="kd-tal"></dl>
             <details class="kd-muligheder" id="muligheder" hidden>
@@ -80,7 +91,7 @@
 
           <!-- Planen som liste -->
           <section class="kd-plan" aria-labelledby="kd-plan-titel">
-            <h2 class="kd-h2" id="kd-plan-titel">Din plan</h2>
+            <h2 class="kd-h2" id="kd-plan-titel">Forløbet du afprøver</h2>
             <ol class="kd-plan-liste no-max-width" id="kd-plan-liste"></ol>
           </section>
 
@@ -104,12 +115,12 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202611281358"></script>
-  <script src="js/scenarie.js?v=202611281358"></script>
-  <script src="data/uddannelser.js?v=202611281358"></script>
-  <script src="js/klip-regler.js?v=202611281358"></script>
+  <script src="data/freja.js?v=202611281404"></script>
+  <script src="js/scenarie.js?v=202611281404"></script>
+  <script src="data/uddannelser.js?v=202611281404"></script>
+  <script src="js/klip-regler.js?v=202611281404"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
-  <script src="js/klip-f.js?v=202611281358"></script>
+  <script src="js/klip-f.js?v=202611281404"></script>
 </body>
 </html>
