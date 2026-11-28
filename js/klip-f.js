@@ -184,8 +184,10 @@
   function tegnTidslinje(a, foer) {
     var g = $("kd-gitter"), idagN = noegle(idag);
     var nu = huller(a), gl = foer ? huller(foer) : null;
-    $("kf-tal").innerHTML = '<span>' + (a.res.mangler ? "−" + a.res.mangler : a.res.tilbage) + '</span> ' + (a.res.mangler ? "klip for lidt" : "klip til overs efter forløbet") +
-      (foer && (foer.res.mangler ? "−" + foer.res.mangler : String(foer.res.tilbage)) !== (a.res.mangler ? "−" + a.res.mangler : String(a.res.tilbage)) ? ' <em class="kf-foer">(før ' + (foer.res.mangler ? "−" + foer.res.mangler : foer.res.tilbage) + ')</em>' : '');
+    var tekstNu = a.res.mangler ? "−" + a.res.mangler : String(a.res.tilbage);
+    var tekstFoer = foer ? (foer.res.mangler ? "−" + foer.res.mangler : String(foer.res.tilbage)) : null;
+    $("kf-tal").innerHTML = '<span>' + tekstNu + '</span> <b class="kf-tal-label">' + (a.res.mangler ? "klip for lidt" : "klip til overs") +
+      '<small class="kf-tal-sub">efter forløbet' + (tekstFoer && tekstFoer !== tekstNu ? ' <em class="kf-foer">(før ' + tekstFoer + ')</em>' : '') + '</small></b>';
     var html = '<div class="kc-gitter" aria-hidden="true">';
     for (var i = 0; i < RAMME; i++) {
       var d = nu.h[i];
@@ -247,6 +249,7 @@
   function tegnPlan(a) {
     var ol = $("kd-plan-liste");
     ol.innerHTML = "";
+    var tomListe = $("kf-tom-liste"); tomListe.innerHTML = "";
     a.res.blokke.forEach(function (r, i) {
       var b = r.blok, t = a.tid[i];
       var li = el("li", "kd-plan-punkt");
@@ -266,6 +269,7 @@
       }
       tekst.innerHTML = '<span class="kd-plan-navn">' + esc(titel) + (b.afventer ? ' <span class="badge badge-warning">Ansøgt</span>' : '') + '</span><span class="kd-plan-meta">' + esc(meta) + '</span>';
       li.appendChild(tekst);
+      if (!b.stopEfter && !r.ugyldig) tomListe.appendChild(el("li", "", titel + " · " + periode(t.fra, t.antal)));
       if (b.stopEfter) {
         li.appendChild(knap("Fortryd skiftet", "function-link", function () {
           var f = forloeb, idx = f.indexOf(b), n = f[idx + 1];
@@ -397,9 +401,9 @@
         if (!hvis.maaneder) hvis.maaneder = 6;
         var rk = el("div", "kd-felter");
         var g1 = el("div", "form-group mt-0");
-        g1.innerHTML = '<label class="form-label" for="kd-efter">' + (erPause ? "Efter" : "Forsinket på") + '</label>';
+        g1.innerHTML = '<label class="form-label" for="kd-efter">' + (erPause ? "Efter hvilken uddannelse?" : "Forsinket på") + '</label>';
         var s1 = el("select", "form-select"); s1.id = "kd-efter";
-        ud.forEach(function (i) { var u = katalog[forloeb[i].uddannelseId]; s1.appendChild(new Option((erPause ? "Efter " : "") + lilleNavn(u), i, false, i === hvis.efter)); });
+        ud.forEach(function (i) { var u = katalog[forloeb[i].uddannelseId]; s1.appendChild(new Option(erPause ? navn(u) : lilleNavn(u), i, false, i === hvis.efter)); });
         s1.addEventListener("change", function () { hvis.efter = +s1.value; });
         g1.appendChild(s1);
         var g2 = el("div", "form-group mt-0");
@@ -463,7 +467,8 @@
     if (!ul || typeof hvisEl === "undefined" || !hvisEl || !maksHoejde || !DESKTOP.matches) { if (ul) ul.style.maxHeight = ""; return; }
     ul.style.maxHeight = "";
     var ekstra = hvisEl.offsetHeight - maksHoejde;
-    if (ekstra > 0) { ul.style.maxHeight = Math.max(96, ul.offsetHeight - ekstra) + "px"; ul.style.overflowY = "auto"; }
+    ul.classList.remove("kf-ruller");
+    if (ekstra > 0) { ul.style.maxHeight = Math.max(96, ul.offsetHeight - ekstra) + "px"; ul.style.overflowY = "auto"; ul.classList.add("kf-ruller"); }
   }
 
   // Ændringen lægges direkte i planen (Rasmus 28. nov.: intet mellemtrin). Kvittering med Fortryd.
@@ -504,7 +509,7 @@
     tk.appendChild(el("p", "kd-kvittering-hvad", kvittering.tekst));
     tk.appendChild(el("p", "kd-kvittering-konsekvens", linjer.join(" ")));
     k.appendChild(tk);
-    k.appendChild(knap("Fortryd", "function-link", function () {
+    k.appendChild(knap("Fortryd seneste", "function-link", function () {
       forloeb = kvittering.forrige;
       lukHvis();
       opdater("kd-tid-titel");
@@ -538,7 +543,8 @@
     $("kf-bar").firstChild.style.width = (brugt / RAMME * 100).toFixed(1) + "%";
     var nuU = D.klip.forloeb.filter(function (b) { return b.slags === "uddannelse"; })[0];
     var u = nuU ? katalog[nuU.uddannelseId] : null;
-    var tal = [["Brugt", String(brugt)], ["Tilbage", String(RAMME - brugt)]];
+    $("kf-skala-maks").textContent = RAMME + " klip";
+    var tal = [["Tilbage i alt", String(RAMME - brugt)]];
     if (u) {
       $("kf-snap-tekst").textContent = nuU.afventer
         ? "Du har søgt SU til en " + lilleNavn(u) + ". Ansøgningen er under behandling, og du har ikke brugt nogen klip endnu."

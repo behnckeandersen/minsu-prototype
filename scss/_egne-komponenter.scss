@@ -1458,3 +1458,34 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
 }
 .kd-kvittering-tekst p { margin: 0; color: inherit; }
 .kd-kvittering-hvad { font-weight: 600; }
+// F: mindre rettelser efter UX-review (28. nov.)
+.kf-skala { display: flex; justify-content: space-between; margin-top: func.units(1); font-size: 1.3rem; color: $vt-daempet; }
+.kf-snap {
+    .kd-svar-titel { max-width: none; }
+    .kd-tal { @include mixins.media-breakpoint-up(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @include mixins.media-breakpoint-up(lg) {
+        display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: func.units(8);
+        grid-template-areas: "dato tal" "titel tal" "bar tal" "skala tal" "tekst tal";
+        .kd-svar-dato { grid-area: dato; } .kd-svar-titel { grid-area: titel; } .kf-bar { grid-area: bar; max-width: none; }
+        .kf-skala { grid-area: skala; } .kd-svar-tekst { grid-area: tekst; }
+        .kd-tal { grid-area: tal; align-self: center; margin: 0; max-width: none; grid-template-columns: minmax(0, 1fr); }
+    }
+}
+.kf .kf-forklaring { font-size: 1.4rem; }
+.kf .kc-kort .kf-hvis .kf-hvis-plan .kd-plan-punkt {
+    flex-wrap: wrap; align-items: flex-start;
+    .kd-prik { margin-top: 5px; }
+    .kd-fjern { margin-top: -8px; }
+    .function-link { flex-basis: 100%; min-height: 32px; padding-left: calc(14px + #{func.units(3)}); text-align: left; justify-content: flex-start; }
+}
+.kf-tom-label { margin: func.units(5) 0 func.units(1); font-weight: 600; color: #fff; font-size: 1.5rem; }
+.kf-tom-liste { list-style: none; padding: 0; margin: 0; color: #C9D6E2; font-size: 1.5rem;
+    li { margin: 0 0 func.units(1); max-width: none; } }
+.kf-kort-venstre .kc-gitter { @include mixins.media-breakpoint-down(sm) { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; } }
+.kf-tal-sub { display: block; margin-top: 2px; font-size: 1.4rem; font-weight: 400; color: #C9D6E2; }
+.kf-tal-label { display: inline-block; vertical-align: middle; font-weight: 600; }
+.kf .kf-tal-sub .kf-foer { font-size: inherit; color: inherit; }
+.kf .kc-kort .kf-hvis .kd-kvittering { flex-direction: column; align-items: flex-start; gap: func.units(1);
+    .kd-kvittering-tekst { flex: none; }
+    .function-link { min-height: 32px; } }
+.kf-ruller { mask-image: linear-gradient(to bottom, #000 75%, transparent); -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent); }

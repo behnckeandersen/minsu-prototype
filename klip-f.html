@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Dine SU-klip (version F) – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202611281443">
+  <link rel="stylesheet" href="css/minsu.css?v=202611281450">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -37,6 +37,7 @@
           <p class="kd-svar-dato" id="kd-dato"></p>
           <h2 class="kd-svar-titel" id="kf-snap-titel"></h2>
           <div class="kf-bar" id="kf-bar" aria-hidden="true"><i></i></div>
+          <div class="kf-skala" aria-hidden="true"><span>0</span><span id="kf-skala-maks">58 klip</span></div>
           <p class="kd-svar-tekst" id="kf-snap-tekst"></p>
           <dl class="kd-tal" id="kf-snap-tal"></dl>
         </section>
@@ -91,6 +92,8 @@
                   <div class="kd-panel kf-hvis-tom" id="kf-hvis-tom">
                     <p class="kd-panel-titel">Vælg en situation</p>
                     <p class="kd-panel-hint">Klippekortet viser med det samme, hvordan dine klip fordeler sig, og om de rækker til hele dit forløb. Du kan prøve flere ting efter hinanden og fortryde undervejs.</p>
+                    <p class="kf-tom-label">Dit forløb lige nu</p>
+                    <ul class="kf-tom-liste" id="kf-tom-liste"></ul>
                   </div>
                   <!-- Planen som liste: vises her, når man har afprøvet noget (Rasmus 28. nov.) -->
                   <div class="kd-panel kf-hvis-plan" id="kf-hvis-plan" hidden>
@@ -127,12 +130,12 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202611281443"></script>
-  <script src="js/scenarie.js?v=202611281443"></script>
-  <script src="data/uddannelser.js?v=202611281443"></script>
-  <script src="js/klip-regler.js?v=202611281443"></script>
+  <script src="data/freja.js?v=202611281450"></script>
+  <script src="js/scenarie.js?v=202611281450"></script>
+  <script src="data/uddannelser.js?v=202611281450"></script>
+  <script src="js/klip-regler.js?v=202611281450"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
-  <script src="js/klip-f.js?v=202611281443"></script>
+  <script src="js/klip-f.js?v=202611281450"></script>
 </body>
 </html>
