@@ -366,7 +366,7 @@
       var g = forloeb[igang()], gu = katalog[g.uddannelseId];
       trin.appendChild(el("p", "kd-panel-titel", "Hvad skifter du til?"));
       trin.appendChild(el("p", "kd-panel-hint", "Du skifter fra " + lilleNavn(gu) + (g.brugt ? " efter " + klip(g.brugt) + "." : ".") + " Den nye uddannelse starter i september."));
-      trin.appendChild(soegning(function (u) { hvis.til = u; opdater("kd-forhaand"); }, igang() + (g.brugt ? 1 : 0), g.uddannelseId, hvis.til));
+      trin.appendChild(soegning(function (u) { hvis.til = u; opdater("kd-forhaand"); }, igang() + (g.brugt ? 1 : 0), g.uddannelseId, hvis.til, { skift: true }));
     } else if (hvis.type === "kandidat") {
       var ba = sidsteBachelor();
       trin.appendChild(el("p", "kd-panel-titel", "Hvilken kandidat?"));
@@ -375,11 +375,8 @@
       } else {
         var bu = katalog[forloeb[ba].uddannelseId];
         trin.appendChild(el("p", "kd-panel-hint", "Kandidaten starter i september efter din " + lilleNavn(bu) + "."));
-        var kl = R.kandidatValg(katalog["ka-" + bu.id.split("-")[1]] || null, function (u) { hvis.til = u; opdater("kd-forhaand"); });
-        var ul = kl.querySelector("ul");
-        ul.hidden = false;
-        if (hvis.til) ul.querySelectorAll(".soeg-resultat").forEach(function (b) { if (b.textContent.indexOf(hvis.til.navn) > -1) b.classList.add("kd-valgt"); b.setAttribute("aria-pressed", b.classList.contains("kd-valgt") ? "true" : "false"); });
-        trin.appendChild(ul);
+        trin.appendChild(soegning(function (u) { hvis.til = u; opdater("kd-forhaand"); }, forloeb.length, null, hvis.til,
+          { kunType: "Kandidat", foreslaaet: katalog["ka-" + bu.id.split("-")[1]] || null }));
       }
     } else {
       var ud = uddannelserIPlan();
@@ -414,9 +411,12 @@
     if (ny) p.appendChild(forhaandsvisning(nu, ny));
   }
 
-  function soegning(vaelg, indsaetVed, undtag, valgt) {
+  // Kun søgefelt: der vises ingen uddannelser, før man skriver (Rasmus 28. nov.)
+  function soegning(vaelg, indsaetVed, undtag, valgt, opt) {
+    opt = opt || {};
     var wrap = el("div", "kd-soeg");
-    wrap.innerHTML = '<div class="form-group mt-0"><label class="form-label" for="kd-soeg">Søg efter en uddannelse</label>' +
+    wrap.innerHTML = '<div class="form-group mt-0"><label class="form-label" for="kd-soeg">' + (opt.kunType === "Kandidat" ? "Søg efter en kandidat" : "Søg efter en uddannelse") + '</label>' +
+      '<span class="form-hint">For eksempel ' + (opt.kunType === "Kandidat" ? '"sociologi" eller "jura"' : '"psykologi" eller "sygeplejerske"') + '</span>' +
       '<input class="form-input" type="search" id="kd-soeg" autocomplete="off" value="' + esc(hvis.q || "") + '"></div>';
     var ul = el("ul", "soeg-resultater");
     ul.setAttribute("aria-live", "polite");
@@ -424,21 +424,23 @@
     var input = wrap.querySelector("input");
     // Kan der stå en kandidat her? Kræver en færdig bachelor før pladsen (med skiftet regnet med).
     var f = kopi(forloeb), gi = igang();
-    if (f[gi].brugt) f[gi].stopEfter = f[gi].brugt;
+    if (opt.skift && f[gi].brugt) f[gi].stopEfter = f[gi].brugt;
     var kanKandidat = R.bachelorFoer(f, katalog, indsaetVed);
     function vis() {
       var q = input.value.trim().toLowerCase();
       hvis.q = input.value;
       ul.innerHTML = "";
-      var hits = window.UDDANNELSER.filter(function (u) { return u.id !== undtag && (!q || (u.type + " " + u.navn).toLowerCase().indexOf(q) > -1); });
+      if (!q) return;
+      var hits = window.UDDANNELSER.filter(function (u) { return u.id !== undtag && (!opt.kunType || u.type === opt.kunType) && (u.type + " " + u.navn).toLowerCase().indexOf(q) > -1; });
       hits.sort(function (a, b) { return (a.type === "Kandidat") - (b.type === "Kandidat"); });
-      hits = hits.slice(0, q ? 8 : 4);
+      hits = hits.slice(0, 8);
       if (!hits.length) { ul.appendChild(el("li", "soeg-tom", "Ingen uddannelser matcher din søgning.")); return; }
       hits.forEach(function (u) {
         var li = el("li"), b = el("button", "soeg-resultat" + (valgt && valgt.id === u.id ? " kd-valgt" : ""));
         b.type = "button";
         var spaerret = u.type === "Kandidat" && !kanKandidat;
         b.innerHTML = '<span><span class="soeg-type">' + u.type + '</span><span class="soeg-navn">' + u.navn + '</span>' +
+          (opt.foreslaaet && opt.foreslaaet.id === u.id ? '<span class="soeg-hint">Bygger videre på din bachelor</span>' : '') +
           (spaerret ? '<span class="soeg-kraever">Kræver en færdig bachelor først</span>' : '') + '</span><span class="soeg-klip">' + u.klip + ' klip</span>';
         if (valgt) b.setAttribute("aria-pressed", valgt.id === u.id ? "true" : "false");
         if (spaerret) b.disabled = true; else b.addEventListener("click", function () { vaelg(u); });
