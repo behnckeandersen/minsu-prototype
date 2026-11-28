@@ -442,10 +442,18 @@
         if (spaerret) b.disabled = true; else b.addEventListener("click", function () { vaelg(u); });
         li.appendChild(b); ul.appendChild(li);
       });
+      setTimeout(function () { tilpasListe(ul); }, 0);
     }
     input.addEventListener("input", vis);
     vis();
     return wrap;
+  }
+  // Desktop: søgeresultaterne ruller, så "Hvad nu hvis" ikke bliver højere end den faste højde
+  function tilpasListe(ul) {
+    if (!ul || typeof hvisEl === "undefined" || !hvisEl || !maksHoejde || !DESKTOP.matches) { if (ul) ul.style.maxHeight = ""; return; }
+    ul.style.maxHeight = "";
+    var ekstra = hvisEl.offsetHeight - maksHoejde;
+    if (ekstra > 0) { ul.style.maxHeight = Math.max(96, ul.offsetHeight - ekstra) + "px"; ul.style.overflowY = "auto"; }
   }
 
   // Ændringen lægges direkte i planen (Rasmus 28. nov.: intet mellemtrin). Kvittering med Fortryd.
@@ -514,6 +522,32 @@
     $("kf-snap-tal").innerHTML = tal.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join("");
   }
 
+  // Desktop: værktøjet holder samme højde, uanset hvad der er foldet ud i "Hvad nu hvis" (Rasmus 28. nov.).
+  // Højden måles med det, der fylder mest (pause- og forsinkelsesvalget), og sættes som minimum.
+  var hvisEl = document.querySelector(".kf-hvis");
+  var DESKTOP = window.matchMedia("(min-width: 992px)");
+  var maksHoejde = 0;
+  function maalHoejde() {
+    hvisEl.style.minHeight = "";
+    maksHoejde = 0;
+    if (!DESKTOP.matches) return;
+    var gem = hvis, gemK = kvittering, maks = hvisEl.offsetHeight;
+    var nu = analyse(forloeb), ud = uddannelserIPlan();
+    ["pause", "forsinkelse"].forEach(function (t) {
+      if (!ud.length) return;
+      hvis = { type: t, efter: t === "pause" && ud.length > 1 ? ud[ud.length - 2] : ud[0], maaneder: 6 };
+      tegnChips(); tegnPanel(nu);
+      maks = Math.max(maks, hvisEl.offsetHeight);
+    });
+    hvis = gem; kvittering = gemK;
+    tegnChips(); tegnPanel(nu); tegnKvittering();
+    hvisEl.style.minHeight = maks + "px";
+    maksHoejde = maks;
+  }
+  var venter;
+  window.addEventListener("resize", function () { clearTimeout(venter); venter = setTimeout(maalHoejde, 150); });
+
   tegnSnap();
   opdater();
+  maalHoejde();
 })();
