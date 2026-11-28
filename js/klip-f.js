@@ -164,7 +164,7 @@
       for (var k = 0; k < t.antal; k++) {
         var n = noegle(frem(t.fra, k));
         var d = { n: n, f: b.stopEfter ? "stoppet" : r.farve, brugt: k < brugtNu, afventer: !!b.afventer && k >= brugtNu,
-                  titel: mdKort(n) + " · " + navn(r.u) + (k < brugtNu ? " · brugt" : "") };
+                  titel: mdKort(n) + " · " + navn(r.u) + (k < brugtNu ? " · brugt" : ""), navn: lilleNavn(r.u) };
         if (k < r.bruger) h.push(d); else { d.titel = navn(r.u) + " · ikke dækket"; m.push(d); }
       }
     });
@@ -193,8 +193,20 @@
     g.setAttribute("aria-label", "Klippekort med " + RAMME + " klip. " + beskrivTidslinje(a) + " " + (a.res.mangler ? klip(a.res.mangler) + " for lidt." : klip(a.res.tilbage) + " tilbage."));
     $("kd-preview-tag").hidden = !foer;
 
-    var lis = ['<span><i class="kc-hul kc-f-0 kc-brugt"></i>Brugt</span>', '<span><i class="kc-hul kc-f-0"></i>Planlagt</span>', '<span><i class="kc-hul kc-fri"></i>Fri</span>'];
-    if (nu.m.length) lis.push('<span><i class="kc-hul kc-mangler kc-f-0"></i>Ikke dækket</span>');
+    // Forklaringen er brugerens egen: "4 brugt på bachelor i sociologi" osv. (Rasmus 28. nov.)
+    var grupper = [], fundet = {};
+    nu.h.forEach(function (d) {
+      var k = d.f + "|" + (d.brugt ? "b" : "p") + "|" + d.navn;
+      if (!fundet[k]) { fundet[k] = { d: d, n: 0 }; grupper.push(fundet[k]); }
+      fundet[k].n++;
+    });
+    var lis = grupper.map(function (g) {
+      var d = g.d;
+      var cls = "kc-f-" + d.f + (d.brugt ? " kc-brugt" : "") + (d.afventer ? " kc-afventer" : "");
+      return '<span><i class="kc-hul ' + cls + '"></i>' + g.n + (d.brugt ? " brugt på " : " til ") + esc(d.navn) + (d.f === "stoppet" ? " (før skiftet)" : "") + '</span>';
+    });
+    if (RAMME - nu.h.length > 0) lis.push('<span><i class="kc-hul kc-fri"></i>' + (RAMME - nu.h.length) + ' fri</span>');
+    if (nu.m.length) lis.push('<span><i class="kc-hul kc-mangler kc-f-' + nu.m[0].f + '"></i>' + nu.m.length + ' ikke dækket</span>');
     if (foer) lis.push('<span><i class="kc-hul kc-fri kf-aendret"></i>Ændret</span>');
     $("kd-forklaring").innerHTML = lis.join("");
   }
