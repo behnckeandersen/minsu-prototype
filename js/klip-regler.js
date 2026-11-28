@@ -46,5 +46,45 @@
     return { blokke: blokke, brugt: brugt, mangler: mangler, tilbage: Math.max(0, ramme - brugt), udenSU: udenSU };
   }
 
-  window.KlipRegler = { erGrund: erGrund, bachelorFoer: bachelorFoer, beregn: beregn };
+  // Knap + liste med alle kandidater. Den, der bygger videre på bacheloren, står øverst.
+  // Bruges af alle tre versioner. vaelg(u) kaldes med den valgte kandidat.
+  function kandidatValg(foreslaaet, vaelg, knapKlasse, knapTekst) {
+    var wrap = document.createElement("div");
+    wrap.className = "kandidat-valg";
+    var id = "kandidat-liste-" + Math.random().toString(36).slice(2, 8);
+    var knap = document.createElement("button");
+    knap.type = "button";
+    knap.className = knapKlasse || "button button-primary";
+    knap.innerHTML = knapTekst || "Tilføj en kandidat";
+    knap.setAttribute("aria-expanded", "false");
+    knap.setAttribute("aria-controls", id);
+    var ul = document.createElement("ul");
+    ul.className = "soeg-resultater kandidat-liste";
+    ul.id = id;
+    ul.hidden = true;
+    var ks = window.UDDANNELSER.filter(function (u) { return u.type === "Kandidat"; });
+    if (foreslaaet) ks.sort(function (a, b) { return (b.id === foreslaaet.id) - (a.id === foreslaaet.id); });
+    ks.forEach(function (u) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "soeg-resultat";
+      b.innerHTML = '<span><span class="soeg-type">Kandidat</span><span class="soeg-navn">' + u.navn + '</span>' +
+        (foreslaaet && u.id === foreslaaet.id ? '<span class="soeg-hint">Bygger videre på din bachelor</span>' : '') +
+        '</span><span class="soeg-klip">' + u.klip + ' klip</span>';
+      b.addEventListener("click", function () { vaelg(u); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    knap.addEventListener("click", function () {
+      ul.hidden = !ul.hidden;
+      knap.setAttribute("aria-expanded", ul.hidden ? "false" : "true");
+      if (!ul.hidden) ul.querySelector("button").focus();
+    });
+    wrap.appendChild(knap);
+    wrap.appendChild(ul);
+    return wrap;
+  }
+
+  window.KlipRegler = { erGrund: erGrund, bachelorFoer: bachelorFoer, beregn: beregn, kandidatValg: kandidatValg };
 })();

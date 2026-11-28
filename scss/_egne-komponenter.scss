@@ -1152,3 +1152,7 @@ $kc-mangler: #FF6B4A;
     .vc ol.kc-liste > li.bjaelke-punkt { grid-template-columns: 20px minmax(0, 1fr) auto; }
     .vc ol.kc-liste .bjaelke-handlinger { grid-column: auto; }
 }
+// Valg af kandidat (alle tre versioner)
+.soeg-hint { display: block; font-size: 1.3rem; font-weight: 600; color: #2E7D4F; margin-top: func.units(1); }
+.kandidat-valg .kandidat-liste { margin-top: func.units(3); }
+.kc-panel-titel { margin: 0 0 func.units(3); font-weight: 700; }

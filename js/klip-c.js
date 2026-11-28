@@ -280,15 +280,21 @@
       chips.appendChild(b);
       return b;
     }
-    if (kandidat) chip("+ Kandidat i " + kandidat.navn.toLowerCase(), function () { aabentPanel = null; tilfoej({ slags: "uddannelse", uddannelseId: kandidat.id }, forloeb.length); });
+    if (kandidat) chip("+ Kandidat", function () { aabentPanel = aabentPanel === "kandidat" ? null : "kandidat"; tegnTilfoej(); if (aabentPanel) $("kc-panel").querySelector("button").focus(); }, "kandidat");
     chip(kandidat ? "+ Anden uddannelse" : "+ Uddannelse", function () { aabentPanel = aabentPanel === "uddannelse" ? null : "uddannelse"; fokusEfter = aabentPanel ? "tilfoej-soeg" : null; tegnTilfoej(); if (fokusEfter) { $(fokusEfter).focus(); fokusEfter = null; } }, "uddannelse");
     chip("+ Pause eller forsinkelse", function () { aabentPanel = aabentPanel === "pause" ? null : "pause"; tegnTilfoej(); if (aabentPanel) $("tilfoej-maaneder").focus(); }, "pause");
     c.appendChild(chips);
 
+    if (aabentPanel === "kandidat" && !kandidat) aabentPanel = null;
     if (!aabentPanel) return;
     var panel = el("div", "kc-panel");
     panel.id = "kc-panel";
-    if (aabentPanel === "uddannelse") {
+    if (aabentPanel === "kandidat") {
+      panel.appendChild(el("p", "kc-panel-titel", "Vælg en kandidat"));
+      var kl = R.kandidatValg(kandidat, function (k) { aabentPanel = null; tilfoej({ slags: "uddannelse", uddannelseId: k.id }, forloeb.length); });
+      var kul = kl.querySelector("ul"); kul.hidden = false;
+      panel.appendChild(kul);
+    } else if (aabentPanel === "uddannelse") {
       var sg = el("div", "form-group mt-0");
       sg.innerHTML = '<label class="form-label" for="tilfoej-soeg">Søg efter en uddannelse</label>' +
         '<span class="form-hint">For eksempel "kandidat", "psykologi" eller "sygeplejerske"</span>' +

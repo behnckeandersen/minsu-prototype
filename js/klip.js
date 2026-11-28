@@ -285,11 +285,8 @@
 
     c.appendChild(el("p", "", "Du kan tage flere uddannelser efter hinanden, for eksempel en kandidat efter din bachelor."));
     if (kandidat) {
-      var k = el("button", "button button-primary");
-      k.type = "button";
-      k.innerHTML = ikon("plus") + "Tilføj kandidat i " + kandidat.navn.toLowerCase() + " (" + kandidat.klip + " klip)";
-      k.addEventListener("click", function () { tilfoej({ slags: "uddannelse", uddannelseId: kandidat.id }, forloeb.length); });
-      c.appendChild(k);
+      c.appendChild(window.KlipRegler.kandidatValg(kandidat, function (k) { tilfoej({ slags: "uddannelse", uddannelseId: k.id }, forloeb.length); },
+        "button button-primary", ikon("plus") + "Tilføj en kandidat"));
     }
 
     var sg = el("div", "form-group");

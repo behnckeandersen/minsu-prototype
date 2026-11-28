@@ -304,11 +304,7 @@
     var u = sidste ? katalog[sidste.uddannelseId] : null;
     var kandidat = (u && !sidste.stopEfter && R.erGrund(u)) ? (katalog["ka-" + u.id.split("-")[1]] || null) : null;
     if (kandidat) {
-      var k = el("button", "button button-primary");
-      k.type = "button";
-      k.textContent = "Tilføj kandidat i " + kandidat.navn.toLowerCase() + " (" + kandidat.klip + " klip)";
-      k.addEventListener("click", function () { tilfoej({ slags: "uddannelse", uddannelseId: kandidat.id }, forloeb.length); });
-      c.appendChild(k);
+      c.appendChild(R.kandidatValg(kandidat, function (k) { tilfoej({ slags: "uddannelse", uddannelseId: k.id }, forloeb.length); }, "button button-primary", "Tilføj en kandidat"));
     }
     var sg = el("div", "form-group");
     sg.innerHTML = '<label class="form-label" for="tilfoej-soeg">' + (kandidat ? "Eller søg efter en anden uddannelse" : "Søg efter en uddannelse") + '</label>' +
