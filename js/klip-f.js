@@ -317,8 +317,16 @@
     { type: "pause", tekst: "… jeg holder pause eller orlov?" },
     { type: "forsinkelse", tekst: "… jeg bliver forsinket?" }
   ];
+  // Mobil: panelet folder sig ud lige under den knap, man trykker på (Rasmus 28. nov.). Desktop: under alle fire.
+  var MOBIL = window.matchMedia("(max-width: 991.98px)");
+  function placerPanel() {
+    var c = $("kd-chips"), p = $("kd-panel"), aaben = c.querySelector(".kd-chip-aaben");
+    if (MOBIL.matches && aaben) aaben.insertAdjacentElement("afterend", p);
+    else c.insertAdjacentElement("afterend", p);
+  }
   function tegnChips() {
     var c = $("kd-chips");
+    c.insertAdjacentElement("afterend", $("kd-panel"));
     c.innerHTML = "";
     SITUATIONER.forEach(function (s) {
       if (s.type === "skift" && igang() < 0) return;
@@ -338,11 +346,18 @@
           hvis.maaneder = 6;
         }
         opdater();
-        var f = $("kd-panel").querySelector("input, select, button");
-        if (f) f.focus();
+        if (MOBIL.matches) {
+          // Intet tastatur og intet hop: fokus bliver på knappen, som står samme sted.
+          var ny = $("kd-chips").querySelector(".kd-chip-aaben");
+          if (ny) { ny.focus({ preventScroll: true }); var r = ny.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) ny.scrollIntoView({ block: "start" }); }
+        } else {
+          var f = $("kd-panel").querySelector("input, select, button");
+          if (f) f.focus();
+        }
       });
       c.appendChild(b);
     });
+    placerPanel();
   }
   function lukHvis() { hvis = null; kvittering = null; }
 
@@ -577,7 +592,7 @@
     maksHoejde = maks;
   }
   var venter;
-  window.addEventListener("resize", function () { clearTimeout(venter); venter = setTimeout(maalHoejde, 150); });
+  window.addEventListener("resize", function () { clearTimeout(venter); venter = setTimeout(function () { placerPanel(); maalHoejde(); }, 150); });
 
   tegnSnap();
   opdater();
