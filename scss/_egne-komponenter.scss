@@ -1277,7 +1277,7 @@ $kd-kort-skygge: 0 1px 2px rgba(20, 34, 46, 0.06), 0 4px 16px rgba(20, 34, 46, 0
 .kd-s-pause { background: repeating-linear-gradient(-45deg, #C9D1D8 0 2px, #E8ECEF 2px 5px); }
 .kd-s-uden { background: #fff; box-shadow: inset 0 0 0 2px su.$su-orange-dark; }
 .kd-s-ugyldig { background: repeating-linear-gradient(45deg, #B8BEC4 0 2px, #fff 2px 5px); }
-.kd-idag { outline: 2px solid #1a1a1a; outline-offset: 1px; }
+.kd-idag { outline: 2px solid #1a1a1a; outline-offset: -2px; }
 .kd-gitter-preview .kd-md:not(.kd-aendret) { opacity: 0.45; }
 .kd-aendret { outline: 2px solid $kd-aendret; outline-offset: -2px; }
 .kd-forklaring {
@@ -1317,7 +1317,7 @@ $kd-kort-skygge: 0 1px 2px rgba(20, 34, 46, 0.06), 0 4px 16px rgba(20, 34, 46, 0
 .ke-prik { width: 12px; height: 12px; min-width: 0; border-radius: 3px; }
 .ke-kort .klip-ialt, .ke-kort .klip-tom-tekst { margin-left: 0; }
 .ke-kort .klip-ialt { margin-top: func.units(2); }
-.ke-idag { outline: 3px solid #1a1a1a; outline-offset: 1px; }
+.ke-idag { outline: 3px solid #1a1a1a; outline-offset: -3px; }
 .ke-aendret { outline: 3px solid $kd-aendret !important; outline-offset: -3px !important; }
 .kd-prik.klip { min-width: 0; border-radius: 4px; }
 .ke-forklaring .klip { width: 18px; height: 18px; min-width: 0; flex: none; border-radius: 3px; }
