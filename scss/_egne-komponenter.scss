@@ -1156,3 +1156,153 @@ $kc-mangler: #FF6B4A;
 .soeg-hint { display: block; font-size: 1.3rem; font-weight: 600; color: #2E7D4F; margin-top: func.units(1); }
 .kandidat-valg .kandidat-liste { margin-top: func.units(3); }
 .kc-panel-titel { margin: 0 0 func.units(3); font-weight: 700; }
+
+// ------------------------------------------------------------
+// Version D: "Hvad nu hvis?" (klip-d.html)
+// Svaret i tid øverst, klip som måneder på en tidslinje, én ændring ad gangen med før og efter.
+// ------------------------------------------------------------
+$kd-farver: (0: su.$su-blaa, 1: #2F8579, 2: #7E56A6, 3: #A9750C, s: #7D868E);
+$kd-mangler: #C2361C;
+$kd-aendret: #E39B00;
+$kd-kort-skygge: 0 1px 2px rgba(20, 34, 46, 0.06), 0 4px 16px rgba(20, 34, 46, 0.06);
+
+.kd {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "svar" "hvis" "tid" "plan" "note";
+    gap: func.units(4);
+    background: $vt-spor;
+    margin: func.units(5) -16px 0;
+    padding: func.units(4) 16px func.units(6);
+    @include mixins.media-breakpoint-up(md) {
+        margin-left: 0; margin-right: 0;
+        padding: func.units(6);
+        border-radius: 20px;
+    }
+    @include mixins.media-breakpoint-up(lg) {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        grid-template-areas: "svar svar" "tid hvis" "plan hvis" "note hvis";
+        grid-template-rows: auto auto auto 1fr;
+        gap: func.units(5);
+        align-items: start;
+    }
+}
+.kd-svar, .kd-hvis, .kd-tid, .kd-plan {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: $kd-kort-skygge;
+    padding: func.units(5) func.units(4);
+    @include mixins.media-breakpoint-up(md) { padding: func.units(6); }
+}
+.kd-svar { grid-area: svar; border-top: 6px solid #2F8579; &:focus { outline: none; } &:focus-visible { outline: 3px solid su.$su-blaa; } }
+.kd-svar-advar { border-top-color: $kd-mangler; }
+.kd-hvis { grid-area: hvis; @include mixins.media-breakpoint-up(lg) { position: sticky; top: func.units(4); } }
+.kd-tid { grid-area: tid; }
+.kd-plan { grid-area: plan; }
+.kd-note { grid-area: note; p { max-width: 60ch; } }
+
+.kd-svar-dato { margin: 0; font-size: 1.4rem; color: $vt-daempet; }
+.kd-svar-titel {
+    margin: func.units(2) 0 0;
+    font-size: 2.6rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em;
+    max-width: 22ch;
+    @include mixins.media-breakpoint-up(md) { font-size: 3.4rem; }
+}
+.kd-svar-tekst { margin: func.units(3) 0 0; font-size: 1.7rem; max-width: 56ch; }
+.kd-tal {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: func.units(2);
+    margin: func.units(5) 0 0;
+    @include mixins.media-breakpoint-up(md) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    div { background: $vt-spor; border-radius: 12px; padding: func.units(3); }
+    dt { font-size: 1.3rem; font-weight: 400; color: $vt-daempet; }
+    dd { margin: func.units(1) 0 0; font-size: 2rem; font-weight: 700; line-height: 1.2; }
+}
+.kd-muligheder {
+    margin-top: func.units(4); border-top: 1px solid $vt-linje; padding-top: func.units(3);
+    summary { cursor: pointer; font-weight: 600; color: su.$su-blaa; min-height: 44px; display: flex; align-items: center; }
+    ul { padding-left: 2rem; } li { margin-bottom: func.units(2); max-width: 60ch; }
+}
+
+.kd-h2 { margin: 0; font-size: 2rem; }
+.kd-chips { display: flex; flex-direction: column; gap: func.units(2); margin-top: func.units(3); }
+.kd-chip {
+    text-align: left; font: inherit; font-weight: 600; color: su.$su-blaa;
+    background: #fff; border: 1px solid $vt-linje; border-radius: 999px;
+    min-height: 48px; padding: func.units(2) func.units(4); cursor: pointer;
+    &:hover { border-color: su.$su-blaa; background: $vt-hover; }
+    &:focus-visible { outline: 3px solid su.$su-blaa; outline-offset: 2px; }
+}
+.kd-chip-aaben { background: su.$su-blaa; border-color: su.$su-blaa; color: #fff; &:hover { background: su.$su-blaa-dark; } }
+.kd-panel { margin-top: func.units(4); border-top: 1px solid $vt-linje; padding-top: func.units(4); }
+.kd-panel-titel { margin: 0; font-weight: 700; font-size: 1.7rem; }
+.kd-panel-hint { margin: func.units(1) 0 func.units(3); color: $vt-daempet; max-width: 56ch; }
+.kd-felter { display: grid; gap: func.units(3); grid-template-columns: minmax(0, 1fr); .form-select { max-width: 100%; width: 100%; } }
+.kd-panel .soeg-resultat { border-radius: 12px; }
+.kd-panel .kd-valgt { border-color: su.$su-blaa; box-shadow: inset 0 0 0 2px su.$su-blaa; }
+.kd-forhaand {
+    margin-top: func.units(4); background: #FFF8E6; border-radius: 12px; padding: func.units(4);
+    &:focus { outline: none; } &:focus-visible { outline: 3px solid su.$su-blaa; }
+}
+.kd-sammen {
+    width: 100%; border-collapse: collapse; margin-top: func.units(3); font-size: 1.5rem;
+    th, td { padding: func.units(2) func.units(1); text-align: left; border-bottom: 1px solid rgba(0,0,0,0.08); }
+    thead th { font-size: 1.3rem; font-weight: 400; color: $vt-daempet; }
+    tbody th { font-weight: 400; }
+    td { font-weight: 600; white-space: nowrap; }
+    .kd-sammen-aendret td:last-child { color: #7A4A00; }
+    .kd-sammen-aendret td:last-child::before { content: "● "; color: $kd-aendret; }
+}
+.kd-konsekvenser { margin: func.units(3) 0 0; padding-left: 2rem; li { margin-bottom: func.units(1); max-width: 56ch; } }
+.kd-knapper { display: flex; flex-wrap: wrap; gap: func.units(3); align-items: center; margin-top: func.units(4); .button { margin: 0; } }
+
+// Tidslinjen
+.kd-tid-top { display: flex; flex-wrap: wrap; align-items: center; gap: func.units(2); justify-content: space-between; }
+.kd-preview-tag { background: $kd-aendret; color: #1a1a1a; font-weight: 600; font-size: 1.3rem; border-radius: 999px; padding: 2px 10px; }
+.kd-tid-hint { margin: func.units(1) 0 func.units(4); color: $vt-daempet; }
+.kd-gitter { max-width: 48rem; }
+.kd-raekke {
+    display: grid; grid-template-columns: 3.2rem repeat(12, minmax(0, 1fr));
+    gap: 4px; margin-bottom: 4px; align-items: center;
+}
+.kd-aar { font-size: 1.2rem; color: $vt-daempet; font-variant-numeric: tabular-nums; }
+.kd-bogstav { font-size: 1.1rem; color: $vt-daempet; text-align: center; }
+.kd-hoved { margin-bottom: 2px; }
+.kd-md { display: block; aspect-ratio: 1; border-radius: 5px; min-width: 0; transition: background-color .2s, box-shadow .2s; }
+.kd-s-tom { background: #EEF2F5; }
+@each $nr, $farve in $kd-farver {
+    .kd-s-brugt.kd-f-#{$nr} { background: $farve; }
+    .kd-s-plan.kd-f-#{$nr} { background: rgba($farve, 0.22); box-shadow: inset 0 0 0 2px $farve; }
+    .kd-s-mangler.kd-f-#{$nr} { background: repeating-linear-gradient(45deg, $kd-mangler 0 3px, rgba($kd-mangler, 0.55) 3px 6px); }
+}
+.kd-s-pause { background: repeating-linear-gradient(-45deg, #C9D1D8 0 2px, #E8ECEF 2px 5px); }
+.kd-s-uden { background: #fff; box-shadow: inset 0 0 0 2px su.$su-orange-dark; }
+.kd-s-ugyldig { background: repeating-linear-gradient(45deg, #B8BEC4 0 2px, #fff 2px 5px); }
+.kd-idag { outline: 2px solid #1a1a1a; outline-offset: 1px; }
+.kd-gitter-preview .kd-md:not(.kd-aendret) { opacity: 0.45; }
+.kd-aendret { outline: 3px solid $kd-aendret; outline-offset: 0; }
+.kd-forklaring {
+    list-style: none; padding: 0; margin: func.units(4) 0 0;
+    display: flex; flex-wrap: wrap; gap: func.units(2) func.units(4); font-size: 1.4rem;
+    li { display: flex; align-items: center; gap: func.units(2); margin: 0; padding: 0; }
+    li::before { content: none; display: none; }
+    .kd-md { width: 16px; height: 16px; flex: none; }
+}
+
+// Planen
+.kd-plan-liste { list-style: none; padding: 0; margin: func.units(3) 0 0; }
+.kd-plan-punkt {
+    display: flex; align-items: center; gap: func.units(3);
+    padding: func.units(3) 0; border-bottom: 1px solid $vt-linje; margin: 0;
+    &:last-child { border-bottom: 0; }
+    .function-link { white-space: nowrap; min-height: 44px; }
+}
+.kd-prik { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.kd-plan-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.kd-plan-navn { font-weight: 600; }
+.kd-plan-meta { font-size: 1.4rem; color: $vt-daempet; }
+.kd-fjern {
+    width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent;
+    font-size: 2.2rem; line-height: 1; color: $vt-daempet; cursor: pointer; flex: none;
+    &:hover { background: $vt-hover; color: #1a1a1a; }
+    &:focus-visible { outline: 3px solid su.$su-blaa; }
+}
