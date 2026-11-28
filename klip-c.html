@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dine SU-klip (version B) – minSU (prototype)</title>
+  <link rel="stylesheet" href="css/minsu.css?v=202611280940">
+</head>
+<body>
+  <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
+
+  <header class="header">
+    <div class="solution-info">
+      <div class="solution-info-inner container">
+        <div class="solution-heading">
+          <a href="./" aria-label="minSU prototype, forside">minSU (prototype)</a>
+        </div>
+        <div class="additional-info">
+          <p><strong class="authority-name">Studieprojekt</strong></p>
+          <p>Ikke en officiel side fra Udbetaling Danmark</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="mt-5"><a href="./" class="back-link"><svg class="icon-svg" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#chevron-left"></use></svg>Forside</a></div>
+
+        <h1 class="mt-5">Dine SU-klip</h1>
+        <p class="font-lead">Se hvor mange klip du har tilbage, og afprøv forskellige forløb.</p>
+
+        <!-- Øjebliksbillede: fast, ændrer sig ikke, når man afprøver -->
+        <div class="klip-layout">
+        <section class="klip-overblik klip-layout-side" aria-labelledby="klip-status">
+          <p class="klip-overblik-label" id="klip-dato"></p>
+          <h2 id="klip-status" class="klip-overblik-tal"></h2>
+          <p id="klip-status-tekst" class="klip-overblik-tekst"></p>
+        </section>
+
+        <!-- Værktøjet: afprøv scenarier (version C: klippekort) -->
+        <section class="klip-layout-hoved vaerktoej vc" aria-labelledby="forloeb-overskrift">
+          <h2 id="forloeb-overskrift">Afprøv dit forløb</h2>
+          <p>Overvejer du at skifte uddannelse, holde pause eller læse en kandidat, kan det være svært at overskue, hvad det betyder for dine SU-klip. Her kan du prøve forskellige forløb af og se, hvor langt dine klip rækker. Kortet er dine 58 klip. Hvert hul er ét klip, altså én måned med SU.</p>
+          <p>Værktøjet giver dig et overblik, men det er ikke en afgørelse. Er du i tvivl, så kontakt SU-vejlederen på dit uddannelsessted.</p>
+          <div class="forloeb-spor">
+          <!-- Klippekortet og forløbet -->
+          <div class="kc-omraade">
+            <div class="kc-kort" id="bjaelke" role="img"></div>
+            <div class="kc-forklaring" aria-hidden="true">
+              <span><i class="kc-hul kc-f-0 kc-brugt"></i>Brugt</span>
+              <span><i class="kc-hul kc-f-0"></i>Planlagt</span>
+              <span><i class="kc-hul kc-fri"></i>Fri</span>
+              <span><i class="kc-hul kc-mangler kc-f-0"></i>Mangler</span>
+            </div>
+            <button type="button" class="kc-hvorfor" id="ramme-knap" aria-expanded="false" aria-controls="ramme-forklaring">Hvorfor 58 klip?</button>
+            <div class="ramme-forklaring" id="ramme-forklaring" hidden>
+            <p><strong>Hvorfor 58 klip?</strong> Er du startet på en videregående uddannelse 1. juli 2025 eller senere, har du 58 klip til alle dine uddannelser tilsammen. Ét klip er én måned med SU.</p>
+            <p>Får du handicaptillæg eller forsørgertillæg som enlig forsørger, kan du få 12 ekstra klip. Ved sygdom og andre særlige forhold kan du søge om tillægsklip.</p>
+          </div>
+          </div>
+          <div class="forloeb-resultat" aria-live="polite">
+            <p class="forloeb-resultat-tal" id="forloeb-status"></p>
+          </div>
+
+          <!-- Muligheder, når klippene ikke rækker -->
+          <div id="muligheder" class="alert alert-info" hidden>
+            <svg class="icon-svg alert-icon" aria-label="Information" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#info"></use></svg>
+            <div class="alert-body">
+              <h3 class="alert-heading h4" id="muligheder-overskrift"></h3>
+              <div id="muligheder-indhold"></div>
+            </div>
+          </div>
+
+          <div class="kc-omraade-liste">
+            <h3 class="kc-liste-titel">Dit forløb</h3>
+            <ol class="bjaelke-liste kc-liste no-max-width" id="bjaelke-liste" aria-label="Dit forløb, nyeste øverst"></ol>
+          </div>
+          <div class="erstat-plads" id="erstat-plads" hidden></div>
+
+          <!-- Tilføj til forløbet -->
+          <div class="bjaelke-tilfoej" id="tilfoej"></div>
+          </div>
+
+          <div class="vaerktoej-note">
+            <p class="weight-semibold">Det her er et regneeksempel, ikke en afgørelse</p>
+            <p>Beregningen bygger på dine oplysninger i minSU og på su.dk's standardtal. Den rigtige normering af en uddannelse kan være anderledes. Din afgørelse om SU får du i Digital Post. Har du spørgsmål, kan du tale med en SU-vejleder på dit uddannelsessted.</p>
+          </div>
+        </section>
+        </div>
+        <div class="mb-8"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer prototype-note">
+      <div class="container">
+        <p><strong>Studieprototype fra et bachelorprojekt.</strong> Dette er ikke en officiel side fra Udbetaling Danmark. Alle data er opdigtede. Den rigtige SU-side er <a href="https://www.su.dk">su.dk</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/freja.js?v=202611280940"></script>
+  <script src="js/scenarie.js?v=202611280940"></script>
+  <script src="data/uddannelser.js?v=202611280940"></script>
+  <script src="js/klip-regler.js?v=202611280940"></script>
+  <script src="assets/fds/js/dkfds.min.js"></script>
+  <script>DKFDS.init();</script>
+  <script src="js/klip-c.js?v=202611280940"></script>
+</body>
+</html>
