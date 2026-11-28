@@ -117,8 +117,7 @@
       beskrivelse.push(navn + ": " + klip(r.bruger) + (b.stopEfter ? " brugt" : "") + (r.mangler ? ", " + r.mangler + " ikke dækket" : ""));
     });
     var tidligere = kort.querySelectorAll(".kc-hul").length;
-    var html = '<div class="kc-top"><span class="kc-navn">Mit klippekort</span><span class="kc-ramme">' + RAMME + ' klip</span></div>' +
-      '<p class="kc-tal"><span>' + (res.mangler ? "−" + res.mangler : res.tilbage) + '</span> ' + (res.mangler ? "klip for lidt" : "klip tilbage") + '</p>' +
+    var html = '<p class="kc-tal"><span>' + (res.mangler ? "−" + res.mangler : res.tilbage) + '</span> ' + (res.mangler ? "klip for lidt" : "klip tilbage") + '</p>' +
       '<div class="kc-gitter" aria-hidden="true">';
     for (var n = 0; n < RAMME; n++) {
       var f = felter[n];
@@ -126,8 +125,11 @@
       html += '<span class="' + cls + (n >= tidligere ? " kc-ny" : "") + '" title="' + (f ? f.titel : "Fri") + '"></span>';
     }
     html += '</div>';
+    var stub = $("kc-stub");
+    stub.hidden = !mangler.length;
+    stub.innerHTML = "";
     if (mangler.length) {
-      html += '<div class="kc-stub"><p class="kc-stub-titel">Ikke dækket</p><div class="kc-gitter kc-gitter-stub" aria-hidden="true">' +
+      stub.innerHTML = '<div class="kc-stub-indhold"><p class="kc-stub-titel">Ikke dækket</p><div class="kc-gitter kc-gitter-stub" aria-hidden="true">' +
         mangler.map(function (m) { return '<span class="kc-hul kc-mangler kc-f-' + m.farve + '" title="' + m.titel + '"></span>'; }).join("") + '</div></div>';
     }
     kort.innerHTML = html;
@@ -150,12 +152,7 @@
     $("erstat-plads").hidden = true;
     var tid = tidslinje();
     // Øverst: klip tilbage eller det, der mangler
-    var top = el("li", "bjaelke-punkt bjaelke-punkt-rest");
-    top.innerHTML = '<span class="bjaelke-farve ' + (res.mangler ? "bjaelke-mangler bjaelke-farve-mangler" : "bjaelke-tom") + '" aria-hidden="true"></span>' +
-      '<span class="bjaelke-punkt-tekst"><span class="bjaelke-navn">' + (res.mangler ? "Ikke dækket af dine klip" : "Klip tilbage") + '</span>' +
-      '<span class="bjaelke-meta">' + (res.mangler ? klip(res.mangler) + " mangler" : klip(res.tilbage)) + '</span></span>';
-    top.dataset.anker = "rest";
-    ol.appendChild(top);
+    // Version C: "klip tilbage/ikke dækket" står kun på kortet
 
     for (var i = res.blokke.length - 1; i >= 0; i--) {
       (function (r, t) {
@@ -264,61 +261,76 @@
   }
 
   // ---------- Tilføj ----------
+  var aabentPanel = null;  // "uddannelse" | "pause" | null
   function tegnTilfoej() {
     var c = $("tilfoej");
     c.innerHTML = "";
-    c.appendChild(el("h3", "bjaelke-tilfoej-titel", "Tilføj til dit forløb"));
+    c.appendChild(el("h3", "kc-zone-titel", "Tilføj til dit forløb"));
     var sidste = null;
     for (var j = forloeb.length - 1; j >= 0; j--) if (forloeb[j].slags === "uddannelse") { sidste = forloeb[j]; break; }
     var u = sidste ? katalog[sidste.uddannelseId] : null;
     var kandidat = (u && !sidste.stopEfter && R.erGrund(u)) ? (katalog["ka-" + u.id.split("-")[1]] || null) : null;
-    if (kandidat) {
-      var k = el("button", "button button-primary");
-      k.type = "button";
-      k.textContent = "Tilføj kandidat i " + kandidat.navn.toLowerCase() + " (" + kandidat.klip + " klip)";
-      k.addEventListener("click", function () { tilfoej({ slags: "uddannelse", uddannelseId: kandidat.id }, forloeb.length); });
-      c.appendChild(k);
-    }
-    var sg = el("div", "form-group");
-    sg.innerHTML = '<label class="form-label" for="tilfoej-soeg">' + (kandidat ? "Eller søg efter en anden uddannelse" : "Søg efter en uddannelse") + '</label>' +
-      '<span class="form-hint">For eksempel "kandidat", "psykologi" eller "sygeplejerske"</span>' +
-      '<input class="form-input" type="search" id="tilfoej-soeg" autocomplete="off">';
-    c.appendChild(sg);
-    var ul = el("ul", "soeg-resultater");
-    ul.setAttribute("aria-live", "polite");
-    c.appendChild(ul);
-    var input = sg.querySelector("input");
-    input.addEventListener("input", function () { visResultater(ul, input.value, forloeb.length, null, input.value ? 8 : 3); });
-    visResultater(ul, "", forloeb.length, null, 3);
 
-    var pg = el("div", "form-group");
-    pg.innerHTML = '<label class="form-label" for="tilfoej-maaneder">Pauser</label>' +
-      '<span class="form-hint">En pause eller en forsinkelse bruger ingen klip, men gør forløbet længere.</span>';
-    var sel = el("select", "form-select");
-    sel.id = "tilfoej-maaneder";
-    for (var m = 1; m <= 12; m++) sel.appendChild(new Option(maaneder(m), m, m === 6, m === 6));
-    pg.appendChild(sel);
-    var knapper = el("div", "forloeb-knapper");
-    var pk = el("button", "button button-secondary", "Tilføj pause eller orlov"); pk.type = "button";
-    pk.addEventListener("click", function () { tilfoej({ slags: "pause", maaneder: Number(sel.value) }, forloeb.length); });
-    var fk = el("button", "button button-secondary", "Tilføj forsinkelse"); fk.type = "button";
-    fk.addEventListener("click", function () { tilfoej({ slags: "forsinkelse", maaneder: Number(sel.value) }, forloeb.length); });
-    knapper.appendChild(pk); knapper.appendChild(fk);
-    pg.appendChild(knapper);
-    c.appendChild(pg);
+    var chips = el("div", "kc-chips");
+    function chip(tekst, fn, panel) {
+      var b = el("button", "kc-chip" + (panel && aabentPanel === panel ? " kc-chip-aaben" : ""), tekst);
+      b.type = "button";
+      if (panel) { b.setAttribute("aria-expanded", aabentPanel === panel ? "true" : "false"); b.setAttribute("aria-controls", "kc-panel"); }
+      b.addEventListener("click", fn);
+      chips.appendChild(b);
+      return b;
+    }
+    if (kandidat) chip("+ Kandidat i " + kandidat.navn.toLowerCase(), function () { aabentPanel = null; tilfoej({ slags: "uddannelse", uddannelseId: kandidat.id }, forloeb.length); });
+    chip(kandidat ? "+ Anden uddannelse" : "+ Uddannelse", function () { aabentPanel = aabentPanel === "uddannelse" ? null : "uddannelse"; fokusEfter = aabentPanel ? "tilfoej-soeg" : null; tegnTilfoej(); if (fokusEfter) { $(fokusEfter).focus(); fokusEfter = null; } }, "uddannelse");
+    chip("+ Pause eller forsinkelse", function () { aabentPanel = aabentPanel === "pause" ? null : "pause"; tegnTilfoej(); if (aabentPanel) $("tilfoej-maaneder").focus(); }, "pause");
+    c.appendChild(chips);
+
+    if (!aabentPanel) return;
+    var panel = el("div", "kc-panel");
+    panel.id = "kc-panel";
+    if (aabentPanel === "uddannelse") {
+      var sg = el("div", "form-group mt-0");
+      sg.innerHTML = '<label class="form-label" for="tilfoej-soeg">Søg efter en uddannelse</label>' +
+        '<span class="form-hint">For eksempel "kandidat", "psykologi" eller "sygeplejerske"</span>' +
+        '<input class="form-input" type="search" id="tilfoej-soeg" autocomplete="off">';
+      panel.appendChild(sg);
+      var ul = el("ul", "soeg-resultater");
+      ul.setAttribute("aria-live", "polite");
+      panel.appendChild(ul);
+      var input = sg.querySelector("input");
+      input.addEventListener("input", function () { visResultater(ul, input.value, forloeb.length, null, input.value ? 8 : 3); });
+      visResultater(ul, "", forloeb.length, null, 3);
+    } else {
+      var pg = el("div", "form-group mt-0");
+      pg.innerHTML = '<label class="form-label" for="tilfoej-maaneder">Hvor længe?</label>' +
+        '<span class="form-hint">En pause eller en forsinkelse bruger ingen klip, men gør forløbet længere.</span>';
+      var sel = el("select", "form-select");
+      sel.id = "tilfoej-maaneder";
+      for (var m = 1; m <= 12; m++) sel.appendChild(new Option(maaneder(m), m, m === 6, m === 6));
+      pg.appendChild(sel);
+      var knapper = el("div", "forloeb-knapper");
+      var pk = el("button", "button button-primary", "Tilføj pause eller orlov"); pk.type = "button";
+      pk.addEventListener("click", function () { aabentPanel = null; tilfoej({ slags: "pause", maaneder: Number(sel.value) }, forloeb.length); });
+      var fk = el("button", "button button-secondary", "Tilføj forsinkelse"); fk.type = "button";
+      fk.addEventListener("click", function () { aabentPanel = null; tilfoej({ slags: "forsinkelse", maaneder: Number(sel.value) }, forloeb.length); });
+      knapper.appendChild(pk); knapper.appendChild(fk);
+      pg.appendChild(knapper);
+      panel.appendChild(pg);
+    }
+    c.appendChild(panel);
   }
 
   // ---------- Handlinger ----------
   function tilfoej(blok, ved) {
     forloeb.splice(ved, 0, nyKlods(blok));
-    fokusEfter = "forloeb-status";
+    fokusEfter = "kc-kort";
     opdater();
-    $("bjaelke").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("kc-kort").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function fjern(b) {
     forloeb.splice(forloeb.indexOf(b), 1);
     if (erstatter === b) erstatter = null;
-    fokusEfter = "forloeb-status";
+    fokusEfter = "kc-kort";
     opdater();
   }
 
@@ -338,7 +350,7 @@
     tegnTilfoej();
     if (fokusEfter) {
       var f = $(fokusEfter);
-      if (f) { if (fokusEfter === "forloeb-status") f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); }
+      if (f) { if (!f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); }
       fokusEfter = null;
     }
   }

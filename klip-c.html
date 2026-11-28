@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Dine SU-klip (version B) – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202611280944">
+  <link rel="stylesheet" href="css/minsu.css?v=202611280947">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -43,45 +43,45 @@
         <!-- Værktøjet: afprøv scenarier (version C: klippekort) -->
         <section class="klip-layout-hoved vaerktoej vc" aria-labelledby="forloeb-overskrift">
           <h2 id="forloeb-overskrift">Afprøv dit forløb</h2>
-          <p>Overvejer du at skifte uddannelse, holde pause eller læse en kandidat, kan det være svært at overskue, hvad det betyder for dine SU-klip. Her kan du prøve forskellige forløb af og se, hvor langt dine klip rækker. Kortet er dine 58 klip. Hvert hul er ét klip, altså én måned med SU.</p>
-          <p>Værktøjet giver dig et overblik, men det er ikke en afgørelse. Er du i tvivl, så kontakt SU-vejlederen på dit uddannelsessted.</p>
+          <p>Prøv skift, pauser eller en kandidat af, og se hvor langt dine klip rækker. Hvert hul er ét klip, altså én måned med SU.</p>
           <div class="forloeb-spor">
-          <!-- Klippekortet og forløbet -->
+          <!-- Zone 1: klippekortet -->
           <div class="kc-omraade">
-            <div class="kc-kort" id="bjaelke" role="img"></div>
-            <div class="kc-forklaring" aria-hidden="true">
-              <span><i class="kc-hul kc-f-0 kc-brugt"></i>Brugt</span>
-              <span><i class="kc-hul kc-f-0"></i>Planlagt</span>
-              <span><i class="kc-hul kc-fri"></i>Fri</span>
-              <span><i class="kc-hul kc-mangler kc-f-0"></i>Mangler</span>
+            <div class="kc-kort" id="kc-kort">
+              <div class="kc-top">
+                <span class="kc-navn">Mit klippekort</span>
+                <button type="button" class="kc-ramme" id="ramme-knap" aria-expanded="false" aria-controls="ramme-forklaring">58 klip <span aria-hidden="true">ⓘ</span><span class="sr-only">: hvorfor 58?</span></button>
+              </div>
+              <div class="kc-ramme-forklaring ramme-forklaring" id="ramme-forklaring" hidden>
+                <p><strong>Hvorfor 58 klip?</strong> Er du startet på en videregående uddannelse 1. juli 2025 eller senere, har du 58 klip til alle dine uddannelser tilsammen. Ét klip er én måned med SU.</p>
+                <p>Får du handicaptillæg eller forsørgertillæg som enlig forsørger, kan du få 12 ekstra klip. Ved sygdom og andre særlige forhold kan du søge om tillægsklip.</p>
+              </div>
+              <div id="bjaelke" role="img"></div>
+              <div class="kc-forklaring" aria-hidden="true">
+                <span><i class="kc-hul kc-f-0 kc-brugt"></i>Brugt</span>
+                <span><i class="kc-hul kc-f-0"></i>Planlagt</span>
+                <span><i class="kc-hul kc-fri"></i>Fri</span>
+                <span><i class="kc-hul kc-mangler kc-f-0"></i>Mangler</span>
+              </div>
+              <div class="kc-stub" id="kc-stub" hidden></div>
             </div>
-            <button type="button" class="kc-hvorfor" id="ramme-knap" aria-expanded="false" aria-controls="ramme-forklaring">Hvorfor 58 klip?</button>
-            <div class="ramme-forklaring" id="ramme-forklaring" hidden>
-            <p><strong>Hvorfor 58 klip?</strong> Er du startet på en videregående uddannelse 1. juli 2025 eller senere, har du 58 klip til alle dine uddannelser tilsammen. Ét klip er én måned med SU.</p>
-            <p>Får du handicaptillæg eller forsørgertillæg som enlig forsørger, kan du få 12 ekstra klip. Ved sygdom og andre særlige forhold kan du søge om tillægsklip.</p>
-          </div>
-          </div>
-          <div class="forloeb-resultat" aria-live="polite">
-            <p class="forloeb-resultat-tal" id="forloeb-status"></p>
-          </div>
+            <p class="sr-only" id="forloeb-status" aria-live="polite"></p>
 
-          <!-- Muligheder, når klippene ikke rækker -->
-          <div id="muligheder" class="alert alert-info" hidden>
-            <svg class="icon-svg alert-icon" aria-label="Information" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#info"></use></svg>
-            <div class="alert-body">
-              <h3 class="alert-heading h4" id="muligheder-overskrift"></h3>
+            <!-- Muligheder, når klippene ikke rækker: fold-ud -->
+            <details class="kc-muligheder" id="muligheder" hidden>
+              <summary id="muligheder-overskrift"></summary>
               <div id="muligheder-indhold"></div>
-            </div>
+            </details>
           </div>
 
-          <div class="kc-omraade-liste">
-            <h3 class="kc-liste-titel">Dit forløb</h3>
+          <div class="kc-zone">
+            <h3 class="kc-zone-titel">Dit forløb</h3>
             <ol class="bjaelke-liste kc-liste no-max-width" id="bjaelke-liste" aria-label="Dit forløb, nyeste øverst"></ol>
           </div>
           <div class="erstat-plads" id="erstat-plads" hidden></div>
 
           <!-- Tilføj til forløbet -->
-          <div class="bjaelke-tilfoej" id="tilfoej"></div>
+          <div class="kc-zone kc-tilfoej" id="tilfoej"></div>
           </div>
 
           <div class="vaerktoej-note">
@@ -103,12 +103,12 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202611280944"></script>
-  <script src="js/scenarie.js?v=202611280944"></script>
-  <script src="data/uddannelser.js?v=202611280944"></script>
-  <script src="js/klip-regler.js?v=202611280944"></script>
+  <script src="data/freja.js?v=202611280947"></script>
+  <script src="js/scenarie.js?v=202611280947"></script>
+  <script src="data/uddannelser.js?v=202611280947"></script>
+  <script src="js/klip-regler.js?v=202611280947"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
-  <script src="js/klip-c.js?v=202611280944"></script>
+  <script src="js/klip-c.js?v=202611280947"></script>
 </body>
 </html>
