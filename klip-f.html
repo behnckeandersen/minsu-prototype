@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Dine SU-klip (version F) – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202611281356">
+  <link rel="stylesheet" href="css/minsu.css?v=202611281358">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -59,16 +59,21 @@
               <span class="kd-preview-tag" id="kd-preview-tag" hidden>Nyt i din plan</span>
             </div>
             <div class="kc-kort" id="kc-kort">
-              <div class="kc-top">
-                <span class="kc-navn">Mit klippekort</span>
-                <button type="button" class="kc-ramme" id="ramme-knap" aria-expanded="false" aria-controls="ramme-forklaring">58 klip <span aria-hidden="true">ⓘ</span><span class="sr-only">: hvorfor 58?</span></button>
+              <div class="kf-top">
+                <div class="kf-top-venstre">
+                  <div class="kf-navnelinje">
+                    <span class="kc-navn">Mit klippekort</span>
+                    <button type="button" class="kc-ramme" id="ramme-knap" aria-expanded="false" aria-controls="ramme-forklaring">58 klip <span aria-hidden="true">ⓘ</span><span class="sr-only">: hvorfor 58?</span></button>
+                  </div>
+                  <p class="kc-tal" id="kf-tal"></p>
+                </div>
+                <div class="kc-forklaring kf-forklaring" id="kd-forklaring" aria-hidden="true"></div>
               </div>
               <div class="kc-ramme-forklaring" id="ramme-forklaring" hidden>
                 <p><strong>Hvorfor 58 klip?</strong> Er du startet på en videregående uddannelse 1. juli 2025 eller senere, har du 58 klip til alle dine uddannelser tilsammen. Ét klip er én måned med SU.</p>
                 <p>Får du handicaptillæg eller forsørgertillæg som enlig forsørger, kan du få 12 ekstra klip. Ved sygdom og andre særlige forhold kan du søge om tillægsklip.</p>
               </div>
               <div id="kd-gitter" role="img"></div>
-              <div class="kc-forklaring kf-forklaring" id="kd-forklaring" aria-hidden="true"></div>
               <div class="kc-stub" id="kc-stub" hidden></div>
             </div>
           </section>
@@ -99,12 +104,12 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202611281356"></script>
-  <script src="js/scenarie.js?v=202611281356"></script>
-  <script src="data/uddannelser.js?v=202611281356"></script>
-  <script src="js/klip-regler.js?v=202611281356"></script>
+  <script src="data/freja.js?v=202611281358"></script>
+  <script src="js/scenarie.js?v=202611281358"></script>
+  <script src="data/uddannelser.js?v=202611281358"></script>
+  <script src="js/klip-regler.js?v=202611281358"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
-  <script src="js/klip-f.js?v=202611281356"></script>
+  <script src="js/klip-f.js?v=202611281358"></script>
 </body>
 </html>

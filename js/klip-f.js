@@ -177,8 +177,9 @@
   function tegnTidslinje(a, foer) {
     var g = $("kd-gitter"), idagN = noegle(idag);
     var nu = huller(a), gl = foer ? huller(foer) : null;
-    var html = '<p class="kc-tal"><span>' + (a.res.mangler ? "−" + a.res.mangler : a.res.tilbage) + '</span> ' + (a.res.mangler ? "klip for lidt" : "klip tilbage") +
-      (foer ? ' <em class="kf-foer">(før ' + (foer.res.mangler ? "−" + foer.res.mangler : foer.res.tilbage) + ')</em>' : '') + '</p><div class="kc-gitter" aria-hidden="true">';
+    $("kf-tal").innerHTML = '<span>' + (a.res.mangler ? "−" + a.res.mangler : a.res.tilbage) + '</span> ' + (a.res.mangler ? "klip for lidt" : "klip tilbage") +
+      (foer ? ' <em class="kf-foer">(før ' + (foer.res.mangler ? "−" + foer.res.mangler : foer.res.tilbage) + ')</em>' : '');
+    var html = '<div class="kc-gitter" aria-hidden="true">';
     for (var i = 0; i < RAMME; i++) {
       var d = nu.h[i];
       var cls = d ? "kc-f-" + d.f + (d.brugt ? " kc-brugt" : "") + (d.afventer ? " kc-afventer" : "") : "kc-fri";
