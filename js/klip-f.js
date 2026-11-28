@@ -172,7 +172,7 @@
   }
   function ens(x, y) { return (!x && !y) || (x && y && x.f === y.f && x.brugt === y.brugt && x.n === y.n); }
   function hulHtml(d, cls, aendret, idagN) {
-    return '<span class="kc-hul ' + cls + (aendret ? " kf-aendret" : "") + (d && d.n === idagN ? " kf-idag" : "") + '" title="' + esc(d ? d.titel : "Fri") + '"></span>';
+    return '<span class="kc-hul ' + cls + (aendret ? " kf-aendret" : "") + '" title="' + esc(d ? d.titel : "Fri") + '"></span>';
   }
   function tegnTidslinje(a, foer) {
     var g = $("kd-gitter"), idagN = noegle(idag);
