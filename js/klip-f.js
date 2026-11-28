@@ -19,7 +19,6 @@
   var forloeb = D.klip.forloeb.map(function (b) { return nyKlods(Object.assign({}, b)); });
 
   var hvis = null;     // åben situation: { type, ... }
-  var udkast = null;   // forløbet med ændringen (forhåndsvisning)
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -306,6 +305,7 @@
       b.setAttribute("aria-controls", "kd-panel");
       b.addEventListener("click", function () {
         if (aaben) { lukHvis(); opdater(); return; }
+        kvittering = null;
         hvis = { type: s.type };
         if (s.type === "pause" || s.type === "forsinkelse") {
           var ud = uddannelserIPlan();
@@ -313,7 +313,6 @@
           hvis.efter = s.type === "pause" && ud.length > 1 ? ud[ud.length - 2] : ud[0];
           hvis.maaneder = 6;
         }
-        udkast = null;
         opdater();
         var f = $("kd-panel").querySelector("input, select, button");
         if (f) f.focus();
@@ -321,7 +320,7 @@
       c.appendChild(b);
     });
   }
-  function lukHvis() { hvis = null; udkast = null; }
+  function lukHvis() { hvis = null; kvittering = null; }
 
   // Udkast pr. situation
   function lavUdkast() {
@@ -351,7 +350,7 @@
       var g = forloeb[igang()], gu = katalog[g.uddannelseId];
       trin.appendChild(el("p", "kd-panel-titel", "Hvad skifter du til?"));
       trin.appendChild(el("p", "kd-panel-hint", "Du skifter fra " + lilleNavn(gu) + (g.brugt ? " efter " + klip(g.brugt) + "." : ".") + " Den nye uddannelse starter i september."));
-      trin.appendChild(soegning(function (u) { hvis.til = u; opdater("kd-forhaand"); }, igang() + (g.brugt ? 1 : 0), g.uddannelseId, hvis.til, { skift: true }));
+      trin.appendChild(soegning(function (u) { hvis.til = u; anvend(); }, igang() + (g.brugt ? 1 : 0), g.uddannelseId, hvis.til, { skift: true }));
     } else if (hvis.type === "kandidat") {
       var ba = sidsteBachelor();
       trin.appendChild(el("p", "kd-panel-titel", "Hvilken kandidat?"));
@@ -360,7 +359,7 @@
       } else {
         var bu = katalog[forloeb[ba].uddannelseId];
         trin.appendChild(el("p", "kd-panel-hint", "Kandidaten starter i september efter din " + lilleNavn(bu) + "."));
-        trin.appendChild(soegning(function (u) { hvis.til = u; opdater("kd-forhaand"); }, forloeb.length, null, hvis.til,
+        trin.appendChild(soegning(function (u) { hvis.til = u; anvend(); }, forloeb.length, null, hvis.til,
           { kunType: "Kandidat", foreslaaet: katalog["ka-" + bu.id.split("-")[1]] || null }));
       }
     } else {
@@ -380,20 +379,21 @@
         g1.innerHTML = '<label class="form-label" for="kd-efter">' + (erPause ? "Efter" : "Forsinket på") + '</label>';
         var s1 = el("select", "form-select"); s1.id = "kd-efter";
         ud.forEach(function (i) { var u = katalog[forloeb[i].uddannelseId]; s1.appendChild(new Option((erPause ? "Efter " : "") + lilleNavn(u), i, false, i === hvis.efter)); });
-        s1.addEventListener("change", function () { hvis.efter = +s1.value; opdater("kd-efter"); });
+        s1.addEventListener("change", function () { hvis.efter = +s1.value; });
         g1.appendChild(s1);
         var g2 = el("div", "form-group mt-0");
         g2.innerHTML = '<label class="form-label" for="kd-maaneder">Hvor længe?</label>';
         var s2 = el("select", "form-select"); s2.id = "kd-maaneder";
         for (var m = 1; m <= 12; m++) s2.appendChild(new Option(maaneder(m), m, false, m === hvis.maaneder));
-        s2.addEventListener("change", function () { hvis.maaneder = +s2.value; opdater("kd-maaneder"); });
+        s2.addEventListener("change", function () { hvis.maaneder = +s2.value; });
         g2.appendChild(s2);
         rk.appendChild(g1); rk.appendChild(g2);
         trin.appendChild(rk);
+        var tk = knap(erPause ? "Tilføj pause" : "Tilføj forsinkelse", "button button-primary mt-4", anvend);
+        trin.appendChild(tk);
       }
     }
     p.appendChild(trin);
-    if (ny) p.appendChild(forhaandsvisning(nu, ny));
   }
 
   // Kun søgefelt: der vises ingen uddannelser, før man skriver (Rasmus 28. nov.)
@@ -437,76 +437,48 @@
     return wrap;
   }
 
-  // Før og efter + konsekvenser i klart sprog
-  function forhaandsvisning(nu, ny) {
-    var boks = el("div", "kd-forhaand");
-    boks.id = "kd-forhaand";
-    boks.setAttribute("tabindex", "-1");
-    boks.appendChild(el("p", "kd-panel-titel", "Det sker med din plan"));
-    var a = noegletal(nu), b = noegletal(ny);
-    var tabel = '<table class="kd-sammen"><thead><tr><th scope="col"><span class="sr-only">Nøgletal</span></th><th scope="col">Nu</th><th scope="col">Med ændringen</th></tr></thead><tbody>';
-    // Klip: vis som "+24" / "−2", så skiftet fra overskud til underskud er tydeligt
-    function klipTal(x) { return x.res.mangler ? "−" + x.res.mangler : "+" + x.res.tilbage; }
-    var raekker = [["Klip efter planen", klipTal(nu), klipTal(ny)]].concat(a.slice(1).map(function (p, i) { return [p[0], p[1], b[i + 1][1]]; }));
-    raekker.forEach(function (r) {
-      var aendret = r[1] !== r[2];
-      tabel += '<tr' + (aendret ? ' class="kd-sammen-aendret"' : '') + '><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + (aendret ? '<span class="sr-only"> (ændret)</span>' : '') + '</td></tr>';
-    });
-    tabel += '</tbody></table>';
-    boks.insertAdjacentHTML("beforeend", tabel);
-    var ul = el("ul", "kd-konsekvenser");
-    konsekvenser(nu, ny).forEach(function (t) { ul.appendChild(el("li", null, t)); });
-    boks.appendChild(ul);
-    var knapper = el("div", "kd-knapper");
-    knapper.appendChild(knap("Læg i min plan", "button button-primary", function () {
-      forloeb = udkast.map(function (b) { return b.id ? b : nyKlods(b); });
+  // Ændringen lægges direkte i planen (Rasmus 28. nov.: intet mellemtrin). Kvittering med Fortryd.
+  var kvittering = null;  // { tekst, forrige }
+  function kvitTekst() {
+    if (hvis.type === "skift") return "Du skifter til " + lilleNavn(hvis.til) + ".";
+    if (hvis.type === "kandidat") return navn(hvis.til) + " er lagt i din plan.";
+    return (hvis.type === "pause" ? "En pause på " : "En forsinkelse på ") + maaneder(hvis.maaneder) + " er lagt i din plan.";
+  }
+  function anvend() {
+    var ny = lavUdkast();
+    if (!ny) return;
+    var tekst = kvitTekst(), forrige = forloeb;
+    lukHvis();
+    kvittering = { tekst: tekst, forrige: forrige };
+    forloeb = ny.map(function (b) { return b.id ? b : nyKlods(b); });
+    opdater("kd-kvittering");
+  }
+  function tegnKvittering() {
+    var k = $("kd-kvittering");
+    if (!k) { k = el("div", "kd-kvittering"); k.id = "kd-kvittering"; k.setAttribute("tabindex", "-1"); $("kd-chips").insertAdjacentElement("afterend", k); }
+    k.hidden = !kvittering;
+    k.innerHTML = "";
+    if (!kvittering) return;
+    k.appendChild(el("p", "kd-kvittering-tekst", kvittering.tekst + " " + $("kd-svar-titel").textContent + "."));
+    k.appendChild(knap("Fortryd", "function-link", function () {
+      forloeb = kvittering.forrige;
       lukHvis();
       opdater("kd-svar");
-      $("kd-status").textContent = "Ændringen er lagt i din plan.";
-      $("kd-svar").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("kd-status").textContent = "Ændringen er fortrudt.";
     }));
-    knapper.appendChild(knap("Fortryd", "function-link", function () { lukHvis(); opdater(); }));
-    boks.appendChild(knapper);
-    return boks;
-  }
-  function konsekvenser(nu, ny) {
-    var t = [];
-    if (hvis.type === "skift") {
-      var g = forloeb[igang()];
-      t.push(g.brugt ? "Dine " + klip(g.brugt) + " på " + katalog[g.uddannelseId].navn.toLowerCase() + " kommer ikke igen." : "Du har ikke brugt nogen klip endnu, så du mister ingen.");
-    }
-    if (hvis.type === "pause") t.push("Pausen bruger ingen klip.");
-    if ((hvis.type === "pause" || hvis.type === "forsinkelse") && hvis.efter != null) {
-      // Rykker det næste uddannelse? Uddannelser starter i september.
-      var gl = hvis.efter + 1, nyI = hvis.efter + 2, bn = ny.f[nyI];
-      if (bn && bn.slags === "uddannelse") {
-        var fra0 = noegle(nu.tid[gl].fra), fra1 = noegle(ny.tid[nyI].fra);
-        if (fra1 !== fra0) t.push("Din " + lilleNavn(katalog[bn.uddannelseId]) + " starter i " + mdTekst(fra1) + " i stedet for " + mdTekst(fra0) + "." +
-          (fra1 - fra0 > hvis.maaneder ? " Uddannelser starter i september, så du venter længere end selve " + (hvis.type === "pause" ? "pausen" : "forsinkelsen") + "." : ""));
-      }
-    }
-    if (hvis.type === "forsinkelse") t.push("Du får ikke SU i de " + maaneder(hvis.maaneder) + ", men de bruger heller ingen klip.");
-    if (ny.res.mangler && !nu.res.mangler) t.push("Dine klip slipper op i " + mdTekst(ny.opbrugt) + ". Du mangler " + klip(ny.res.mangler) + ".");
-    else if (ny.res.mangler && nu.res.mangler) t.push("Du mangler " + klip(ny.res.mangler) + " i stedet for " + nu.res.mangler + ".");
-    else if (!ny.res.mangler && nu.res.mangler) t.push("Nu rækker dine klip til hele planen.");
-    else if (ny.res.tilbage !== nu.res.tilbage) t.push("Du har " + klip(ny.res.tilbage) + " i overskud i stedet for " + nu.res.tilbage + ".");
-    if (ny.slut !== nu.slut && ny.slut != null && nu.slut != null) t.push("Du bliver færdig i " + mdTekst(ny.slut) + " i stedet for " + mdTekst(nu.slut) + ".");
-    if (hvis.type === "pause" && ny.slut === nu.slut) t.push("Der kommer ikke noget efter pausen i din plan, så den ændrer ikke dine klip. Tilføj en kandidat for at se, hvordan den rykker.");
-    if (ny.res.mangler || ny.udenSU > nu.udenSU) t.push("Du kan søge slutlån til de sidste måneder. Se mulighederne øverst, når ændringen er lagt i planen.");
-    return t;
   }
 
   // ---------- Opdater ----------
   function opdater(fokusId) {
-    udkast = lavUdkast();
     var nu = analyse(forloeb);
-    var ny = udkast ? analyse(udkast) : null;
+    var foer = kvittering ? analyse(kvittering.forrige) : null;
     tegnSvar(nu);
     tegnChips();
-    tegnPanel(nu, ny);
-    tegnTidslinje(ny || nu, ny ? nu : null);
+    tegnPanel(nu);
+    tegnKvittering();
+    tegnTidslinje(nu, foer);
     tegnPlan(nu);
-    if (ny) $("kd-status").textContent = konsekvenser(nu, ny).join(" ");
+    if (kvittering) $("kd-status").textContent = $("kd-kvittering").textContent.replace("Fortryd", "");
     if (fokusId) {
       var f = $(fokusId);
       if (f) { if (!/^(INPUT|SELECT|BUTTON)$/.test(f.tagName) && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: fokusId === "kd-svar" }); }

@@ -1360,3 +1360,12 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
     }
     .kf-forklaring .kc-hul.kc-brugt::after { border-width: 0 1.5px 1.5px 0; }
 }
+// Kvittering, når en ændring er lagt i planen (D, E, F)
+.kd-kvittering {
+    display: flex; flex-wrap: wrap; align-items: center; gap: func.units(1) func.units(3);
+    margin-top: func.units(4); padding: func.units(3) func.units(4);
+    background: #E6F2EF; border-left: 4px solid #2F8579; border-radius: 12px;
+    &:focus { outline: none; } &:focus-visible { outline: 3px solid su.$su-blaa; }
+    .function-link { min-height: 44px; }
+}
+.kd-kvittering-tekst { margin: 0; flex: 1 1 20rem; }
