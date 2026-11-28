@@ -1326,3 +1326,14 @@ $kd-kort-skygge: 0 1px 2px rgba(20, 34, 46, 0.06), 0 4px 16px rgba(20, 34, 46, 0
     grid-template-areas: "svar" "tid" "hvis" "plan" "note";
     @include mixins.media-breakpoint-up(lg) { grid-template-areas: "svar svar" "tid hvis" "plan hvis" "note hvis"; }
 }
+
+// ------------------------------------------------------------
+// Version F (klip-f.html): "Hvad nu hvis" fra E med klippekortet fra C.
+// ------------------------------------------------------------
+.kf .kd-tid { background: transparent; box-shadow: none; padding: 0; }
+.kf .kd-tid-top { margin-bottom: func.units(3); }
+.kf .kc-kort { max-width: none; }
+.kf .kf-forklaring { background: transparent; padding: 0; margin-top: func.units(5); color: #fff; span { color: #fff; } }
+.kf-idag { outline: 3px solid #fff; outline-offset: -3px; }
+.kf-aendret { outline: 4px solid #FF9F1C !important; outline-offset: -4px !important; }
+.kf-foer { font-style: normal; font-size: 1.5rem; font-weight: 400; color: #C9D6E2; }
