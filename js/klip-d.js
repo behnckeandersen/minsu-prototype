@@ -164,7 +164,7 @@
       BOGSTAV.map(function (b) { return '<span class="kd-bogstav">' + b + '</span>'; }).join("") + '</div>';
     for (var r = forste; r <= sidste; r += 12) {
       var aar = fraNoegle(r).y;
-      html += '<div class="kd-raekke" aria-hidden="true"><span class="kd-aar">' + aar + '/' + String(aar + 1).slice(2) + '</span>';
+      html += '<div class="kd-raekke" aria-hidden="true"><span class="kd-aar">' + String(aar).slice(2) + '/' + String(aar + 1).slice(2) + '</span>';
       for (var m = 0; m < 12; m++) {
         var n = r + m, c = a.celler[n];
         var cls = "kd-md" + (c ? " kd-s-" + c.t + (c.f != null ? " kd-f-" + c.f : "") : " kd-s-tom");
