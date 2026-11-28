@@ -1420,7 +1420,7 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
 .kf .kd-plan { @include mixins.media-breakpoint-up(lg) { max-width: 60rem; } }
 .kf-kort-grid {
     display: grid; gap: func.units(6);
-    @include mixins.media-breakpoint-up(lg) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: func.units(7); align-items: start; }
+    @include mixins.media-breakpoint-up(lg) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: func.units(7); align-items: start; }
 }
 .kf .kc-kort .kf-hvis {
     grid-area: auto; position: static;
@@ -1443,3 +1443,7 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
     .button-primary { border-radius: 999px; }
 }
 // F desktop: lange søgeresultater ruller inde i panelet, så værktøjet ikke bliver højere
+
+// F desktop: større klip, der udnytter værktøjets faste højde (9 pr. række i kortet; ekstra stykke beholder 10)
+.kf .kf-kort-venstre .kc-gitter { @include mixins.media-breakpoint-up(lg) { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 14px; } }
+.kf .kc-kort .kf-hvis .kf-hvis-tom .kd-panel-hint { margin-bottom: 0; }

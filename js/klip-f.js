@@ -355,6 +355,7 @@
     var p = $("kd-panel");
     p.innerHTML = "";
     p.hidden = !hvis;
+    $("kf-hvis-tom").hidden = !!(hvis || kvittering);
     if (!hvis) return;
     var trin = el("div", "kd-trin");
     if (hvis.type === "skift") {
@@ -477,6 +478,7 @@
     if (!k) { k = el("div", "kd-kvittering"); k.id = "kd-kvittering"; k.setAttribute("tabindex", "-1"); $("kd-chips").insertAdjacentElement("afterend", k); }
     k.hidden = !kvittering;
     k.innerHTML = "";
+    $("kf-hvis-tom").hidden = !!(hvis || kvittering);
     if (!kvittering) return;
     k.appendChild(el("p", "kd-kvittering-tekst", kvittering.tekst + " " + $("kd-svar-titel").textContent + "."));
     k.appendChild(knap("Fortryd", "function-link", function () {
