@@ -30,6 +30,7 @@
   window.SCENARIER = {
     "1": med({
       titel: "Freja søgte SU i går",
+      kort: "Søgte i går",
       beskrivelse: "Onsdag 4. august 2027. Hun sendte sin ansøgning i går aftes og vil se, hvor langt den er. Hun har ikke brugt nogen klip.",
       idag: "2027-08-04",
       ansoegning: { sendt: "2027-08-03", kl: "21.14", status: "under-behandling" },
@@ -44,6 +45,7 @@
     }),
     "2": med({
       titel: "Freja har læst i 4 måneder",
+      kort: "4 måneder inde",
       beskrivelse: "5. januar 2028. Hun har brugt 4 klip på sociologi og overvejer at skifte.",
       idag: "2028-01-05",
       ansoegning: { sendt: "2027-08-02", status: "godkendt" },
@@ -57,6 +59,7 @@
     }),
     "3": med({
       titel: "Freja er tæt på fribeløbet",
+      kort: "Tæt på fribeløb",
       beskrivelse: "2. november 2028. Hun har arbejdet meget i år og har næsten tjent det, hun må. Hun har brugt 15 klip.",
       idag: "2028-11-02",
       ansoegning: { sendt: "2027-08-02", status: "godkendt" },

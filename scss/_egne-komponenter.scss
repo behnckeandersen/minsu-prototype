@@ -320,35 +320,51 @@ button.klip {
 .scenarie-boks {
     position: absolute;
     right: func.units(4);
-    top: 100%;
+    top: calc(100% - 4px);
     z-index: 1000;
-    width: min(36rem, calc(100vw - 3.2rem));
+    min-width: 18rem;
     background: func.color('white');
-    border: func.border('low-contrast');
-    border-radius: func.border-radius('medium');
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-    padding: func.units(4);
+    border: 1px solid #C5D1DB;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    padding: func.units(2) 0;
+    font-size: 1.5rem;
 }
-.scenarie-boks-titel { margin: 0 0 func.units(3) 0; font-weight: 600; }
-.scenarie-boks-note { margin: func.units(3) 0 0 0; font-size: 1.4rem; color: func.color('gray-600'); }
 .scenarie-liste {
     list-style: none;
     padding: 0;
     margin: 0;
-    > li { margin: 0 0 func.units(2) 0; padding: 0; &::before { content: none; } }
+    > li { margin: 0; padding: 0; &::before { content: none; } }
 }
 .scenarie-valg {
-    display: block;
-    padding: func.units(3);
-    border: func.border('low-contrast');
-    border-radius: func.border-radius('medium');
+    display: flex;
+    gap: func.units(3);
+    padding: func.units(2) func.units(4);
     text-decoration: none;
-    color: inherit;
-    &:hover { border-color: su.$su-blaa; }
-    &.valgt { border: 2px solid su.$su-blaa; background-color: su.$su-graa-baggrund; }
+    color: #1a1a1a;
+    &:hover { background: #F2F5F8; }
+    &.valgt { font-weight: 600; box-shadow: inset 3px 0 0 su.$su-blaa; }
 }
-.scenarie-valg-titel { display: block; font-weight: 600; color: su.$su-blaa; }
-.scenarie-valg-tekst { display: block; font-size: 1.4rem; margin-top: func.units(1); }
+.scenarie-nr { color: #3F4A54; min-width: 1ch; }
+.scenarie-ab {
+    display: flex;
+    align-items: center;
+    gap: func.units(1);
+    margin: func.units(2) 0 0;
+    padding: func.units(2) func.units(4) func.units(1);
+    border-top: 1px solid #E4EBF1;
+    > span { color: #3F4A54; margin-right: auto; }
+}
+.scenarie-ab-valg {
+    min-width: 3.2rem;
+    text-align: center;
+    padding: 2px func.units(2);
+    border-radius: 4px;
+    color: #1a1a1a;
+    text-decoration: none;
+    &:hover { background: #F2F5F8; }
+    &.valgt { background: su.$su-blaa; color: #fff; font-weight: 600; }
+}
 
 // Forbindelse mellem klodserne, så forløbet læses som en kæde
 .klodsliste > .klods { position: relative; }
