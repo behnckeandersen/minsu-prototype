@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Dine SU-klip (version F) – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202611281408">
+  <link rel="stylesheet" href="css/minsu.css?v=202611281412">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -43,16 +43,13 @@
 
         <div class="kd ke kf" id="kd">
           <!-- Værktøjet: afprøv dit forløb. Svaret i tid for det forløb, man afprøver -->
-          <section class="kd-svar" id="kd-svar" aria-labelledby="kf-vt-titel" tabindex="-1">
+          <!-- F: boksen er skjult (Rasmus 28. nov.). Teksterne bruges stadig af kvitteringen. -->
+          <section class="kd-svar" id="kd-svar" aria-labelledby="kf-vt-titel" tabindex="-1" hidden>
             <h2 class="kf-vt-titel" id="kf-vt-titel">Afprøv dit forløb</h2>
             <p class="kf-vt-intro">Prøv et skift, en kandidat eller en pause af. Det ændrer ikke din SU.</p>
             <h3 class="kd-svar-titel kf-resultat-titel" id="kd-svar-titel"></h3>
             <p class="kd-svar-tekst" id="kd-svar-tekst"></p>
             <dl class="kd-tal" id="kd-tal"></dl>
-            <details class="kd-muligheder" id="muligheder" hidden>
-              <summary id="muligheder-overskrift"></summary>
-              <div id="muligheder-indhold"></div>
-            </details>
           </section>
 
           <!-- Hvad nu hvis? Indgang efter situation -->
@@ -65,9 +62,10 @@
           <!-- Tidslinjen: klip som måneder -->
           <section class="kd-tid vc" aria-labelledby="kd-tid-titel">
             <div class="kd-tid-top">
-              <h2 class="kd-h2" id="kd-tid-titel">Dit klippekort</h2>
+              <h2 class="kf-vt-titel" id="kd-tid-titel" tabindex="-1">Afprøv dit forløb</h2>
               <span class="kd-preview-tag" id="kd-preview-tag" hidden>Nyt i din plan</span>
             </div>
+            <p class="kf-vt-intro kf-vt-intro-tid">Prøv et skift, en kandidat eller en pause af. Det ændrer ikke din SU.</p>
             <div class="kc-kort" id="kc-kort">
               <div class="kf-top">
                 <div class="kf-top-venstre">
@@ -86,6 +84,10 @@
               <div id="kd-gitter" role="img"></div>
               <div class="kc-stub" id="kc-stub" hidden></div>
             </div>
+            <details class="kd-muligheder kf-muligheder" id="muligheder" hidden>
+              <summary id="muligheder-overskrift"></summary>
+              <div id="muligheder-indhold"></div>
+            </details>
           </section>
 
           <!-- Planen som liste -->
@@ -114,12 +116,12 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202611281408"></script>
-  <script src="js/scenarie.js?v=202611281408"></script>
-  <script src="data/uddannelser.js?v=202611281408"></script>
-  <script src="js/klip-regler.js?v=202611281408"></script>
+  <script src="data/freja.js?v=202611281412"></script>
+  <script src="js/scenarie.js?v=202611281412"></script>
+  <script src="data/uddannelser.js?v=202611281412"></script>
+  <script src="js/klip-regler.js?v=202611281412"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
-  <script src="js/klip-f.js?v=202611281408"></script>
+  <script src="js/klip-f.js?v=202611281412"></script>
 </body>
 </html>

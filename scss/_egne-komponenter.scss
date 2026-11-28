@@ -1396,3 +1396,12 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
 .kf .kd-svar-tekst { margin-top: func.units(1); font-size: 1.6rem; }
 // F: kun overskrift og undertekst i toppen af værktøjet (Rasmus 28. nov.). Svaret står i kvitteringen og på kortet.
 .kf .kf-resultat-titel, .kf #kd-svar-tekst { display: none; }
+// F: "Afprøv dit forløb" er overskrift på klippekortet; den hvide intro-boks er væk (Rasmus 28. nov.)
+.kd.ke.kf {
+    grid-template-areas: "tid" "hvis" "plan" "note";
+    @include mixins.media-breakpoint-up(lg) { grid-template-areas: "tid hvis" "plan hvis" "note hvis"; grid-template-rows: auto auto 1fr; }
+}
+.kf .kd-tid-top .kf-vt-titel { font-size: 2.4rem; &:focus { outline: none; } &:focus-visible { outline: 3px solid su.$su-blaa; } }
+.kf .kf-vt-intro-tid { margin: 0 0 func.units(4); }
+.kf .kd-tid-top { margin-bottom: func.units(1); }
+.kf-muligheder { background: #fff; border-radius: 16px; padding: func.units(2) func.units(4) func.units(3); border-top: 0; margin-top: func.units(3); }

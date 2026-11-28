@@ -263,12 +263,12 @@
           var f = forloeb, idx = f.indexOf(b), n = f[idx + 1];
           delete b.stopEfter;
           if (n && n.slags === "uddannelse" && !n.brugt) f.splice(idx + 1, 1);
-          lukHvis(); opdater("kd-svar");
+          lukHvis(); opdater("kd-tid-titel");
         }));
       } else if (!b.afventer && !b.brugt) {
         li.appendChild(knap("×", "kd-fjern", function () {
           forloeb.splice(forloeb.indexOf(b), 1);
-          lukHvis(); opdater("kd-svar");
+          lukHvis(); opdater("kd-tid-titel");
         }, "Fjern " + (b.slags === "uddannelse" ? lilleNavn(r.u) : b.slags === "pause" ? "pausen" : "forsinkelsen")));
       }
       ol.appendChild(li);
@@ -474,7 +474,7 @@
     k.appendChild(knap("Fortryd", "function-link", function () {
       forloeb = kvittering.forrige;
       lukHvis();
-      opdater("kd-svar");
+      opdater("kd-tid-titel");
       $("kd-status").textContent = "Ændringen er fortrudt.";
     }));
   }
