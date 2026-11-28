@@ -312,10 +312,10 @@
   }
 
   var SITUATIONER = [
-    { type: "skift", tekst: "… jeg skifter uddannelse?" },
-    { type: "kandidat", tekst: "… jeg læser en kandidat?" },
-    { type: "pause", tekst: "… jeg holder pause eller orlov?" },
-    { type: "forsinkelse", tekst: "… jeg bliver forsinket?" }
+    { type: "skift", tekst: "Skift uddannelse" },
+    { type: "kandidat", tekst: "Tilføj en kandidat" },
+    { type: "pause", tekst: "Hold pause eller orlov" },
+    { type: "forsinkelse", tekst: "Tilføj en forsinkelse" }
   ];
   // Mobil: panelet folder sig ud lige under den knap, man trykker på (Rasmus 28. nov.). Desktop: under alle fire.
   var MOBIL = window.matchMedia("(max-width: 991.98px)");
