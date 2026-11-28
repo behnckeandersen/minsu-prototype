@@ -172,7 +172,7 @@
   }
   function ens(x, y) { return (!x && !y) || (x && y && x.f === y.f && x.brugt === y.brugt && x.n === y.n); }
   function hulHtml(d, cls, aendret, idagN) {
-    return '<span class="kc-hul ' + cls + (aendret ? " kf-aendret" : "") + '" title="' + esc(d ? d.titel : "Fri") + '"></span>';
+    return '<span class="kc-hul ' + cls + (aendret ? " kf-aendret" : "") + '" title="' + esc(d ? d.titel : "Ikke planlagt endnu") + '"></span>';
   }
   function tegnTidslinje(a, foer) {
     var g = $("kd-gitter"), idagN = noegle(idag);
@@ -205,7 +205,7 @@
       var cls = "kc-f-" + d.f + (d.brugt ? " kc-brugt" : "") + (d.afventer ? " kc-afventer" : "");
       return '<span><i class="kc-hul ' + cls + '"></i>' + g.n + (d.brugt ? " brugt på " : " til ") + esc(d.navn) + (d.f === "stoppet" ? " (før skiftet)" : "") + '</span>';
     });
-    if (RAMME - nu.h.length > 0) lis.push('<span><i class="kc-hul kc-fri"></i>' + (RAMME - nu.h.length) + ' fri</span>');
+    if (RAMME - nu.h.length > 0) lis.push('<span><i class="kc-hul kc-fri"></i>' + (RAMME - nu.h.length) + ' ikke planlagt endnu</span>');
     if (nu.m.length) lis.push('<span><i class="kc-hul kc-mangler kc-f-' + nu.m[0].f + '"></i>' + nu.m.length + ' ikke dækket</span>');
     if (foer) lis.push('<span><i class="kc-hul kc-fri kf-aendret"></i>Ændret</span>');
     $("kd-forklaring").innerHTML = lis.join("");
