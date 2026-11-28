@@ -1414,8 +1414,8 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
 }
 // F: "Hvad nu hvis" er bygget ind i klippekortet, så det er ét værktøj (Rasmus 28. nov.)
 .kd.ke.kf {
-    grid-template-areas: "intro" "tid" "plan" "note";
-    @include mixins.media-breakpoint-up(lg) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "tid" "plan" "note"; grid-template-rows: auto; }
+    grid-template-areas: "intro" "tid" "note";
+    @include mixins.media-breakpoint-up(lg) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "tid" "note"; grid-template-rows: auto; }
 }
 .kf .kd-plan { @include mixins.media-breakpoint-up(lg) { max-width: 60rem; } }
 .kf-kort-grid {
@@ -1447,3 +1447,12 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
 // F desktop: større klip, der udnytter værktøjets faste højde (9 pr. række i kortet; ekstra stykke beholder 10)
 .kf .kf-kort-venstre .kc-gitter { @include mixins.media-breakpoint-up(lg) { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 14px; } }
 .kf .kc-kort .kf-hvis .kf-hvis-tom .kd-panel-hint { margin-bottom: 0; }
+// F: planlisten inde i "Hvad nu hvis" på det mørke kort
+.kf .kc-kort .kf-hvis .kf-hvis-plan {
+    .kd-plan-liste { margin-top: func.units(2); }
+    .kd-plan-punkt { border-bottom-color: rgba(#fff, 0.16); padding: func.units(2) 0; }
+    .kd-plan-navn { color: #fff; }
+    .kd-plan-meta { color: #C9D6E2; }
+    .function-link { color: #fff; }
+    .kd-fjern { color: #C9D6E2; &:hover { background: rgba(#fff, 0.12); color: #fff; } &:focus-visible { outline-color: #fff; } }
+}

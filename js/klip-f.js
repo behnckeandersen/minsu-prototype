@@ -17,6 +17,14 @@
   var naesteId = 1;
   function nyKlods(o) { o.id = naesteId++; return o; }
   var forloeb = D.klip.forloeb.map(function (b) { return nyKlods(Object.assign({}, b)); });
+  // Har man afprøvet noget? Sammenlign med udgangspunktet (uden id'er).
+  function signatur(f) { return JSON.stringify(f.map(function (b) { var o = Object.assign({}, b); delete o.id; return o; })); }
+  var START = signatur(forloeb);
+  function tomOgPlan() {
+    var afproevet = signatur(forloeb) !== START;
+    $("kf-hvis-tom").hidden = !!(hvis || kvittering || afproevet);
+    $("kf-hvis-plan").hidden = !afproevet || !!hvis;
+  }
 
   var hvis = null;     // åben situation: { type, ... }
 
@@ -273,6 +281,7 @@
       }
       ol.appendChild(li);
     });
+    tomOgPlan();
   }
 
   // ---------- Hvad nu hvis ----------
@@ -355,7 +364,7 @@
     var p = $("kd-panel");
     p.innerHTML = "";
     p.hidden = !hvis;
-    $("kf-hvis-tom").hidden = !!(hvis || kvittering);
+    tomOgPlan();
     if (!hvis) return;
     var trin = el("div", "kd-trin");
     if (hvis.type === "skift") {
@@ -478,7 +487,7 @@
     if (!k) { k = el("div", "kd-kvittering"); k.id = "kd-kvittering"; k.setAttribute("tabindex", "-1"); $("kd-chips").insertAdjacentElement("afterend", k); }
     k.hidden = !kvittering;
     k.innerHTML = "";
-    $("kf-hvis-tom").hidden = !!(hvis || kvittering);
+    tomOgPlan();
     if (!kvittering) return;
     k.appendChild(el("p", "kd-kvittering-tekst", kvittering.tekst + " " + $("kd-svar-titel").textContent + "."));
     k.appendChild(knap("Fortryd", "function-link", function () {
@@ -499,6 +508,7 @@
     tegnKvittering();
     tegnTidslinje(nu, foer);
     tegnPlan(nu);
+    tilpasListe($("kd-plan-liste"));
     if (kvittering) $("kd-status").textContent = $("kd-kvittering").textContent.replace("Fortryd", "");
     if (fokusId) {
       var f = $(fokusId);
