@@ -184,8 +184,8 @@
   function tegnTidslinje(a, foer) {
     var g = $("kd-gitter"), idagN = noegle(idag);
     var nu = huller(a), gl = foer ? huller(foer) : null;
-    $("kf-tal").innerHTML = '<span>' + (a.res.mangler ? "−" + a.res.mangler : a.res.tilbage) + '</span> ' + (a.res.mangler ? "klip for lidt" : "klip tilbage") +
-      (foer ? ' <em class="kf-foer">(før ' + (foer.res.mangler ? "−" + foer.res.mangler : foer.res.tilbage) + ')</em>' : '');
+    $("kf-tal").innerHTML = '<span>' + (a.res.mangler ? "−" + a.res.mangler : a.res.tilbage) + '</span> ' + (a.res.mangler ? "klip for lidt" : "klip til overs efter forløbet") +
+      (foer && (foer.res.mangler ? "−" + foer.res.mangler : String(foer.res.tilbage)) !== (a.res.mangler ? "−" + a.res.mangler : String(a.res.tilbage)) ? ' <em class="kf-foer">(før ' + (foer.res.mangler ? "−" + foer.res.mangler : foer.res.tilbage) + ')</em>' : '');
     var html = '<div class="kc-gitter" aria-hidden="true">';
     for (var i = 0; i < RAMME; i++) {
       var d = nu.h[i];
@@ -489,7 +489,21 @@
     k.innerHTML = "";
     tomOgPlan();
     if (!kvittering) return;
-    k.appendChild(el("p", "kd-kvittering-tekst", kvittering.tekst + " " + $("kd-svar-titel").textContent + "."));
+    // Konsekvensen i tid og i klip, før og efter (UX-review 28. nov.)
+    var nu = analyse(forloeb), foer = analyse(kvittering.forrige);
+    var tal = function (a) { return a.res.mangler ? klip(a.res.mangler) + " for lidt" : klip(a.res.tilbage) + " til overs"; };
+    var linjer = [];
+    if (nu.res.mangler) linjer.push("Dine klip slipper op i " + mdTekst(nu.opbrugt) + ".");
+    else if (nu.suSlut) linjer.push("SU til og med " + mdTekst(nu.suSlut) + (foer.suSlut && foer.suSlut !== nu.suSlut ? " (før " + mdTekst(foer.suSlut) + ")" : "") + ".");
+    if (nu.udenSU) linjer.push(maaneder(nu.udenSU) + " uden SU.");
+    if (nu.udenSU && nu.slut) linjer.push("Færdig " + mdTekst(nu.slut) + ".");
+    var kort = function (a) { return a.res.mangler ? "−" + a.res.mangler : String(a.res.tilbage); };
+    linjer.push("Nu " + tal(nu) + (kort(foer) !== kort(nu) ? " (før " + kort(foer) + ")" : "") + ".");
+    kvittering.lyd = kvittering.tekst + " " + linjer.join(" ");
+    var tk = el("div", "kd-kvittering-tekst");
+    tk.appendChild(el("p", "kd-kvittering-hvad", kvittering.tekst));
+    tk.appendChild(el("p", "kd-kvittering-konsekvens", linjer.join(" ")));
+    k.appendChild(tk);
     k.appendChild(knap("Fortryd", "function-link", function () {
       forloeb = kvittering.forrige;
       lukHvis();
@@ -509,7 +523,7 @@
     tegnTidslinje(nu, foer);
     tegnPlan(nu);
     tilpasListe($("kd-plan-liste"));
-    if (kvittering) $("kd-status").textContent = $("kd-kvittering").textContent.replace("Fortryd", "");
+    if (kvittering) $("kd-status").textContent = kvittering.lyd || kvittering.tekst;
     if (fokusId) {
       var f = $(fokusId);
       if (f) { if (!/^(INPUT|SELECT|BUTTON)$/.test(f.tagName) && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: fokusId === "kd-svar" }); }
