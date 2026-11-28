@@ -172,7 +172,7 @@
   }
   function ens(x, y) { return (!x && !y) || (x && y && x.f === y.f && x.brugt === y.brugt && x.n === y.n); }
   function hulHtml(d, cls, aendret, idagN) {
-    return '<span class="kc-hul ' + cls + (aendret ? " kf-aendret" : "") + '" title="' + esc(d ? d.titel : "Ikke planlagt endnu") + '"></span>';
+    return '<span class="kc-hul ' + cls + '" title="' + esc(d ? d.titel : "Ikke planlagt endnu") + '"></span>';
   }
   function tegnTidslinje(a, foer) {
     var g = $("kd-gitter"), idagN = noegle(idag);
@@ -191,7 +191,7 @@
     stub.innerHTML = nu.m.length ? '<div class="kc-stub-indhold"><p class="kc-stub-titel">Ikke dækket af dine klip</p><div class="kc-gitter kc-gitter-stub" aria-hidden="true">' +
       nu.m.map(function (d, j) { return hulHtml(d, "kc-mangler kc-f-" + d.f, gl && !gl.m[j], -1); }).join("") + '</div></div>' : "";
     g.setAttribute("aria-label", "Klippekort med " + RAMME + " klip. " + beskrivTidslinje(a) + " " + (a.res.mangler ? klip(a.res.mangler) + " for lidt." : klip(a.res.tilbage) + " tilbage."));
-    $("kd-preview-tag").hidden = !foer;
+    $("kd-preview-tag").hidden = true;  // F: ændringer markeres ikke (Rasmus 28. nov.)
 
     // Forklaringen er brugerens egen: "4 brugt på bachelor i sociologi" osv. (Rasmus 28. nov.)
     var grupper = [], fundet = {};
@@ -207,7 +207,6 @@
     });
     if (RAMME - nu.h.length > 0) lis.push('<span><i class="kc-hul kc-fri"></i>' + (RAMME - nu.h.length) + ' ikke planlagt endnu</span>');
     if (nu.m.length) lis.push('<span><i class="kc-hul kc-mangler kc-f-' + nu.m[0].f + '"></i>' + nu.m.length + ' ikke dækket</span>');
-    if (foer) lis.push('<span><i class="kc-hul kc-fri kf-aendret"></i>Ændret</span>');
     $("kd-forklaring").innerHTML = lis.join("");
   }
 

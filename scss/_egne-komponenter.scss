@@ -1334,7 +1334,6 @@ $kd-kort-skygge: 0 1px 2px rgba(20, 34, 46, 0.06), 0 4px 16px rgba(20, 34, 46, 0
 .kf .kd-tid-top { margin-bottom: func.units(3); }
 .kf .kc-kort { max-width: none; }
 .kf .kf-forklaring { background: transparent; padding: 0; margin-top: func.units(5); color: #fff; flex-direction: column; align-items: flex-start; gap: func.units(2); border-radius: 0; span { color: #fff; } }
-.kf-aendret { outline: 4px solid #FFE066 !important; outline-offset: -4px !important; }
 .kf-foer { font-style: normal; font-size: 1.5rem; font-weight: 400; color: #C9D6E2; }
 // F: klipfarver i su.dk's palet (blå, orange, blågrå), lysnet så de kan ses på det mørke kort (Rasmus: den neongrønne stak ud)
 $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
