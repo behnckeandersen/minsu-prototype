@@ -20,7 +20,7 @@
   wrap.className = "scenarie-vaelger";
   wrap.innerHTML =
     '<button type="button" class="function-link scenarie-knap" aria-expanded="false" aria-controls="scenarie-boks">' +
-      'Scenarie ' + nr + ({ 'klip.html': ' · A', 'klip-b.html': ' · B', 'klip-c.html': ' · C', 'klip-d.html': ' · D' }[location.pathname.split('/').pop()] || '') +
+      'Scenarie ' + nr + ({ 'klip.html': ' · A', 'klip-b.html': ' · B', 'klip-c.html': ' · C', 'klip-d.html': ' · D', 'klip-e.html': ' · E' }[location.pathname.split('/').pop()] || '') +
     '</button>' +
     '<div class="scenarie-boks" id="scenarie-boks" hidden>' +
       '<ul class="scenarie-liste" aria-label="Scenarie"></ul>' +
@@ -45,7 +45,7 @@
   // Version A og B af klipberegneren (samme scenarie)
   var her = location.pathname.split("/").pop();
   var ab = wrap.querySelector(".scenarie-ab");
-  [["klip.html", "A", "Version A: klippekort"], ["klip-b.html", "B", "Version B: klipbjælke"], ["klip-c.html", "C", "Version C: klippekort med huller"], ["klip-d.html", "D", "Version D: hvad nu hvis"]].forEach(function (v) {
+  [["klip.html", "A", "Version A: klippekort"], ["klip-b.html", "B", "Version B: klipbjælke"], ["klip-c.html", "C", "Version C: klippekort med huller"], ["klip-d.html", "D", "Version D: hvad nu hvis"], ["klip-e.html", "E", "Version E: hvad nu hvis med klippekort"]].forEach(function (v) {
     var a = document.createElement("a");
     a.className = "scenarie-ab-valg" + (her === v[0] ? " valgt" : "");
     a.href = v[0] + "?scenarie=" + nr;

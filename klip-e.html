@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dine SU-klip (version E) – minSU (prototype)</title>
+  <link rel="stylesheet" href="css/minsu.css?v=202611281026">
+</head>
+<body>
+  <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
+
+  <header class="header">
+    <div class="solution-info">
+      <div class="solution-info-inner container">
+        <div class="solution-heading">
+          <a href="./" aria-label="minSU prototype, forside">minSU (prototype)</a>
+        </div>
+        <div class="additional-info">
+          <p><strong class="authority-name">Studieprojekt</strong></p>
+          <p>Ikke en officiel side fra Udbetaling Danmark</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="mt-5"><a href="./" class="back-link"><svg class="icon-svg" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#chevron-left"></use></svg>Forside</a></div>
+
+        <h1 class="mt-5">Dine SU-klip</h1>
+        <p class="font-lead">Se hvor langt dine klip rækker, og hvad der sker, hvis du ændrer din plan.</p>
+
+        <div class="kd" id="kd">
+          <!-- Svaret: rækker klippene? Altid i tid, ikke kun i tal -->
+          <section class="kd-svar" id="kd-svar" aria-labelledby="kd-svar-titel" tabindex="-1">
+            <p class="kd-svar-dato" id="kd-dato"></p>
+            <h2 class="kd-svar-titel" id="kd-svar-titel"></h2>
+            <p class="kd-svar-tekst" id="kd-svar-tekst"></p>
+            <dl class="kd-tal" id="kd-tal"></dl>
+            <details class="kd-muligheder" id="muligheder" hidden>
+              <summary id="muligheder-overskrift"></summary>
+              <div id="muligheder-indhold"></div>
+            </details>
+          </section>
+
+          <!-- Hvad nu hvis? Indgang efter situation -->
+          <section class="kd-hvis" aria-labelledby="kd-hvis-titel">
+            <h2 class="kd-h2" id="kd-hvis-titel">Hvad nu hvis …</h2>
+            <div class="kd-chips" id="kd-chips"></div>
+            <div class="kd-panel" id="kd-panel" hidden></div>
+          </section>
+
+          <!-- Tidslinjen: klip som måneder -->
+          <section class="kd-tid" aria-labelledby="kd-tid-titel">
+            <div class="kd-tid-top">
+              <h2 class="kd-h2" id="kd-tid-titel">Dit klippekort</h2>
+              <span class="kd-preview-tag" id="kd-preview-tag" hidden>Med ændringen</span>
+            </div>
+            <p class="kd-tid-hint">Hvert felt er ét klip, altså én måned med SU.</p>
+            <div class="ke-kort" id="kd-gitter" role="img"></div>
+            <ul class="kd-forklaring ke-forklaring no-max-width" aria-hidden="true" id="kd-forklaring"></ul>
+          </section>
+
+          <!-- Planen som liste -->
+          <section class="kd-plan" aria-labelledby="kd-plan-titel">
+            <h2 class="kd-h2" id="kd-plan-titel">Din plan</h2>
+            <ol class="kd-plan-liste no-max-width" id="kd-plan-liste"></ol>
+          </section>
+
+          <p class="sr-only" id="kd-status" aria-live="polite"></p>
+
+          <div class="kd-note">
+            <p class="weight-semibold">Det her er et regneeksempel, ikke en afgørelse</p>
+            <p>Beregningen bygger på dine oplysninger i minSU og på su.dk's standardtal. Den rigtige normering af en uddannelse kan være anderledes, og vi regner med, at uddannelser starter i september. Din afgørelse om SU får du i Digital Post. Har du spørgsmål, kan du tale med en SU-vejleder på dit uddannelsessted.</p>
+          </div>
+        </div>
+        <div class="mb-8"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer prototype-note">
+      <div class="container">
+        <p><strong>Studieprototype fra et bachelorprojekt.</strong> Dette er ikke en officiel side fra Udbetaling Danmark. Alle data er opdigtede. Den rigtige SU-side er <a href="https://www.su.dk">su.dk</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/freja.js?v=202611281026"></script>
+  <script src="js/scenarie.js?v=202611281026"></script>
+  <script src="data/uddannelser.js?v=202611281026"></script>
+  <script src="js/klip-regler.js?v=202611281026"></script>
+  <script src="assets/fds/js/dkfds.min.js"></script>
+  <script>DKFDS.init();</script>
+  <script src="js/klip-e.js?v=202611281026"></script>
+</body>
+</html>

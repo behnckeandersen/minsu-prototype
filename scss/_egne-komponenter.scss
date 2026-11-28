@@ -1306,3 +1306,18 @@ $kd-kort-skygge: 0 1px 2px rgba(20, 34, 46, 0.06), 0 4px 16px rgba(20, 34, 46, 0
     &:hover { background: $vt-hover; color: #1a1a1a; }
     &:focus-visible { outline: 3px solid su.$su-blaa; }
 }
+
+// ------------------------------------------------------------
+// Version E (klip-e.html): D's layout med A's klippekort (.klip-felter-stor).
+// ------------------------------------------------------------
+.ke-kort .klip-felter.klip-felter-stor { margin-left: 0; max-width: none; }
+.ke-gruppe { margin-top: func.units(4); &:first-child { margin-top: 0; } }
+.ke-gruppe-navn { margin: 0 0 func.units(2); font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 0 func.units(2); }
+.ke-gruppe-meta { font-weight: 400; font-size: 1.4rem; color: $vt-daempet; }
+.ke-prik { width: 12px; height: 12px; min-width: 0; border-radius: 3px; }
+.ke-kort .klip-ialt, .ke-kort .klip-tom-tekst { margin-left: 0; }
+.ke-kort .klip-ialt { margin-top: func.units(2); }
+.ke-idag { outline: 3px solid #1a1a1a; outline-offset: 1px; }
+.ke-aendret { outline: 3px solid $kd-aendret !important; outline-offset: 0; }
+.kd-prik.klip { min-width: 0; border-radius: 4px; }
+.ke-forklaring .klip { width: 18px; height: 18px; min-width: 0; flex: none; border-radius: 3px; }
