@@ -105,9 +105,8 @@
     li.className = "sit";
     li.innerHTML =
       '<a class="sit-kort" href="' + (s.href || ('#situation-' + s.id)) + '">' +
-        '<svg class="icon-svg sit-ikon" aria-hidden="true" focusable="false"><use href="' + ikoner + s.ikon + '"></use></svg>' +
         '<span class="sit-tekst"><h3 class="sit-titel">' + s.titel + '</h3><span class="sit-lille">' + s.tekst + '</span></span>' +
-        '<svg class="icon-svg sit-pil" aria-hidden="true" focusable="false"><use href="' + ikoner + 'chevron-right"></use></svg>' +
+        '<span class="sit-illu" aria-hidden="true"><svg class="icon-svg sit-ikon" focusable="false"><use href="' + ikoner + s.ikon + '"></use></svg></span>' +
       '</a>';
     liste.appendChild(li);
   });
