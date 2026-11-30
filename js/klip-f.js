@@ -346,14 +346,9 @@
           hvis.maaneder = 6;
         }
         opdater();
-        if (MOBIL.matches) {
-          // Intet tastatur og intet hop: fokus bliver på knappen, som står samme sted.
-          var ny = $("kd-chips").querySelector(".kd-chip-aaben");
-          if (ny) { ny.focus({ preventScroll: true }); var r = ny.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) ny.scrollIntoView({ block: "start" }); }
-        } else {
-          var f = $("kd-panel").querySelector("input, select, button");
-          if (f) f.focus();
-        }
+        // Intet hop (Rasmus 30. nov.): fokus bliver på knappen, som står samme sted, også på desktop.
+        var ny = $("kd-chips").querySelector(".kd-chip-aaben");
+        if (ny) { ny.focus({ preventScroll: true }); var r = ny.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) ny.scrollIntoView({ block: "start" }); }
       });
       c.appendChild(b);
     });
