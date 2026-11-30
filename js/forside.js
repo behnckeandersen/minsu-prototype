@@ -16,12 +16,10 @@
 
   // ---------- Regler ----------
   var ansoegningIGang = d.ansoegning.status !== "godkendt";
-  var ind = d.indkomst, F = d.fribeloeb;
+  var ind = d.indkomst;
   var suMd = ind.suMaaneder;
-  var loft = suMd.length * F.suMaaned;   // forenklet: kun SU-månederne (startår: kun månederne efter studiestart)
-  var tjent = 0;
-  ind.maaneder.forEach(function (b, m) { if (!ind.startaar || suMd.indexOf(m) > -1) tjent += b; });
-  var andel = loft ? tjent / loft : 0;
+  var FR = window.FribeloebRegler.beregn(d);   // fælles regler (js/fribeloeb-regler.js)
+  var loft = FR.aarsfribeloeb, tjent = FR.tjent, andel = FR.andel;
   var taetPaa = andel >= 0.85;
 
   var DAGE = ["søndag","mandag","tirsdag","onsdag","torsdag","fredag","lørdag"];
@@ -57,7 +55,8 @@
     html = '<p class="fokus-sub">Fribeløb ' + ind.aar + '</p><h2 class="fokus-titel" id="fokus-titel">Du kan tjene ' + kr(Math.max(0, loft - tjent)) + ' mere i år</h2>' +
       '<div class="fokus-bar" role="img" aria-label="' + Math.round(andel * 100) + ' procent af dit fribeløb er brugt"><i style="width:' + Math.min(100, andel * 100).toFixed(1) + '%"></i></div>' +
       '<p class="fokus-tekst">Du har tjent ' + kr(tjent) + ' af ' + kr(loft) + ' (' + Math.round(andel * 100) + ' %). Tjener du mere, skal du betale noget af din SU tilbage.</p>' +
-      '<p class="fokus-note">Beregnet med satserne for ' + F.satsAar + '.</p>';
+      '<p class="fokus-note">Din løn efter AM-bidrag, fra eIndkomst. Beregnet med satserne for ' + FR.satsAar + '.</p>' +
+      '<p class="fokus-link"><a href="fribeloeb.html">Se dit fribeløb</a></p>';
   } else {
     html = '<p class="fokus-sub">Næste udbetaling</p><h2 class="fokus-titel" id="fokus-titel">' + (u.beloeb ? kr(u.beloeb) : kort(dato(u.dato))) + '</h2>' +
       '<p class="fokus-tekst">' + (u.beloeb ? "Kommer " + DAGE[dato(u.dato).getDay()] + " " + kort(dato(u.dato)) + ", før skat." : "Forventet.") + '</p>';
@@ -72,8 +71,8 @@
             lille: u.beloeb ? kort(dato(u.dato)) + ", før skat" : "Forventet " + kort(dato(u.dato)),
             vaerdi: u.beloeb ? kr(u.beloeb) : "Efter afgørelsen" });
   if (fokusType !== "fribeloeb") rk.push(ind.startaar
-    ? { titel: "Fribeløb " + ind.aar, lille: "Løn fra før studiestart tæller som regel ikke med", vaerdi: "Fra " + MDR[suMd[0]] }
-    : { titel: "Fribeløb " + ind.aar, lille: andel < 0.5 ? "Du er langt fra grænsen" : Math.round(andel * 100) + " % brugt", vaerdi: kr(Math.max(0, loft - tjent)) + " tilbage" });
+    ? { titel: "Fribeløb " + ind.aar, lille: "Løn fra før studiestart tæller ikke med", vaerdi: "Fra " + MDR[suMd[0]], href: "fribeloeb.html" }
+    : { titel: "Fribeløb " + ind.aar, lille: andel < 0.5 ? "Du er langt fra grænsen" : Math.round(andel * 100) + " % brugt", vaerdi: kr(Math.max(0, loft - tjent)) + " tilbage", href: "fribeloeb.html" });
   $("overblik-liste").innerHTML = rk.map(function (r) {
     var indre = '<span class="ol-tekst"><span class="ol-titel">' + esc(r.titel) + '</span><span class="ol-lille">' + esc(r.lille) + '</span></span>' +
       '<span class="ol-vaerdi">' + esc(r.vaerdi) + '</span>';

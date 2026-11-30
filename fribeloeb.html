@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dit fribeløb – minSU (prototype)</title>
+  <link rel="stylesheet" href="css/minsu.css?v=202611300900">
+</head>
+<body>
+  <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
+
+  <header class="header">
+    <div class="solution-info">
+      <div class="solution-info-inner container">
+        <div class="solution-heading">
+          <a href="./" aria-label="minSU prototype, forside">minSU (prototype)</a>
+        </div>
+        <div class="additional-info">
+          <p><strong class="authority-name">Studieprojekt</strong></p>
+          <p>Ikke en officiel side fra Udbetaling Danmark</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="mt-5"><a href="./" class="back-link"><svg class="icon-svg" aria-hidden="true" focusable="false"><use href="assets/fds/img/all-svg-icons.svg#chevron-left"></use></svg>Forside</a></div>
+
+        <h1 class="mt-5">Dit fribeløb</h1>
+        <p class="font-lead">Se, hvor meget du kan tjene i år, før det går ud over din SU.</p>
+
+        <!-- Øjebliksbillede: tal fra eIndkomst og minSU. Ændrer sig ikke, når man afprøver noget -->
+        <section class="kf-snap fb-snap" aria-labelledby="fb-snap-titel">
+          <p class="kd-svar-dato" id="fb-dato"></p>
+          <h2 class="kd-svar-titel" id="fb-snap-titel"></h2>
+          <div class="kf-bar" id="fb-bar" aria-hidden="true"><i></i></div>
+          <div class="kf-skala" aria-hidden="true"><span>0 kr.</span><span id="fb-skala-maks"></span></div>
+          <p class="kd-svar-tekst" id="fb-snap-tekst"></p>
+          <p class="fb-kilde" id="fb-kilde"></p>
+          <dl class="kd-tal" id="fb-snap-tal"></dl>
+        </section>
+
+        <div class="kd ke kf fb" id="fb">
+          <div class="kf-intro">
+            <div class="kd-tid-top">
+              <h2 class="kf-vt-titel" id="fb-vt-titel" tabindex="-1">Afprøv resten af året</h2>
+            </div>
+            <p class="kf-vt-intro kf-vt-intro-tid">Læg din forventede løn ind, eller se, hvad det betyder at fravælge SU i en måned. Det ændrer ikke din SU.</p>
+          </div>
+
+          <section class="kd-tid vc" aria-label="Din indtjening">
+            <div class="kc-kort" id="fb-kort">
+              <div class="kf-kort-grid">
+                <div class="kf-kort-venstre">
+                  <div class="kf-top">
+                    <div class="kf-top-venstre">
+                      <div class="kf-navnelinje">
+                        <span class="kc-navn" id="fb-navn">Min indtjening</span>
+                        <button type="button" class="kc-ramme" id="fb-ramme-knap" aria-expanded="false" aria-controls="fb-ramme-forklaring">Fribeløb <span aria-hidden="true">ⓘ</span><span class="sr-only">: hvordan regnes det?</span></button>
+                      </div>
+                      <p class="kc-tal" id="fb-tal"></p>
+                      <p class="kg-tid" id="fb-tid"></p>
+                    </div>
+                    <div class="kc-forklaring kf-forklaring" id="fb-forklaring" aria-hidden="true"></div>
+                  </div>
+                  <div class="kc-ramme-forklaring" id="fb-ramme-forklaring" hidden></div>
+                  <div class="fb-aar" id="fb-aar" role="img"></div>
+                  <div class="fb-mdr" id="fb-mdr" aria-hidden="true"></div>
+                  <p class="kg-hul-info" id="fb-md-info" aria-hidden="true"></p>
+                </div>
+                <section class="kd-hvis kf-hvis" aria-labelledby="fb-hvis-titel">
+                  <h2 class="kd-h2" id="fb-hvis-titel">Afprøv en ændring</h2>
+                  <div class="kg-forslag" id="fb-forslag" hidden></div>
+                  <div class="kd-chips" id="kd-chips"></div>
+                  <div class="kd-panel" id="kd-panel" hidden></div>
+                  <div class="kd-panel kf-hvis-tom" id="fb-tom">
+                    <p class="kd-panel-titel">Vælg en ændring</p>
+                    <p class="kd-panel-hint">Søjlerne og tallet viser med det samme, hvad ændringen betyder for dit fribeløb. Du kan prøve flere ting efter hinanden og fortryde undervejs.</p>
+                  </div>
+                  <div class="kd-panel kf-hvis-plan" id="fb-plan" hidden>
+                    <div class="kg-plan-top"><h3 class="kd-panel-titel" id="fb-plan-titel">Det du afprøver</h3><button type="button" class="function-link kg-forfra" id="fb-forfra">Start forfra</button></div>
+                    <ol class="kd-plan-liste no-max-width" id="fb-plan-liste" aria-labelledby="fb-plan-titel"></ol>
+                  </div>
+                </section>
+              </div>
+            </div>
+            <details class="kd-muligheder kf-muligheder fb-for-meget" id="fb-for-meget">
+              <summary>Hvis du tjener mere end dit fribeløb</summary>
+              <div id="fb-for-meget-indhold"></div>
+            </details>
+          </section>
+
+          <p class="sr-only" id="kd-status" aria-live="polite"></p>
+
+          <div class="kd-note">
+            <p class="weight-semibold">Det her er et regneeksempel, ikke en afgørelse</p>
+            <p>Beregningen bygger på din løn i eIndkomst, dine SU-måneder i minSU og su.dk's satser for fribeløb. Den endelige kontrol sker, når året er omme, ud fra din årsopgørelse. Har du spørgsmål, kan du tale med en SU-vejleder på dit uddannelsessted.</p>
+          </div>
+        </div>
+        <div class="mb-8"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer prototype-note">
+      <div class="container">
+        <p><strong>Studieprototype fra et bachelorprojekt.</strong> Dette er ikke en officiel side fra Udbetaling Danmark. Alle data er opdigtede. Den rigtige SU-side er <a href="https://www.su.dk">su.dk</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/freja.js?v=202611300900"></script>
+  <script src="js/scenarie.js?v=202611300900"></script>
+  <script src="js/fribeloeb-regler.js?v=202611300900"></script>
+  <script src="assets/fds/js/dkfds.min.js"></script>
+  <script>DKFDS.init();</script>
+  <script src="js/fribeloeb.js?v=202611300900"></script>
+</body>
+</html>

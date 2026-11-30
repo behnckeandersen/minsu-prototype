@@ -1520,3 +1520,55 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
 .kg-plan-top { display: flex; justify-content: space-between; align-items: baseline; gap: func.units(3);
     .kg-forfra { color: #C9D6E2; min-height: 32px; } }
 @each $nr, $farve in $kf-farver { .kg-seg-f-#{$nr}.kg-seg-afventer { background: transparent; box-shadow: inset 0 0 0 2px $farve; } }
+
+// ------------------------------------------------------------
+// Fribeløb (fribeloeb.html, HMW 3, 30. nov.): samme opbygning som klipværktøjet F/G
+// ------------------------------------------------------------
+.fb-kilde { margin: func.units(2) 0 0; font-size: 1.4rem; color: $vt-daempet; }
+.fb-lille { display: block; font-size: 1.3rem; font-weight: 400; color: $vt-daempet; }
+.fb-snap .kd-tal { @include mixins.media-breakpoint-up(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@include mixins.media-breakpoint-up(lg) {
+    .fb-snap { grid-template-areas: "dato tal" "titel tal" "bar tal" "skala tal" "tekst tal" "kilde tal"; .fb-kilde { grid-area: kilde; } }
+    .fb-snap .kd-tal { grid-template-columns: minmax(0, 1fr); }
+}
+.kf-bar.fb-bar-advar i { background: #B45F28; }
+.fb .kc-tal.fb-tal-over span { color: #FF8A70; }
+// Årsbjælken
+.fb-aar { margin-top: func.units(7); }
+.fb-aar-bane { position: relative; height: 22px; border-radius: 999px; background: rgba(#fff, 0.1); }
+.fb-seg { position: absolute; top: 0; bottom: 0; display: block; }
+.fb-seg-tjent { background: map-get($kf-farver, 0); border-radius: 999px 0 0 999px; }
+.fb-seg-forv { background: repeating-linear-gradient(-45deg, map-get($kf-farver, 3) 0 4px, rgba(map-get($kf-farver, 3), 0.45) 4px 8px); }
+.fb-seg-over { background: repeating-linear-gradient(45deg, $kc-mangler 0 4px, #fff 4px 8px); border-radius: 0 999px 999px 0; }
+.fb-graense { position: absolute; top: -8px; bottom: -8px; width: 2px; margin-left: -1px; background: #fff;
+    b { position: absolute; bottom: 100%; right: 0; margin-bottom: 4px; font-size: 1.3rem; font-weight: 600; color: #fff; white-space: nowrap; } }
+// Månederne
+.fb-mdr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-top: func.units(6);
+    @include mixins.media-breakpoint-up(md) { gap: 10px; } }
+.fb-md { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: default; }
+.fb-md-felt { position: relative; width: 100%; height: 140px; border-radius: 8px; background: rgba(#fff, 0.06);
+    @include mixins.media-breakpoint-up(lg) { height: 200px; } }
+.fb-soejle { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 8px; background: map-get($kf-farver, 0); }
+.fb-soejle-forv { background: repeating-linear-gradient(-45deg, map-get($kf-farver, 3) 0 4px, rgba(map-get($kf-farver, 3), 0.45) 4px 8px); }
+.fb-md-ude .fb-md-felt { background: transparent; box-shadow: inset 0 0 0 1px rgba(#fff, 0.18); }
+.fb-md-ude .fb-soejle { background: rgba(#fff, 0.25); }
+.fb-md-navn { font-size: 1.3rem; color: #C9D6E2; }
+.fb-md-status { width: 8px; height: 8px; border-radius: 50%; }
+.fb-st-su { background: map-get($kf-farver, 0); }
+.fb-st-fravalgt { background: map-get($kf-farver, 1); }
+.fb-st-udenfor { background: transparent; box-shadow: inset 0 0 0 1px rgba(#fff, 0.35); }
+// Forklaringen
+.fb-pr { display: inline-block; width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.fb-pr-tjent { background: map-get($kf-farver, 0); }
+.fb-pr-forv { background: repeating-linear-gradient(-45deg, map-get($kf-farver, 3) 0 3px, rgba(map-get($kf-farver, 3), 0.45) 3px 6px); }
+.fb-pr-over { background: repeating-linear-gradient(45deg, $kc-mangler 0 3px, #fff 3px 6px); }
+.fb-pr-rest { background: rgba(#fff, 0.1); box-shadow: inset 0 0 0 1px rgba(#fff, 0.3); }
+.fb-pr-su { width: 8px; height: 8px; border-radius: 50%; background: map-get($kf-farver, 0); margin: 0 3px; }
+// Panel og liste
+.fb-timer-svar { margin: func.units(4) 0 0; color: #fff; }
+.kd-prik.fb-prik-forv { background: map-get($kf-farver, 3); }
+.kd-prik.fb-prik-fra { background: map-get($kf-farver, 1); }
+.fb .kf-kort-grid { @include mixins.media-breakpoint-up(lg) { align-items: stretch; } }
+.fb-for-meget { margin-top: func.units(4); }
+.fb-kilde-lille { font-size: 1.4rem; color: $vt-daempet; }
+.fb-pr-su.fb-pr-ude { background: transparent; box-shadow: inset 0 0 0 1px rgba(#fff, 0.5); }
