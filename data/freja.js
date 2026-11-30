@@ -43,7 +43,7 @@
       ansoegning: { sendt: "2027-08-03", kl: "21.14", status: "under-behandling" },
       udbetaling: { dato: "2027-08-12", beloeb: null, forventet: true },
       // Løn pr. måned før AM-bidrag, som den står i eIndkomst (opdigtet). suMaaneder: måneder med SU (0 = januar).
-      indkomst: { aar: 2027, maaneder: [9000, 9000, 9000, 9000, 9500, 10000, 10000, 3000], suMaaneder: [8, 9, 10, 11], startaar: true },
+      indkomst: { aar: 2027, maaneder: [9000, 9000, 9000, 9000, 9500, 10000, 10000], suMaaneder: [8, 9, 10, 11], startaar: true },
       job: { navn: "Café i Indre By", timeloen: 140 },  // opdigtet
       klip: {
         samlet: 58,

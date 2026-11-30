@@ -1572,3 +1572,66 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
 .fb-for-meget { margin-top: func.units(4); }
 .fb-kilde-lille { font-size: 1.4rem; color: $vt-daempet; }
 .fb-pr-su.fb-pr-ude { background: transparent; box-shadow: inset 0 0 0 1px rgba(#fff, 0.5); }
+
+// =====================================================================
+// Fribeløb, version B (30. nov.): tættere på Skatteguidens SU-tracker.
+// Lyst kort, årsboks, stor ring, rækker med pil. Klasse .fbb.
+// =====================================================================
+$fbb-kant: #DCE1E6;
+$fbb-spor: #E6E9EC;
+$fbb-fyld: #E3A27A;      // su.dk-orange, lys
+$fbb-advar: #B45F28;
+$fbb-groen: #2B7A6E;     // ca. 5:1 på hvid
+$fbb-roed: #B3261E;
+.fbb { max-width: 56rem; }
+.scenarie-ab + .scenarie-ab { margin-top: func.units(2); }
+.fbb-kort { background: #fff; border: 1px solid $fbb-kant; border-radius: 16px; padding: func.units(5) func.units(4) func.units(2);
+  margin-top: func.units(5); box-shadow: 0 1px 3px rgba(#000, 0.05);
+  @include mixins.media-breakpoint-up(md) { padding: func.units(7) func.units(7) func.units(3); } }
+.fbb-aar { display: inline-flex; flex-direction: column; margin: 0; padding: func.units(2) func.units(4);
+  border: 1px solid $fbb-kant; border-radius: 10px; font-size: 1.8rem; font-weight: 600; line-height: 1.3; min-width: 9rem; }
+.fbb-aar-label { font-size: 1.3rem; font-weight: 400; color: $vt-daempet; }
+.fbb-opdateret { margin: func.units(3) 0 0; font-size: 1.4rem; color: $vt-daempet; }
+.fbb-donut { position: relative; width: min(100%, 26rem); aspect-ratio: 1; margin: func.units(5) auto func.units(3);
+  svg { width: 100%; height: 100%; display: block; } }
+.fbb-spor { fill: none; stroke: $fbb-spor; stroke-width: 18; }
+.fbb-fyld { fill: none; stroke: $fbb-fyld; stroke-width: 18; stroke-linecap: round; transition: stroke-dasharray 0.4s ease; }
+.fbb-fyld-advar { stroke: $fbb-advar; }
+.fbb-midt { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 18%; }
+.fbb-pct { font-size: 4.8rem; font-weight: 700; line-height: 1.1; }
+.fbb-pct-tekst { font-size: 1.5rem; color: $vt-daempet; margin-top: 4px; max-width: 14rem; }
+.fbb-start { margin: 0 0 func.units(3); font-size: 1.5rem; text-align: center; color: $vt-daempet; }
+.fbb-raekker { list-style: none; margin: func.units(3) 0 0; padding: 0; max-width: none; }
+.fbb-raekke { border-top: 1px solid $fbb-kant; margin: 0; padding: 0;
+  &::before { content: none; } }
+.fbb-h3 { margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; }
+.fbb-knap { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: func.units(3);
+  padding: func.units(4) 0; cursor: pointer; text-align: left;
+  &:focus-visible { outline: 3px solid #0059B3; outline-offset: 2px; border-radius: 4px; }
+  &:hover .fbb-titel { text-decoration: underline; } }
+.fbb-tekst { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fbb-titel { font-size: 1.7rem; font-weight: 600; color: #1A1A1A; }
+.fbb-lille { font-size: 1.4rem; color: $vt-daempet; }
+.fbb-vaerdi { font-size: 2.6rem; font-weight: 700; line-height: 1.25; margin-top: 2px; color: #1A1A1A; }
+.fbb-ok { color: $fbb-groen; }
+.fbb-over { color: $fbb-roed; }
+.fbb-pil { flex: none; width: 2.4rem; height: 2.4rem; fill: $vt-daempet; transition: transform 0.2s ease; }
+.fbb-aaben .fbb-pil { transform: rotate(90deg); }
+.fbb-indhold { padding: 0 0 func.units(5);
+  > :first-child { margin-top: 0; }
+  p, ul { max-width: none; }
+  .form-group { margin-top: func.units(4); } }
+.fbb-smal { max-width: 14rem; }
+.fbb-svar { background: #F2F5F7; border-radius: 10px; padding: func.units(3) func.units(4); margin-top: func.units(4); }
+.fbb-svar-over { background: #FCEEEC; }
+.fbb-kilde { font-size: 1.4rem; color: $vt-daempet; }
+.fbb-mdr { list-style: none; padding: 0; margin: 0;
+  li { display: grid; grid-template-columns: 3.6rem 1fr auto; column-gap: func.units(3); align-items: center;
+    padding: func.units(2) 0; margin: 0; border-bottom: 1px solid #EEF1F3;
+    &::before { content: none; } } }
+.fbb-md { font-weight: 600; font-size: 1.5rem; }
+.fbb-md-bar { height: 10px; border-radius: 5px; background: $fbb-spor; overflow: hidden;
+  i { display: block; height: 100%; background: $fbb-fyld; border-radius: 5px; } }
+.fbb-md-kr { font-size: 1.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.fbb-md-st { grid-column: 2 / 4; font-size: 1.3rem; color: $vt-daempet; }
+.fbb-ude { .fbb-md, .fbb-md-kr { color: $vt-daempet; } .fbb-md-bar i { background: #C5CCD3; } }

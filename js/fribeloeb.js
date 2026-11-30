@@ -50,9 +50,10 @@
     } else {
       t = "Du har tjent " + kr(a.tjent) + " efter AM-bidrag. Det er " + Math.round(a.andel * 100) + " % af dit fribeløb.";
     }
+    if (a.restNu > 0) t += " Før AM-bidrag svarer det, du kan tjene mere, til " + kr(a.restNu / (1 - R.AM)) + " i løn.";
     $("fb-snap-tekst").textContent = t;
     var sidst = ind.maaneder.length ? MDR[ind.maaneder.length - 1] : null;
-    $("fb-kilde").textContent = (sidst ? "Løn til og med " + sidst + " fra eIndkomst. " : "") + "Dine SU-måneder kommer fra minSU. Du skal ikke selv indtaste noget.";
+    $("fb-kilde").textContent = "Opdateret " + idag.d + ". " + MDR[idag.m] + " " + idag.y + ". " + (sidst ? "Løn til og med " + sidst + " fra eIndkomst. " : "") + "Dine SU-måneder kommer fra minSU. Du skal ikke selv indtaste noget.";
     var timer = Math.max(0, Math.floor(a.restNu / (job.timeloen * (1 - R.AM))));
     var felter = [["Tjent i " + AAR, kr(a.tjent)], ["Dit fribeløb i " + AAR, kr(a.aarsfribeloeb)],
       ["Det svarer til", "ca. " + tal(timer) + " timer"]];
