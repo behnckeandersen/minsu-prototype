@@ -982,6 +982,12 @@ a.forside-kort {
 .fokus-tekst { margin: func.units(3) 0 0; color: #fff; max-width: 60ch; }
 .fokus-note { margin: func.units(2) 0 0; font-size: 1.4rem; color: #F6E3D6; }
 .fokus-link { margin: func.units(4) 0 0; font-weight: 600; }
+// Hele kortet er klikbart (Rasmus 30. nov.): linkets flade dækker kortet, så der stadig kun er ét link at tabbe til.
+.fokus:has(.fokus-link a) { position: relative; cursor: pointer; transition: filter 0.15s ease;
+    &:hover { filter: brightness(1.08); .fokus-link a { text-decoration-thickness: 2px; } }
+    &:focus-within { outline: 3px solid su.$su-blaa; outline-offset: 3px; }
+    .fokus-link a { position: static; &:focus { outline: none; }
+        &::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; } } }
 .fokus-bar { height: 14px; border-radius: 7px; background: rgba(#fff, 0.3); overflow: hidden; margin-top: func.units(4);
     i { display: block; height: 100%; background: #F5C400; border-radius: 7px; } }
 ol.fokus-trin {
