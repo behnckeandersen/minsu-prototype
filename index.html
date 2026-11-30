@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Forside – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202611300945">
+  <link rel="stylesheet" href="css/minsu.css?v=202611300948">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -24,14 +24,15 @@
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="forside">
+    <div class="forside-top">
     <div class="container">
-      <h1 id="hilsen" class="mt-7">Hej</h1>
+      <h1 id="hilsen" class="mt-0">Hej</h1>
       <p class="font-lead">Her kan du se, hvordan det står til med din SU.</p>
 
       <!-- Personligt overblik (version 2): ét fokuskort + en liste.
            Byggeklodserne er faste; hvilken der står i fokus, vælges efter regler i js/forside.js -->
-      <div class="fokus-layout mt-6 mb-8">
+      <div class="fokus-layout mt-6">
         <section class="fokus" id="fokus" aria-labelledby="fokus-titel"></section>
         <div class="fokus-side">
           <h2 class="sr-only">Mere om din SU</h2>
@@ -39,6 +40,7 @@
           <p class="dash-hvorfor" id="dash-hvorfor" hidden></p>
         </div>
       </div>
+    </div>
     </div>
 
     <!-- Genveje + situationer i borger.dk's forsidestil (Rasmus 30. nov.) -->
@@ -75,11 +77,11 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202611300945"></script>
-  <script src="js/scenarie.js?v=202611300945"></script>
-  <script src="js/topnav.js?v=202611300945"></script>
-  <script src="js/fribeloeb-regler.js?v=202611300945"></script>
-  <script src="js/forside.js?v=202611300945"></script>
+  <script src="data/freja.js?v=202611300948"></script>
+  <script src="js/scenarie.js?v=202611300948"></script>
+  <script src="js/topnav.js?v=202611300948"></script>
+  <script src="js/fribeloeb-regler.js?v=202611300948"></script>
+  <script src="js/forside.js?v=202611300948"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
 </body>
