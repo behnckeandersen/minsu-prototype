@@ -20,12 +20,11 @@
   wrap.className = "scenarie-vaelger";
   wrap.innerHTML =
     '<button type="button" class="function-link scenarie-knap" aria-expanded="false" aria-controls="scenarie-boks">' +
-      'Scenarie ' + nr + ({ 'klip.html': ' · A', 'klip-b.html': ' · B', 'klip-c.html': ' · C', 'klip-d.html': ' · D', 'klip-e.html': ' · E', 'klip-f.html': ' · F', 'klip-g.html': ' · G', 'fribeloeb.html': ' · A', 'fribeloeb-b.html': ' · B' }[location.pathname.split('/').pop()] || '') +
+      'Scenarie ' + nr + ({ 'klip.html': ' · A', 'klip-b.html': ' · B', 'klip-c.html': ' · C', 'klip-d.html': ' · D', 'klip-e.html': ' · E', 'klip-f.html': ' · F', 'klip-g.html': ' · G' }[location.pathname.split('/').pop()] || '') +
     '</button>' +
     '<div class="scenarie-boks" id="scenarie-boks" hidden>' +
       '<ul class="scenarie-liste" aria-label="Scenarie"></ul>' +
       '<p class="scenarie-ab" aria-label="Klipberegner"><span>Klip</span></p>' +
-      '<p class="scenarie-ab scenarie-ab-fb" aria-label="Fribeløb"><span>Fribeløb</span></p>' +
     '</div>';
   inner.appendChild(wrap);
 
@@ -54,16 +53,6 @@
     a.setAttribute("aria-label", v[2]);
     if (her === v[0]) a.setAttribute("aria-current", "page");
     ab.appendChild(a);
-  });
-  var abFb = wrap.querySelector(".scenarie-ab-fb");
-  [["fribeloeb.html", "A", "Fribeløb version A: afprøv resten af året"], ["fribeloeb-b.html", "B", "Fribeløb version B: ring og rækker"]].forEach(function (v) {
-    var a = document.createElement("a");
-    a.className = "scenarie-ab-valg" + (her === v[0] ? " valgt" : "");
-    a.href = v[0] + "?scenarie=" + nr;
-    a.textContent = v[1];
-    a.setAttribute("aria-label", v[2]);
-    if (her === v[0]) a.setAttribute("aria-current", "page");
-    abFb.appendChild(a);
   });
 
   function luk() { boks.hidden = true; knap.setAttribute("aria-expanded", "false"); }
