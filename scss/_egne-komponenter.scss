@@ -7,9 +7,27 @@
 // Bånd med baggrundsfarve i fuld bredde, som su.dk's blågrå topmodul.
 .baand-su {
     background-color: su.$su-blaagraa;
-    padding-top: func.units(7);
-    padding-bottom: func.units(5);
+    padding-top: func.units(6);
+    padding-bottom: func.units(7);
+    h2 { margin-top: 0; }
 }
+
+// Situationer som kompakte rækker (Rasmus 30. nov.: for meget luft i kortene).
+// Ikon, titel + én linje, pil. 1 kolonne på mobil, 2 fra md, 4 fra xl.
+ul.sit-gitter { list-style: none; margin: 0; padding: 0; display: grid; gap: func.units(3);
+    @include mixins.media-breakpoint-up(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include mixins.media-breakpoint-up(xl) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    > li { margin: 0; padding: 0; &::before { content: none !important; } } }
+.sit-kort { display: flex; align-items: center; gap: func.units(3); height: 100%; box-sizing: border-box;
+    padding: func.units(3) func.units(3) func.units(3) func.units(4); background: #fff; border-radius: func.border-radius('medium');
+    color: #1a1a1a; text-decoration: none; box-shadow: 0 1px 2px rgba(#000, 0.06);
+    &:hover { box-shadow: 0 2px 8px rgba(#000, 0.12); .sit-titel { text-decoration: underline; } }
+    &:focus { outline: 3px solid su.$su-blaa; outline-offset: 2px; } }
+.sit-ikon { flex: none; width: 2.8rem; height: 2.8rem; fill: su.$su-blaa; }
+.sit-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sit-titel { margin: 0; font-size: 1.7rem; line-height: 1.3; font-weight: 600; color: su.$su-blaa; }
+.sit-lille { font-size: 1.4rem; line-height: 1.4; color: #3F4A54; }
+.sit-pil { flex: none; width: 2rem; height: 2rem; fill: su.$su-blaa; }
 
 // Situationskort: FDS' navigationskort med et ikon.
 // Mobil: ikon til venstre for teksten, så listen fylder mindre.
@@ -983,7 +1001,7 @@ a.forside-kort {
 .fokus-note { margin: func.units(2) 0 0; font-size: 1.4rem; color: #F6E3D6; }
 .fokus-link { margin: func.units(4) 0 0; font-weight: 600; }
 // Hele kortet er klikbart (Rasmus 30. nov.): linkets flade dækker kortet, så der stadig kun er ét link at tabbe til.
-.fokus:has(.fokus-link a) { position: relative; cursor: pointer; transition: filter 0.15s ease;
+.fokus.fokus-klik { position: relative; cursor: pointer; transition: filter 0.15s ease;
     &:hover { filter: brightness(1.08); .fokus-link a { text-decoration-thickness: 2px; } }
     &:focus-within { outline: 3px solid su.$su-blaa; outline-offset: 3px; }
     .fokus-link a { position: static; &:focus { outline: none; }

@@ -62,6 +62,15 @@
       '<p class="fokus-tekst">' + (u.beloeb ? "Kommer " + DAGE[dato(u.dato).getDay()] + " " + kort(dato(u.dato)) + ", før skat." : "Forventet.") + '</p>';
   }
   fokus.innerHTML = html;
+  // Hele kortet er klikbart (Rasmus 30. nov.). CSS lægger linkets flade over kortet; klikket her er en reserve.
+  var fokusLink = fokus.querySelector(".fokus-link a");
+  if (fokusLink) {
+    fokus.classList.add("fokus-klik");
+    fokus.addEventListener("click", function (e) {
+      if (e.target.closest("a") || String(window.getSelection())) return;
+      location.href = fokusLink.href;
+    });
+  }
 
   // ---------- Listen: resten af byggeklodserne ----------
   var rk = [];
@@ -93,15 +102,12 @@
   var liste = $("situationer");
   d.situationer.forEach(function (s) {
     var li = document.createElement("li");
-    li.className = "col-12 col-sm-6 col-lg-3";
+    li.className = "sit";
     li.innerHTML =
-      '<a class="card situationskort" href="' + (s.href || ('#situation-' + s.id)) + '">' +
-        '<div class="card-content">' +
-          '<svg class="icon-svg situationskort-ikon" aria-hidden="true" focusable="false"><use href="' + ikoner + s.ikon + '"></use></svg>' +
-          '<h3 class="card-heading">' + s.titel + '</h3>' +
-          '<p>' + s.tekst + '</p>' +
-        '</div>' +
-        '<svg class="icon-svg card-icon" aria-hidden="true" focusable="false"><use href="' + ikoner + 'arrow-forward"></use></svg>' +
+      '<a class="sit-kort" href="' + (s.href || ('#situation-' + s.id)) + '">' +
+        '<svg class="icon-svg sit-ikon" aria-hidden="true" focusable="false"><use href="' + ikoner + s.ikon + '"></use></svg>' +
+        '<span class="sit-tekst"><h3 class="sit-titel">' + s.titel + '</h3><span class="sit-lille">' + s.tekst + '</span></span>' +
+        '<svg class="icon-svg sit-pil" aria-hidden="true" focusable="false"><use href="' + ikoner + 'chevron-right"></use></svg>' +
       '</a>';
     liste.appendChild(li);
   });
