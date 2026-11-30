@@ -1618,7 +1618,8 @@ $kf-farver: (0: #9DBAD3, 1: #E3A27A, 2: #A8C3B5, 3: #D8C9A3);
 // Desktop (lg+): vandret menu i hvidt bånd under headeren, aktivt punkt med orange streg.
 // Mobil: Menu-knap i headeren, listen folder ud i fuld bredde med pile.
 // ------------------------------------------------------------
-.topnav { background: #fff; border-bottom: 1px solid #D4DCE2; display: none;
+header.header { border-bottom: 0; } // Rasmus 30. nov.: ingen gennemgående streg under headeren
+.topnav { background: #fff; display: none;
     &.aaben { display: block; }
     @include mixins.media-breakpoint-up(lg) { display: block; } }
 ul.topnav-liste { list-style: none; margin: 0; padding: 0;
