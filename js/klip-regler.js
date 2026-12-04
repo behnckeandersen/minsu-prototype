@@ -1,4 +1,4 @@
-// Fælles klipregler for version A (klip.html) og version B (klip-b.html).
+// Fælles klipregler for version A (klip.html) og version F (klip-f.html).
 // Regler (su.dk, læst 27. nov. 2026):
 // - Rammen er 58 klip. Hver måned med SU bruger ét klip.
 // - En uddannelse giver højst det antal klip, den er normeret til.
