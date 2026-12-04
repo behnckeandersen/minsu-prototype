@@ -20,7 +20,7 @@
   wrap.className = "scenarie-vaelger";
   wrap.innerHTML =
     '<button type="button" class="function-link scenarie-knap" aria-expanded="false" aria-controls="scenarie-boks">' +
-      'Scenarie ' + nr + ({ 'klip.html': ' · A', 'klip-f.html': ' · F' }[location.pathname.split('/').pop()] || '') +
+      'Scenarie ' + nr + ({ 'klip.html': ' · A', 'klip-b.html': ' · B' }[location.pathname.split('/').pop()] || '') +
     '</button>' +
     '<div class="scenarie-boks" id="scenarie-boks" hidden>' +
       '<ul class="scenarie-liste" aria-label="Scenarie"></ul>' +
@@ -42,10 +42,10 @@
     liste.appendChild(li);
   });
 
-  // Version A og F af klipberegneren (samme scenarie)
+  // Version A og B af klipberegneren (samme scenarie)
   var her = location.pathname.split("/").pop();
   var ab = wrap.querySelector(".scenarie-ab");
-  [["klip.html", "A", "Version A: klippekort med måneder"], ["klip-f.html", "F", "Version F: klippekort med runde klip"]].forEach(function (v) {
+  [["klip.html", "A", "Version A: klippekort med måneder"], ["klip-b.html", "B", "Version B: klippekort med runde klip"]].forEach(function (v) {
     var a = document.createElement("a");
     a.className = "scenarie-ab-valg" + (her === v[0] ? " valgt" : "");
     a.href = v[0] + "?scenarie=" + nr;

@@ -1,4 +1,4 @@
-// Klipberegner, version F: "Hvad nu hvis?" fra E med klippekortet fra C (runde huller).
+// Klipberegner, version B (tidligere F): "Hvad nu hvis?" fra E med klippekortet fra C (runde huller).
 // Version D: "Hvad nu hvis?"
 // Idé: Studerende kender ofte deres antal klip, men ikke konsekvensen. Derfor svarer D i tid
 // ("dine klip rækker til juni 2030"), viser klip som måneder på en tidslinje og lader den
