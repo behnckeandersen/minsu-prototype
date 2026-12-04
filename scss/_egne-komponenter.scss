@@ -1651,7 +1651,8 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
     ul.overblik-liste { margin-top: 0; border-top: 0; }
     @include mixins.media-breakpoint-down(md) { margin-top: func.units(4); } }
 .forside .genveje { border-bottom: 0; padding-top: func.units(7); padding-bottom: 0; }
-.forside .genvej { background: #fff; }
+.forside .genvej { background: #fff;
+    &:hover, &:focus { background: su.$su-blaa; color: #fff; } }
 .forside .sit-kort { background: #fff; box-shadow: 0 1px 2px rgba(#000, 0.06);
     &:hover { background: #fff; box-shadow: 0 3px 10px rgba(#000, 0.12); } }
 .forside .sit-illu { background: #EEF2F5; }
