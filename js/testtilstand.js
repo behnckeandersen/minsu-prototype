@@ -1,6 +1,7 @@
 // TESTTILSTAND til brugertesten 7.-9. december 2026 (midlertidig).
 // Slås kun til med ?test=ab eller ?test=ba i adressen og huskes derefter i fanen (sessionStorage).
 // ?test=ab: opgave 2 = version A (klip.html), opgave 3 = version B (klip-b.html). ?test=ba: omvendt.
+// Alle opgaver starter på forsiden; i opgave 2 og 3 peger alle links til klipsiden på opgavens version.
 // &opgave=N åbner pop-uppen til opgave N (klar, ikke startet). ?test=0 slår testtilstanden fra.
 // Uden testtilstand gør filen intet. FJERN EFTER TESTEN: slet denne fil, css/testtilstand.css
 // og linjen <script src="js/testtilstand.js…"> i <head> på hver side (se README).
@@ -41,9 +42,9 @@
   var OPGAVER = {
     1: { side: "index.html", scenarie: 1,
          tekst: ["Det er onsdag 4. august 2027.", "Du søgte SU i går aftes og vil se, hvordan det går med din ansøgning."] },
-    2: { side: versioner[0], scenarie: 2,
+    2: { side: "index.html", klip: versioner[0], scenarie: 2,
          tekst: ["Det er januar 2028. Du er Freja og har læst sociologi i fire måneder.", "Du overvejer, hvad du skal efter bacheloren."] },
-    3: { side: versioner[1], scenarie: 2,
+    3: { side: "index.html", klip: versioner[1], scenarie: 2,
          tekst: ["Du ser nu en anden version af den samme side.", "Det er stadig januar 2028, og du har læst sociologi i fire måneder."] }
   };
   var VENT = "Vent med at trykke på Start, til du får besked.";
@@ -101,7 +102,7 @@
 
     // Links til klipsiden peger på den version, der hører til opgaven
     if (tilstand.startet && tilstand.opgave >= 2) {
-      var side = OPGAVER[tilstand.opgave].side;
+      var side = OPGAVER[tilstand.opgave].klip;
       document.querySelectorAll('a[href^="klip.html"], a[href^="klip-b.html"]').forEach(function (a) {
         a.setAttribute("href", a.getAttribute("href").replace(/^klip(-b)?\.html/, side));
       });
