@@ -24,6 +24,7 @@
     var afproevet = signatur(forloeb) !== START;
     $("kf-hvis-tom").hidden = !!(hvis || kvittering || afproevet);
     $("kf-hvis-plan").hidden = !afproevet || !!hvis;
+    $("kd").classList.toggle("kf-afproevet", afproevet);  // mobil: listen er forklaringen, når man har afprøvet noget
   }
 
   var hvis = null;     // åben situation: { type, ... }
@@ -151,6 +152,13 @@
     return noegletal(a).map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join("");
   }
 
+  // Mobil: kort sætning + "Læs mere". Desktop: den fulde tekst (detaljerne står åbne, uden "Læs mere").
+  function mulighed(titel, kort, lang) {
+    if (!MOBIL.matches) return '<li><strong>' + titel + '.</strong> ' + lang + '</li>';
+    return '<li><strong>' + titel + '.</strong> <span class="kf-mu-kort">' + kort + '</span>' +
+      '<details class="kf-mu-mere"><summary>Læs mere<span class="sr-only"> om ' + titel.toLowerCase() + '</span></summary><span>' + lang + '</span></details></li>';
+  }
+  function aabnMere() {}
   function tegnMuligheder(res) {
     var boks = $("muligheder");
     if (!res.mangler && !res.udenSU) { boks.hidden = true; return; }
@@ -159,11 +167,12 @@
     $("muligheder-overskrift").textContent = res.mangler ? "Det kan du gøre, når klippene ikke rækker" : "Det kan du gøre, når du er forsinket";
     var a = analyse(forloeb);
     $("muligheder-indhold").innerHTML = '<p class="kf-hjaelp-tid">' + (res.mangler ? "Dine klip slipper op i " + mdTekst(a.opbrugt) + ". " : "") +
-      maaneder(a.udenSU) + " uden SU" + (a.slut ? ", færdig " + mdTekst(a.slut) : "") + ".</p><ul>" +
-      '<li><strong>Slutlån.</strong> Du kan låne i op til 24 måneder til at gøre din uddannelse færdig. Dit uddannelsessted skal bekræfte, at du kan blive færdig inden for den tid.</li>' +
-      (res.udenSU ? '<li><strong>Ekstra klip ved sygdom og andre særlige forhold.</strong> Er du forsinket af for eksempel sygdom, kan du søge om ekstra klip.</li>' : '') +
-      (res.mangler ? '<li><strong>Udvidelse af rammen.</strong> Nogle forløb er normeret til mere end 58 måneder i alt, for eksempel medicin. Så kan rammen blive udvidet.</li>' : '') +
-      '<li><strong>Tal med en SU-vejleder.</strong> SU-vejlederen på dit uddannelsessted kan hjælpe dig med at planlægge dit forløb.</li></ul>';
+      maaneder(a.udenSU) + " uden SU" + (a.slut ? ", færdig " + mdTekst(a.slut) : "") + ".</p><ul class=\"kf-hjaelp-liste\">" +
+      mulighed("Slutlån", "Lån i op til 24 måneder for at blive færdig.", "Du kan låne i op til 24 måneder til at gøre din uddannelse færdig. Dit uddannelsessted skal bekræfte, at du kan blive færdig inden for den tid.") +
+      (res.udenSU ? mulighed("Ekstra klip ved sygdom og andre særlige forhold", "Søg om ekstra klip, hvis du er forsinket af for eksempel sygdom.", "Er du forsinket af for eksempel sygdom, kan du søge om ekstra klip.") : "") +
+      (res.mangler ? mulighed("Udvidelse af rammen", "Nogle lange forløb kan give flere end 58 klip.", "Nogle forløb er normeret til mere end 58 måneder i alt, for eksempel medicin. Så kan rammen blive udvidet.") : "") +
+      mulighed("Tal med en SU-vejleder", "Få hjælp til at planlægge dit forløb.", "SU-vejlederen på dit uddannelsessted kan hjælpe dig med at planlægge dit forløb.") + "</ul>";
+    aabnMere();
   }
 
   // ---------- Klippekortet (fra version C): 58 runde huller ----------
@@ -317,7 +326,7 @@
       } else {
         titel = navn(r.u);
         if (r.ugyldig) meta = "Tæller ikke med. En kandidat kræver en færdig bachelor først.";
-        else if (b.stopEfter) meta = "Skiftet efter " + maaneder(b.stopEfter) + " · " + periode(t.fra, t.antal) + " · " + klip(b.stopEfter) + " brugt";
+        else if (b.stopEfter) meta = periode(t.fra, t.antal) + " · " + klip(b.stopEfter) + " brugt";  // kortere (Rasmus 8. dec.)
         else meta = periode(t.fra, t.antal) + " · " + klip(r.u.klip) + (b.brugt ? " · " + b.brugt + " brugt" : "") + (r.mangler ? " · " + r.mangler + " uden klip" : "");
       }
       tekst.innerHTML = '<span class="kd-plan-navn">' + esc(titel) + (b.afventer ? ' <span class="badge badge-warning">Ansøgt</span>' : '') + '</span><span class="kd-plan-meta">' + esc(meta) + '</span>';
@@ -380,6 +389,7 @@
     var mu = $("muligheder");
     if (MOBIL.matches) { var k = $("kd-kvittering"); (k || $("kf-hvis-plan")).insertAdjacentElement("afterend", mu); }
     else $("kd-gitter").insertAdjacentElement("afterend", mu);
+    aabnMere();
   }
   function tegnChips() {
     var c = $("kd-chips");
@@ -610,6 +620,8 @@
   // Efter fjern/fortryd: fokus bliver i listen og siden hopper ikke til toppen (Rasmus 8. dec.)
   function fokusEfterFjern() { return "kd-plan-titel"; }
   function opdater(fokusId, blivStaaende) {
+    // Bliv stående: "Afprøv en ændring" holdes samme sted på skærmen, selvom indholdet over ændrer højde
+    var anker = blivStaaende ? $("kd-hvis-titel").getBoundingClientRect().top : null;
     var nu = analyse(forloeb);
     var foer = kvittering ? analyse(kvittering.forrige) : null;
     tegnSvar(nu);
@@ -621,6 +633,7 @@
     placerPanel();
     tegnBjaelke(nu);
     // Planlisten ruller ikke længere: med startfelterne skal hele listen kunne ses (Rasmus 8. dec.)
+    if (anker != null) window.scrollBy(0, $("kd-hvis-titel").getBoundingClientRect().top - anker);
     if (kvittering) $("kd-status").textContent = kvittering.lyd || kvittering.tekst;
     if (fokusId) {
       var f = $(fokusId);
@@ -672,8 +685,8 @@
     hvisEl.style.minHeight = maks + "px";
     maksHoejde = maks;
   }
-  var venter;
-  window.addEventListener("resize", function () { clearTimeout(venter); venter = setTimeout(function () { placerPanel(); maalHoejde(); }, 150); });
+  var venter, sidstMobil = MOBIL.matches;
+  window.addEventListener("resize", function () { clearTimeout(venter); venter = setTimeout(function () { var m = MOBIL.matches; if (m !== sidstMobil) { sidstMobil = m; opdater(); } placerPanel(); maalHoejde(); }, 150); });
 
   tegnSnap();
   opdater();

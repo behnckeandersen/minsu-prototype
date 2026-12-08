@@ -1730,3 +1730,37 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
 .kf-bund-hjaelp { flex: none; font-weight: 600; text-decoration: underline; font-size: 1.4rem; }
 body.kf-bund-vist { padding-bottom: 72px; }
 .kd-start-ret { &:focus { outline: none; } &:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } }
+
+// ------------------------------------------------------------
+// Version B mobil efter UX/UI-review (Rasmus 8. dec.): mindre presset
+// ------------------------------------------------------------
+.kf-mu-mere { display: inline; }
+.kf-mu-mere[open] { display: block; }
+.kf-mu-mere summary { display: inline; cursor: pointer; color: su.$su-blaa; text-decoration: underline; font-size: 1.4rem; margin-left: 2px;
+    &::-webkit-details-marker { display: none; } list-style: none; }
+.kf-mu-mere > span { display: block; margin-top: func.units(1); color: #333; }
+.kf-hjaelp-liste li { margin-bottom: func.units(2); }
+@include mixins.media-breakpoint-up(lg) {
+    .kf-mu-kort, .kf-mu-mere summary { display: none; }
+    .kf-mu-mere, .kf-mu-mere[open], .kf-mu-mere > span { display: inline; margin: 0; color: inherit; }
+}
+@include mixins.media-breakpoint-down(md) {
+    // 1. "Afprøv en ændring" ligger direkte på kortet, uden egen kasse
+    .kf .kc-kort .kf-hvis { background: transparent; border-radius: 0; padding: func.units(5) 0 0; border-top: 1px solid rgba(#fff, 0.16); }
+    // 2. Når man har afprøvet noget, er listen forklaringen
+    .kf-afproevet .kf-forklaring { display: none; }
+    // 3. Kvitteringen som én linje
+    .kf .kc-kort .kf-hvis .kd-kvittering { background: none; padding: 0; margin-top: func.units(3); flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 func.units(2);
+        .kd-kvittering-hvad { font-weight: 400; color: #C9D6E2; } }
+    // 4. Hjælpeboksen: tættere
+    .kf-hjaelp { padding: func.units(3) func.units(3) func.units(2); margin-top: func.units(4); }
+    .kf-hjaelp-titel { font-size: 1.6rem; }
+    .kf-hjaelp ul { padding-left: 1.6rem; }
+    // 5. Én overskrift: "Afprøv dit forløb" over kortet skjules visuelt (bliver for skærmlæsere og som fokusmål)
+    .kf-intro { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    // 7. Mindre øjebliksbillede
+    .kf-snap { padding: func.units(4); margin-top: func.units(4);
+        .kd-svar-titel { font-size: 2rem; margin-bottom: func.units(2); }
+        .kd-tal { display: none; }
+        .kd-svar-tekst { margin-bottom: 0; font-size: 1.5rem; } }
+}
