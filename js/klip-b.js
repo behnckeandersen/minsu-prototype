@@ -386,8 +386,8 @@
   }
 
   var SITUATIONER = [
-    { type: "skift", tekst: "Skift uddannelse", kort: "Skift" },
-    { type: "kandidat", tekst: "Tilføj en kandidat", kort: "Kandidat" },
+    { type: "skift", tekst: "Skift nuværende uddannelse", kort: "Skift" },
+    { type: "kandidat", tekst: "Tilføj uddannelse", kort: "Tilføj" },
     { type: "pause", tekst: "Hold pause eller orlov", kort: "Pause" },
     { type: "forsinkelse", tekst: "Tilføj en forsinkelse", kort: "Forsinkelse" }
   ];
@@ -475,16 +475,12 @@
       trin.appendChild(el("p", "kd-panel-hint", "Du skifter fra " + lilleNavn(gu) + (g.brugt ? " efter " + klip(g.brugt) + "." : ".") + " Den nye uddannelse starter i september."));
       trin.appendChild(soegning(function (u) { hvis.til = u; anvend(); }, igang() + (g.brugt ? 1 : 0), g.uddannelseId, hvis.til, { skift: true }));
     } else if (hvis.type === "kandidat") {
-      var ba = sidsteBachelor();
-      trin.appendChild(el("p", "kd-panel-titel", "Hvilken kandidat?"));
-      if (ba < 0) {
-        trin.appendChild(el("p", "kd-panel-hint", "En kandidat kræver en færdig bachelor. Der er ingen bachelor i din plan. Prøv at skifte uddannelse i stedet."));
-      } else {
-        var bu = katalog[forloeb[ba].uddannelseId];
-        trin.appendChild(el("p", "kd-panel-hint", "Kandidaten starter i september efter din " + lilleNavn(bu) + "."));
-        trin.appendChild(soegning(function (u) { hvis.til = u; anvend(); }, forloeb.length, null, hvis.til,
-          { kunType: "Kandidat", foreslaaet: katalog["ka-" + bu.id.split("-")[1]] || null }));
-      }
+      // "Tilføj uddannelse" (Rasmus 8. dec.): det er ikke nødvendigvis en kandidat
+      var ba = sidsteBachelor(), bu = ba < 0 ? null : katalog[forloeb[ba].uddannelseId];
+      trin.appendChild(el("p", "kd-panel-titel", "Hvilken uddannelse vil du tilføje?"));
+      trin.appendChild(el("p", "kd-panel-hint", "Den starter efter den sidste uddannelse i din plan. En kandidat kræver en færdig bachelor."));
+      trin.appendChild(soegning(function (u) { hvis.til = u; anvend(); }, forloeb.length, null, hvis.til,
+        { foreslaaet: bu ? katalog["ka-" + bu.id.split("-")[1]] || null : null }));
     } else {
       var ud = uddannelserIPlan();
       var erPause = hvis.type === "pause";
@@ -540,7 +536,8 @@
       ul.innerHTML = "";
       if (!q) return;
       var hits = window.UDDANNELSER.filter(function (u) { return u.id !== undtag && (!opt.kunType || u.type === opt.kunType) && (u.type + " " + u.navn).toLowerCase().indexOf(q) > -1; });
-      hits.sort(function (a, b) { return (a.type === "Kandidat") - (b.type === "Kandidat"); });
+      var fo = opt.foreslaaet ? opt.foreslaaet.id : null;
+      hits.sort(function (a, b) { return (b.id === fo) - (a.id === fo) || (a.type === "Kandidat") - (b.type === "Kandidat"); });
       hits = hits.slice(0, 8);
       if (!hits.length) { ul.appendChild(el("li", "soeg-tom", "Ingen uddannelser matcher din søgning.")); return; }
       hits.forEach(function (u) {

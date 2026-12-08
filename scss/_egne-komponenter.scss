@@ -1710,7 +1710,7 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
 .kd-chip-kort { display: none; }
 @include mixins.media-breakpoint-down(md) {
     .kf .kc-kort .kf-hvis .kd-chips { display: grid; grid-template-columns: 1fr 1fr; gap: func.units(2); }
-    .kf .kc-kort .kf-hvis .kd-chip { text-align: center; min-height: 44px; padding: func.units(1) func.units(2); }
+    .kf .kc-kort .kf-hvis .kd-chip { text-align: center; min-height: 44px; padding: func.units(1) func.units(4); }
     .kd-chip-lang { display: none; }
     .kd-chip-kort { display: inline; }
 }
@@ -1771,8 +1771,8 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
     .kal { max-width: none; }
     .kf .kc-kort .kf-forklaring { flex-direction: row; flex-wrap: wrap; gap: func.units(2) func.units(5); margin-top: func.units(4);
         > span { width: auto; flex: 0 0 auto; display: inline-flex; align-items: center; margin: 0; } }
-    .kf .kc-kort .kf-hvis .kd-chips { display: grid; grid-template-columns: 1fr 1fr; gap: func.units(2); }
-    .kf .kc-kort .kf-hvis .kd-chip { white-space: nowrap; min-height: 44px; padding-left: func.units(3); padding-right: func.units(3); font-size: 1.5rem; }
+    .kf .kc-kort .kf-hvis .kd-chips { display: grid; grid-template-columns: 1fr; gap: func.units(2); }
+    .kf .kc-kort .kf-hvis .kd-chip { text-align: left; min-height: 48px; padding: func.units(2) func.units(5); line-height: 1.3; }
     .kf .kc-kort .kf-hvis .kd-chips > .kd-panel { grid-column: 1 / -1; }
     .kf .kc-kort .kf-hvis .kd-kvittering { background: none; padding: 0; margin-top: func.units(4); flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 func.units(3);
         .kd-kvittering-hvad { font-weight: 400; color: #C9D6E2; } }
