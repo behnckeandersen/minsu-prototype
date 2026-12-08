@@ -199,10 +199,12 @@
   function tegnTidslinje(a, foer) {
     var g = $("kd-gitter"), idagN = noegle(idag);
     var nu = huller(a), gl = foer ? huller(foer) : null;
+    // Intet minus (Rasmus 8. dec.): "2 klip for lidt" er allerede negativt. "Før" får "for lidt"/"til overs" med, når fortegnet skifter.
     var tekstNu = a.res.mangler ? "−" + a.res.mangler : String(a.res.tilbage);
     var tekstFoer = foer ? (foer.res.mangler ? "−" + foer.res.mangler : String(foer.res.tilbage)) : null;
-    $("kf-tal").innerHTML = '<span>' + tekstNu + '</span> <b class="kf-tal-label">' + (a.res.mangler ? "klip for lidt" : "klip til overs") +
-      '<small class="kf-tal-sub">efter forløbet' + (tekstFoer && tekstFoer !== tekstNu ? ' <em class="kf-foer">(før ' + tekstFoer + ')</em>' : '') + '</small></b>';
+    var foerVis = tekstFoer == null ? null : !!foer.res.mangler === !!a.res.mangler ? tekstFoer.replace("−", "") : tekstFoer.replace("−", "") + (foer.res.mangler ? " for lidt" : " til overs");
+    $("kf-tal").innerHTML = '<span>' + tekstNu.replace("−", "") + '</span> <b class="kf-tal-label">' + (a.res.mangler ? "klip for lidt" : "klip til overs") +
+      '<small class="kf-tal-sub">efter forløbet' + (tekstFoer && tekstFoer !== tekstNu ? ' <em class="kf-foer">(før ' + foerVis + ')</em>' : '') + '</small></b>';
     // Kalender (Rasmus 8. dec.): én række pr. kalenderår, månederne øverst. Kun måneder i planen får en prik;
     // klip, der ikke er planlagt, vises ikke. Måneder uden klip står i gitteret, hvor de hører til.
     var ks = Object.keys(a.celler).map(Number);
@@ -582,8 +584,7 @@
     else if (nu.suSlut) linjer.push("SU til og med " + mdTekst(nu.suSlut) + (foer.suSlut && foer.suSlut !== nu.suSlut ? " (før " + mdTekst(foer.suSlut) + ")" : "") + ".");
     if (nu.udenSU) linjer.push(maaneder(nu.udenSU) + " uden SU.");
     if (nu.udenSU && nu.slut) linjer.push("Færdig " + mdTekst(nu.slut) + ".");
-    var kort = function (a) { return a.res.mangler ? "−" + a.res.mangler : String(a.res.tilbage); };
-    linjer.push("Nu " + tal(nu) + (kort(foer) !== kort(nu) ? " (før " + kort(foer) + ")" : "") + ".");
+    linjer.push("Nu " + tal(nu) + (tal(foer) !== tal(nu) ? " (før " + tal(foer) + ")" : "") + ".");
     kvittering.lyd = kvittering.tekst + " " + linjer.join(" ");
     var tk = el("div", "kd-kvittering-tekst");
     tk.appendChild(el("p", "kd-kvittering-hvad", kvittering.tekst));
