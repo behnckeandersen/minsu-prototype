@@ -597,26 +597,6 @@
     }));
   }
 
-  // ---------- Resultatbjælke (mobil): følger skærmen, når tallet er rullet ud af syne (Rasmus 8. dec.) ----------
-  function tegnBjaelke(a) {
-    // Uden minus (Rasmus 8. dec.: "for lidt" er allerede negativt). Ingen linje med tid.
-    var tal = a.res.mangler ? a.res.mangler + " klip for lidt" : a.res.tilbage + " klip til overs";
-    $("kf-bund-tal").textContent = tal;
-    $("kf-bund-hjaelp").hidden = !(a.res.mangler || a.res.udenSU);
-    visBjaelke();
-  }
-  function visBjaelke() {
-    var bund = $("kf-bund"), t = $("kf-tal").getBoundingClientRect(), kort = $("kc-kort").getBoundingClientRect();
-    var vis = MOBIL.matches && t.bottom < 0 && kort.bottom > 120;
-    bund.hidden = !vis;
-    document.body.classList.toggle("kf-bund-vist", vis);
-  }
-  $("kf-bund-op").addEventListener("click", function () { $("kc-kort").scrollIntoView({ block: "start" }); $("kd-tid-titel").focus({ preventScroll: true }); });
-  $("kf-bund-hjaelp").addEventListener("click", function () { var m = $("muligheder"); m.setAttribute("tabindex", "-1"); m.scrollIntoView({ block: "center" }); m.focus({ preventScroll: true }); });
-  var rulVenter = false;
-  window.addEventListener("scroll", function () { if (rulVenter) return; rulVenter = true; requestAnimationFrame(function () { rulVenter = false; visBjaelke(); }); }, { passive: true });
-
-  // ---------- Opdater ----------
   // Efter fjern/fortryd: fokus bliver i listen og siden hopper ikke til toppen (Rasmus 8. dec.)
   function fokusEfterFjern() { return "kd-plan-titel"; }
   function opdater(fokusId, blivStaaende) {
@@ -631,7 +611,6 @@
     tegnTidslinje(nu, foer);
     tegnPlan(nu);
     placerPanel();
-    tegnBjaelke(nu);
     // Planlisten ruller ikke længere: med startfelterne skal hele listen kunne ses (Rasmus 8. dec.)
     if (anker != null) window.scrollBy(0, $("kd-hvis-titel").getBoundingClientRect().top - anker);
     if (kvittering) $("kd-status").textContent = kvittering.lyd || kvittering.tekst;

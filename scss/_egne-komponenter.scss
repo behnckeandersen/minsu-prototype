@@ -1714,21 +1714,6 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
     .kd-chip-lang { display: none; }
     .kd-chip-kort { display: inline; }
 }
-// Mobil: resultatbjælke i bunden, når tallet er rullet ud af syne
-.kf-bund {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
-    display: flex; align-items: center; gap: func.units(3);
-    padding: func.units(2) func.units(4) calc(#{func.units(2)} + env(safe-area-inset-bottom));
-    background: $kc-kort; color: #fff; box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
-    &[hidden] { display: none; }
-    button { font: inherit; cursor: pointer; background: none; border: 0; color: #fff; min-height: 44px; padding: 0;
-        &:focus { outline: none; } &:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } }
-}
-.kf-bund-op { flex: 1 1 auto; min-width: 0; text-align: left; line-height: 1.2; display: flex; align-items: center; gap: func.units(2);
-    strong { font-size: 2rem; font-weight: 700; } }
-.kf-bund .kf-bund-pil { width: 22px; height: 22px; flex: none; fill: currentColor; }
-.kf-bund-hjaelp { flex: none; font-weight: 600; text-decoration: underline; font-size: 1.4rem; }
-body.kf-bund-vist { padding-bottom: 72px; }
 .kd-start-ret { &:focus { outline: none; } &:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } }
 
 // ------------------------------------------------------------
