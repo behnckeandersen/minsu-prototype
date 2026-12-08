@@ -159,6 +159,7 @@
       '<details class="kf-mu-mere"><summary>Læs mere<span class="sr-only"> om ' + titel.toLowerCase() + '</span></summary><span>' + lang + '</span></details></li>';
   }
   function aabnMere() {}
+  var hjaelpAaben = false;
   function tegnMuligheder(res) {
     var boks = $("muligheder");
     if (!res.mangler && !res.udenSU) { boks.hidden = true; return; }
@@ -172,6 +173,14 @@
       (res.udenSU ? mulighed("Ekstra klip ved sygdom og andre særlige forhold", "Søg om ekstra klip, hvis du er forsinket af for eksempel sygdom.", "Er du forsinket af for eksempel sygdom, kan du søge om ekstra klip.") : "") +
       (res.mangler ? mulighed("Udvidelse af rammen", "Nogle lange forløb kan give flere end 58 klip.", "Nogle forløb er normeret til mere end 58 måneder i alt, for eksempel medicin. Så kan rammen blive udvidet.") : "") +
       mulighed("Tal med en SU-vejleder", "Få hjælp til at planlægge dit forløb.", "SU-vejlederen på dit uddannelsessted kan hjælpe dig med at planlægge dit forløb.") + "</ul>";
+    // Desktop (Rasmus 8. dec.): boksen står lige under tallet; mulighederne folder ud
+    if (!MOBIL.matches) {
+      var ul = $("muligheder-indhold").querySelector("ul"), d = el("details", "kf-hjaelp-fold");
+      d.innerHTML = "<summary>Se hvad du kan gøre</summary>";
+      d.open = hjaelpAaben;
+      d.addEventListener("toggle", function () { hjaelpAaben = d.open; });
+      ul.parentNode.insertBefore(d, ul); d.appendChild(ul);
+    }
     aabnMere();
   }
 
@@ -389,8 +398,15 @@
     c.insertAdjacentElement("afterend", p);  // mobil: knapperne står i 2 × 2, panelet lige under dem
     // Mobil: hjælpeboksen står efter planlisten, så knapperne kommer tættere på resultatet (Rasmus 8. dec.)
     var mu = $("muligheder");
-    if (MOBIL.matches) { var k = $("kd-kvittering"); (k || $("kf-hvis-plan")).insertAdjacentElement("afterend", mu); }
-    else $("kd-gitter").insertAdjacentElement("afterend", mu);
+    var leg = $("kd-forklaring"), top = document.querySelector(".kf-top"), sv = $("kf-svar-tid");
+    if (MOBIL.matches) {
+      var k = $("kd-kvittering"); (k || $("kf-hvis-plan")).insertAdjacentElement("afterend", mu);
+      top.appendChild(leg); $("kd-gitter").insertAdjacentElement("afterend", sv);
+    } else {
+      // Desktop (Rasmus 8. dec.): hjælp/svar lige under tallet, forklaringen på én linje under kalenderen
+      top.insertAdjacentElement("afterend", mu); mu.insertAdjacentElement("afterend", sv);
+      $("kd-gitter").insertAdjacentElement("afterend", leg);
+    }
     aabnMere();
   }
   function tegnChips() {

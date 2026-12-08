@@ -1749,3 +1749,31 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
         .kd-tal { display: none; }
         .kd-svar-tekst { margin-bottom: 0; font-size: 1.5rem; } }
 }
+
+// ------------------------------------------------------------
+// Version B desktop, strammere layout (Rasmus 8. dec.): to kolonner med én skillelinje,
+// hjælp under tallet, kalender i fuld bredde, forklaring på én linje, knapper 2 × 2, kvittering som linje
+// ------------------------------------------------------------
+.kf-hjaelp-fold summary { display: inline-block; margin-top: func.units(1); color: su.$su-blaa; text-decoration: underline; cursor: pointer; font-size: 1.5rem; list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &:focus-visible { outline: 3px solid su.$su-blaa; outline-offset: 2px; } }
+.kf-hjaelp-fold[open] summary { margin-bottom: func.units(1); }
+@include mixins.media-breakpoint-up(lg) {
+    .kf-kort-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0; align-items: stretch; }
+    .kf .kf-kort-venstre { padding-right: func.units(6); }
+    .kf .kc-kort .kf-hvis { background: transparent; border-radius: 0; border-top: 0; padding: 0 0 0 func.units(6); border-left: 1px solid rgba(#fff, 0.16); }
+    .kf .kc-kort .kf-hvis .kd-h2 { margin-top: 0; }
+    .kf-top { grid-template-columns: minmax(0, 1fr); }
+    .kf-hjaelp, .kf-svar-tid { max-width: none; margin: func.units(4) 0 func.units(5); }
+    .kf-hjaelp { padding: func.units(3) func.units(4); }
+    .kf-hjaelp-titel { font-size: 1.6rem; margin-bottom: func.units(1); }
+    .kf-hjaelp .kf-hjaelp-tid { margin: 0; }
+    .kal { max-width: none; }
+    .kf .kc-kort .kf-forklaring { flex-direction: row; flex-wrap: wrap; gap: func.units(2) func.units(5); margin-top: func.units(4);
+        > span { width: auto; flex: 0 0 auto; display: inline-flex; align-items: center; margin: 0; } }
+    .kf .kc-kort .kf-hvis .kd-chips { display: grid; grid-template-columns: 1fr 1fr; gap: func.units(2); }
+    .kf .kc-kort .kf-hvis .kd-chip { white-space: nowrap; min-height: 44px; padding-left: func.units(3); padding-right: func.units(3); font-size: 1.5rem; }
+    .kf .kc-kort .kf-hvis .kd-chips > .kd-panel { grid-column: 1 / -1; }
+    .kf .kc-kort .kf-hvis .kd-kvittering { background: none; padding: 0; margin-top: func.units(4); flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 func.units(3);
+        .kd-kvittering-hvad { font-weight: 400; color: #C9D6E2; } }
+}
