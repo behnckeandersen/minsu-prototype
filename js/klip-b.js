@@ -329,12 +329,12 @@
           var f = forloeb, idx = f.indexOf(b), n = f[idx + 1];
           delete b.stopEfter;
           if (n && n.slags === "uddannelse" && !n.brugt) f.splice(idx + 1, 1);
-          lukHvis(); opdater("kd-tid-titel");
+          lukHvis(); opdater(fokusEfterFjern(), true);
         }));
       } else if (!b.afventer && !b.brugt) {
         li.appendChild(knap("×", "kd-fjern", function () {
           forloeb.splice(forloeb.indexOf(b), 1);
-          lukHvis(); opdater("kd-tid-titel");
+          lukHvis(); opdater(fokusEfterFjern(), true);
         }, "Fjern " + (b.slags === "uddannelse" ? lilleNavn(r.u) : b.slags === "pause" ? "pausen" : "forsinkelsen")));
       }
       ol.appendChild(li);
@@ -582,7 +582,7 @@
     k.appendChild(knap("Fortryd seneste", "function-link", function () {
       forloeb = kvittering.forrige;
       lukHvis();
-      opdater("kd-tid-titel");
+      opdater(fokusEfterFjern(), true);
       $("kd-status").textContent = "Ændringen er fortrudt.";
     }));
   }
@@ -607,7 +607,9 @@
   window.addEventListener("scroll", function () { if (rulVenter) return; rulVenter = true; requestAnimationFrame(function () { rulVenter = false; visBjaelke(); }); }, { passive: true });
 
   // ---------- Opdater ----------
-  function opdater(fokusId) {
+  // Efter fjern/fortryd: fokus bliver i listen og siden hopper ikke til toppen (Rasmus 8. dec.)
+  function fokusEfterFjern() { return "kd-plan-titel"; }
+  function opdater(fokusId, blivStaaende) {
     var nu = analyse(forloeb);
     var foer = kvittering ? analyse(kvittering.forrige) : null;
     tegnSvar(nu);
@@ -622,7 +624,10 @@
     if (kvittering) $("kd-status").textContent = kvittering.lyd || kvittering.tekst;
     if (fokusId) {
       var f = $(fokusId);
-      if (f) { if (!/^(INPUT|SELECT|BUTTON)$/.test(f.tagName) && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: fokusId === "kd-svar" }); }
+      if (f && f.offsetParent === null) f = $("kd-hvis-titel");  // listen er skjult (alt fjernet): fokus på "Afprøv en ændring"
+      if (f) { if (!/^(INPUT|SELECT|BUTTON|H2|H3)$/.test(f.tagName) && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1");
+        if (!f.hasAttribute("tabindex") && /^H[23]$/.test(f.tagName)) f.setAttribute("tabindex", "-1");
+        f.focus({ preventScroll: !!blivStaaende || fokusId === "kd-svar" }); }
     }
   }
 
