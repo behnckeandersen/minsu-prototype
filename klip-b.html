@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Dine SU-klip – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202612081917">
+  <link rel="stylesheet" href="css/minsu.css?v=202612082002">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -83,6 +83,12 @@
                 <p>Får du handicaptillæg eller forsørgertillæg som enlig forsørger, kan du få 12 ekstra klip. Ved sygdom og andre særlige forhold kan du søge om tillægsklip.</p>
               </div>
               <div id="kd-gitter" role="img"></div>
+              <!-- Under kalenderen (Rasmus 8. dec.): hjælp, når klippene ikke rækker, ellers svaret i tid -->
+              <div class="kf-hjaelp" id="muligheder" hidden>
+                <h3 class="kf-hjaelp-titel" id="muligheder-overskrift"></h3>
+                <div id="muligheder-indhold"></div>
+              </div>
+              <div class="kf-svar-tid" id="kf-svar-tid" hidden></div>
               </div>
                 <!-- Hvad nu hvis? Indgang efter situation -->
                 <section class="kd-hvis kf-hvis" aria-labelledby="kd-hvis-titel">
@@ -102,12 +108,7 @@
                   </div>
                 </section>
               </div>
-              <div class="kc-stub" id="kc-stub" hidden></div>
             </div>
-            <details class="kd-muligheder kf-muligheder" id="muligheder" hidden>
-              <summary id="muligheder-overskrift"></summary>
-              <div id="muligheder-indhold"></div>
-            </details>
           </section>
 
           <p class="sr-only" id="kd-status" aria-live="polite"></p>
@@ -130,13 +131,13 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202612081917"></script>
-  <script src="js/scenarie.js?v=202612081917"></script>
-  <script src="js/topnav.js?v=202612081917"></script>
-  <script src="data/uddannelser.js?v=202612081917"></script>
-  <script src="js/klip-regler.js?v=202612081917"></script>
+  <script src="data/freja.js?v=202612082002"></script>
+  <script src="js/scenarie.js?v=202612082002"></script>
+  <script src="js/topnav.js?v=202612082002"></script>
+  <script src="data/uddannelser.js?v=202612082002"></script>
+  <script src="js/klip-regler.js?v=202612082002"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
-  <script src="js/klip-b.js?v=202612081917"></script>
+  <script src="js/klip-b.js?v=202612082002"></script>
 </body>
 </html>

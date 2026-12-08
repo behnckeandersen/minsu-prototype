@@ -60,12 +60,15 @@
     return f.map(function (b) {
       var fra;
       if (b.slags === "uddannelse") {
+        var tidligst = { y: k.y, m: k.m };
         if (k.m > 8) k.y++;
         k.m = 8;
+        // Valgt startmåned (Rasmus 8. dec.): bruges, hvis den ikke ligger før den forrige klods slutter
+        if (b.start && noegle(b.start) >= noegle(tidligst)) k = { y: b.start.y, m: b.start.m };
         fra = { y: k.y, m: k.m };
         var n = b.stopEfter || katalog[b.uddannelseId].klip;
         k = frem(k, n);
-        return { fra: fra, antal: n };
+        return { fra: fra, antal: n, tidligst: tidligst };
       }
       fra = { y: k.y, m: k.m };
       k = frem(k, b.maaneder);
@@ -88,7 +91,7 @@
         else if (r.ugyldig) c = { t: "ugyldig", f: r.farve, titel: navn(r.u) + " · tæller ikke med" };
         else if (k < r.bruger) {
           var brugtNu = b.stopEfter ? b.stopEfter : (b.brugt || 0);
-          c = { t: k < brugtNu ? "brugt" : "plan", f: b.stopEfter ? "s" : r.farve, titel: navn(r.u) + (k < brugtNu ? " · klip brugt" : " · SU, 1 klip") };
+          c = { t: k < brugtNu ? "brugt" : "plan", f: b.stopEfter ? "s" : r.farve, afventer: !!b.afventer && k >= brugtNu, titel: navn(r.u) + (k < brugtNu ? " · klip brugt" : " · SU, 1 klip") };
           suSlut = n;
         } else {
           c = { t: "mangler", f: r.farve, titel: navn(r.u) + " · ingen klip tilbage" };
@@ -152,6 +155,7 @@
     var boks = $("muligheder");
     if (!res.mangler && !res.udenSU) { boks.hidden = true; return; }
     boks.hidden = false;
+    $("kf-svar-tid").hidden = true;
     $("muligheder-overskrift").textContent = res.mangler ? "Det kan du gøre, når klippene ikke rækker" : "Det kan du gøre, når du er forsinket";
     $("muligheder-indhold").innerHTML = '<ul>' +
       '<li><strong>Slutlån.</strong> Du kan låne i op til 24 måneder til at gøre din uddannelse færdig. Dit uddannelsessted skal bekræfte, at du kan blive færdig inden for den tid.</li>' +
@@ -188,18 +192,31 @@
     var tekstFoer = foer ? (foer.res.mangler ? "−" + foer.res.mangler : String(foer.res.tilbage)) : null;
     $("kf-tal").innerHTML = '<span>' + tekstNu + '</span> <b class="kf-tal-label">' + (a.res.mangler ? "klip for lidt" : "klip til overs") +
       '<small class="kf-tal-sub">efter forløbet' + (tekstFoer && tekstFoer !== tekstNu ? ' <em class="kf-foer">(før ' + tekstFoer + ')</em>' : '') + '</small></b>';
-    var html = '<div class="kc-gitter" aria-hidden="true">';
-    for (var i = 0; i < RAMME; i++) {
-      var d = nu.h[i];
-      var cls = d ? "kc-f-" + d.f + (d.brugt ? " kc-brugt" : "") + (d.afventer ? " kc-afventer" : "") : "kc-fri";
-      html += hulHtml(d, cls, gl && !ens(d, gl.h[i]), idagN);
+    // Kalender (Rasmus 8. dec.): én række pr. kalenderår, månederne øverst. Kun måneder i planen får en prik;
+    // klip, der ikke er planlagt, vises ikke. Måneder uden klip står i gitteret, hvor de hører til.
+    var ks = Object.keys(a.celler).map(Number);
+    var y0 = ks.length ? Math.floor(Math.min.apply(null, ks) / 12) : idag.y;
+    var y1 = ks.length ? Math.floor(Math.max.apply(null, ks) / 12) : idag.y;
+    var html = '<div class="kal" aria-hidden="true"><span></span>';
+    for (var m = 0; m < 12; m++) html += '<span class="kal-md">' + MDR_LANG[m].charAt(0).toUpperCase() + '</span>';
+    for (var y = y0; y <= y1; y++) {
+      html += '<span class="kal-aar">' + y + '</span>';
+      for (var mm = 0; mm < 12; mm++) {
+        var n = y * 12 + mm, c = a.celler[n], fc = c && c.f === "s" ? "stoppet" : c && c.f;
+        var t = mdKort(n) + (c ? " · " + c.titel : "");
+        if (!c || c.t === "pause") html += '<span class="kal-tom" title="' + esc(t) + '"></span>';
+        else if (c.t === "uden") html += '<span class="kal-tom kal-uden" title="' + esc(t) + '"></span>';
+        else if (c.t === "ugyldig") html += '<span class="kal-tom kal-ugyldig" title="' + esc(t) + '"></span>';
+        else if (c.t === "mangler") html += '<span class="kc-hul kc-mangler kc-f-' + fc + '" title="' + esc(t) + '"></span>';
+        else html += '<span class="kc-hul kc-f-' + fc + (c.t === "brugt" ? " kc-brugt" : "") + (c.afventer ? " kc-afventer" : "") + '" title="' + esc(t) + '"></span>';
+      }
     }
     html += '</div>';
     g.innerHTML = html;
-    var stub = $("kc-stub");
-    stub.hidden = !nu.m.length;
-    stub.innerHTML = nu.m.length ? '<div class="kc-stub-indhold"><p class="kc-stub-titel">Ikke dækket af dine klip</p><div class="kc-gitter kc-gitter-stub" aria-hidden="true">' +
-      nu.m.map(function (d, j) { return hulHtml(d, "kc-mangler kc-f-" + d.f, gl && !gl.m[j], -1); }).join("") + '</div></div>' : "";
+    // Svaret i tid under kalenderen, når klippene rækker (og man ikke er forsinket)
+    var ok = a.slut != null && !a.res.mangler && !a.res.udenSU;
+    $("kf-svar-tid").hidden = !ok;
+    if (ok) $("kf-svar-tid").innerHTML = '<p class="kf-svar-tid-titel">Dine klip rækker til hele forløbet' + (a.f.some(function (b) { return b.afventer; }) ? ', hvis din ansøgning bliver godkendt' : '') + '.</p><p>SU til og med ' + mdTekst(a.suSlut) + ' · færdig ' + mdTekst(a.slut) + '</p>';
     g.setAttribute("aria-label", "Klippekort med " + RAMME + " klip. " + beskrivTidslinje(a) + " " + (a.res.mangler ? klip(a.res.mangler) + " for lidt." : klip(a.res.tilbage) + " tilbage."));
     $("kd-preview-tag").hidden = true;  // F: ændringer markeres ikke (Rasmus 28. nov.)
 
@@ -217,6 +234,8 @@
     });
     if (RAMME - nu.h.length > 0) lis.push('<span><i class="kc-hul kc-fri"></i>' + (RAMME - nu.h.length) + ' ikke planlagt endnu</span>');
     if (nu.m.length) lis.push('<span><i class="kc-hul kc-mangler kc-f-' + nu.m[0].f + '"></i>' + nu.m.length + ' ikke dækket</span>');
+    var udenN = ks.filter(function (n) { return a.celler[n].t === "uden"; }).length;
+    if (udenN) lis.push('<span><i class="kal-tom kal-uden"></i>' + maaneder(udenN) + ' forsinket uden SU</span>');
     $("kd-forklaring").innerHTML = lis.join("");
   }
 
@@ -246,6 +265,20 @@
     b.addEventListener("click", fn);
     return b;
   }
+  // Startmåned (Rasmus 8. dec.): uddannelser starter typisk i september eller februar
+  function startVaelger(b, t) {
+    var id = "kd-start-" + b.id, w = el("span", "kd-start");
+    var valgt = noegle(t.fra), fra = noegle(t.tidligst), muligheder = [];
+    for (var n = fra; n <= fra + 48; n++) { var mo = n % 12; if (mo === 1 || mo === 8 || n === valgt) muligheder.push(n); }
+    w.innerHTML = '<label class="kd-start-label" for="' + id + '">Starter</label><select class="form-select kd-start-valg" id="' + id + '">' +
+      muligheder.map(function (n) { return '<option value="' + n + '"' + (n === valgt ? " selected" : "") + '>' + mdTekst(n) + '</option>'; }).join("") + '</select>';
+    w.querySelector("select").addEventListener("change", function (e) {
+      b.start = fraNoegle(+e.target.value);
+      $("kd-status").textContent = navn(katalog[b.uddannelseId]) + " starter nu i " + mdTekst(+e.target.value) + ".";
+      opdater(id);
+    });
+    return w;
+  }
   function tegnPlan(a) {
     var ol = $("kd-plan-liste");
     ol.innerHTML = "";
@@ -269,6 +302,7 @@
       }
       tekst.innerHTML = '<span class="kd-plan-navn">' + esc(titel) + (b.afventer ? ' <span class="badge badge-warning">Ansøgt</span>' : '') + '</span><span class="kd-plan-meta">' + esc(meta) + '</span>';
       li.appendChild(tekst);
+      if (b.slags === "uddannelse" && !b.stopEfter && !b.brugt && !b.afventer && !r.ugyldig) tekst.appendChild(startVaelger(b, t));
       if (!b.stopEfter && !r.ugyldig) tomListe.appendChild(el("li", "", titel + " · " + periode(t.fra, t.antal)));
       if (b.stopEfter) {
         li.appendChild(knap("Fortryd skiftet", "function-link", function () {
@@ -537,7 +571,7 @@
     tegnKvittering();
     tegnTidslinje(nu, foer);
     tegnPlan(nu);
-    tilpasListe($("kd-plan-liste"));
+    // Planlisten ruller ikke længere: med startfelterne skal hele listen kunne ses (Rasmus 8. dec.)
     if (kvittering) $("kd-status").textContent = kvittering.lyd || kvittering.tekst;
     if (fokusId) {
       var f = $(fokusId);
