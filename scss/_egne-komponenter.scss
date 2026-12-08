@@ -1766,7 +1766,8 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
     .kf-top { grid-template-columns: minmax(0, 1fr); }
     .kf-hjaelp, .kf-svar-tid { max-width: none; margin: func.units(4) 0 func.units(5); }
     .kf-hjaelp { padding: func.units(3) func.units(4); }
-    .kf-hjaelp-titel { font-size: 1.6rem; margin-bottom: func.units(1); }
+    // Overskriften siger det samme som linket: kun for skærmlæsere på desktop (Rasmus 8. dec.)
+    .kf-hjaelp-titel { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .kf-hjaelp .kf-hjaelp-tid { margin: 0; }
     .kal { max-width: none; }
     .kf .kc-kort .kf-forklaring { flex-direction: row; flex-wrap: wrap; gap: func.units(2) func.units(5); margin-top: func.units(4);
@@ -1777,3 +1778,5 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
     .kf .kc-kort .kf-hvis .kd-kvittering { background: none; padding: 0; margin-top: func.units(4); flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 func.units(3);
         .kd-kvittering-hvad { font-weight: 400; color: #C9D6E2; } }
 }
+
+.kf-mu-link { color: su.$su-blaa; white-space: nowrap; }

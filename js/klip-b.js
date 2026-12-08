@@ -153,10 +153,21 @@
   }
 
   // Mobil: kort sætning + "Læs mere". Desktop: den fulde tekst (detaljerne står åbne, uden "Læs mere").
+  // "Læs mere"-link til su.dk ved hver mulighed (Rasmus 8. dec.)
+  var SU_DK = {
+    "Slutlån": "https://www.su.dk/su-laan/slutlaan",
+    "Udvidelse af rammen": "https://www.su.dk/su/om-su-til-videregaaende-uddannelser/su-klippekort-til-videregaaende-uddannelser",
+    "Ekstra klip ved sygdom og andre særlige forhold": "https://www.su.dk/su/om-su-til-videregaaende-uddannelser/ekstra-su-klip-pga-sygdom-mv",
+    "Tal med en SU-vejleder": "https://www.su.dk/kontakt/kontakt-du-laeser-i-danmark/su-kontorerne-paa-uddannelsesstederne"
+  };
+  function laesMere(titel, tekst) {
+    return ' <a class="kf-mu-link" href="' + SU_DK[titel] + '" target="_blank" rel="noopener">' + tekst +
+      '<span class="sr-only"> om ' + titel.toLowerCase() + ' på su.dk (åbner i et nyt vindue)</span></a>';
+  }
   function mulighed(titel, kort, lang) {
-    if (!MOBIL.matches) return '<li><strong>' + titel + '.</strong> ' + lang + '</li>';
-    return '<li><strong>' + titel + '.</strong> <span class="kf-mu-kort">' + kort + '</span>' +
-      '<details class="kf-mu-mere"><summary>Læs mere<span class="sr-only"> om ' + titel.toLowerCase() + '</span></summary><span>' + lang + '</span></details></li>';
+    if (!MOBIL.matches) return '<li><strong>' + titel + '.</strong> ' + lang + laesMere(titel, "Læs mere") + '</li>';
+    // Mobil: kort tekst, og "Læs mere" går direkte til su.dk (to "Læs mere" efter hinanden var forvirrende)
+    return '<li><strong>' + titel + '.</strong> <span class="kf-mu-kort">' + kort + '</span>' + laesMere(titel, "Læs mere") + '</li>';
   }
   function aabnMere() {}
   var hjaelpAaben = false;
