@@ -589,11 +589,9 @@
 
   // ---------- Resultatbjælke (mobil): følger skærmen, når tallet er rullet ud af syne (Rasmus 8. dec.) ----------
   function tegnBjaelke(a) {
-    var tal = a.res.mangler ? "−" + a.res.mangler + " klip for lidt" : a.res.tilbage + " klip til overs";
-    var tid = a.res.mangler ? "Klippene slipper op i " + mdTekst(a.opbrugt) : a.suSlut ? "SU til og med " + mdTekst(a.suSlut) : "";
-    if (a.res.udenSU && !a.res.mangler) tid = maaneder(a.res.udenSU) + " uden SU";
+    // Uden minus (Rasmus 8. dec.: "for lidt" er allerede negativt). Ingen linje med tid.
+    var tal = a.res.mangler ? a.res.mangler + " klip for lidt" : a.res.tilbage + " klip til overs";
     $("kf-bund-tal").textContent = tal;
-    $("kf-bund-tid").textContent = tid;
     $("kf-bund-hjaelp").hidden = !(a.res.mangler || a.res.udenSU);
     visBjaelke();
   }
