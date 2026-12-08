@@ -1691,7 +1691,41 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
     @include mixins.media-breakpoint-up(lg) { max-width: 640px; }
     p { margin: 0; color: #C9D6E2; } .kf-svar-tid-titel { color: #fff; font-weight: 700; margin-bottom: func.units(1); }
 }
-// Startmåned i planlisten
-.kd-start { display: flex; align-items: center; gap: func.units(2); margin-top: func.units(2); }
-.kd-start-label { font-size: 1.4rem; margin: 0; }
-.kd-start .kd-start-valg { width: auto; max-width: none; min-width: 19rem; margin: 0; padding-top: 6px; padding-bottom: 6px; min-height: 40px; }
+// Startmåned i planlisten: "Starter september 2028 · Ret" + små piller (Rasmus 8. dec.)
+.kd-start { margin-top: func.units(1); }
+.kd-start-linje { margin: 0; font-size: 1.4rem; color: #C9D6E2; }
+.kf .kc-kort .kf-hvis .kf-hvis-plan .kd-plan-punkt .kd-start .function-link.kd-start-ret {
+    display: inline; flex-basis: auto; min-height: 0; padding: 0; font-size: 1.4rem; }
+.kd-start-piller { display: flex; flex-wrap: wrap; gap: func.units(2); margin-top: func.units(2); }
+.kd-start-pille {
+    font: inherit; font-size: 1.4rem; font-weight: 600; color: #fff; cursor: pointer;
+    background: transparent; border: 1px solid rgba(#fff, 0.4); border-radius: 999px; min-height: 36px; padding: 4px 14px;
+    &:hover { background: rgba(#fff, 0.1); border-color: #fff; }
+    &:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    &[aria-pressed="true"] { background: #fff; color: $kc-kort; border-color: #fff; }
+}
+// Hjælpeboksen: konsekvensen i tid øverst
+.kf-hjaelp-tid { margin: func.units(2) 0 0; font-weight: 600; }
+// Mobil: de fire knapper som korte piller i 2 × 2 (Rasmus 8. dec.)
+.kd-chip-kort { display: none; }
+@include mixins.media-breakpoint-down(md) {
+    .kf .kc-kort .kf-hvis .kd-chips { display: grid; grid-template-columns: 1fr 1fr; gap: func.units(2); }
+    .kf .kc-kort .kf-hvis .kd-chip { text-align: center; min-height: 44px; padding: func.units(1) func.units(2); }
+    .kd-chip-lang { display: none; }
+    .kd-chip-kort { display: inline; }
+}
+// Mobil: resultatbjælke i bunden, når tallet er rullet ud af syne
+.kf-bund {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+    display: flex; align-items: center; gap: func.units(3);
+    padding: func.units(2) func.units(4) calc(#{func.units(2)} + env(safe-area-inset-bottom));
+    background: $kc-kort; color: #fff; box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+    &[hidden] { display: none; }
+    button { font: inherit; cursor: pointer; background: none; border: 0; color: #fff; min-height: 44px; padding: 0;
+        &:focus { outline: none; } &:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } }
+}
+.kf-bund-op { flex: 1 1 auto; min-width: 0; text-align: left; line-height: 1.3;
+    strong { display: block; font-size: 1.6rem; } span { display: block; font-size: 1.3rem; color: #C9D6E2; } }
+.kf-bund-hjaelp { flex: none; font-weight: 600; text-decoration: underline; font-size: 1.4rem; }
+body.kf-bund-vist { padding-bottom: 72px; }
+.kd-start-ret { &:focus { outline: none; } &:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } }

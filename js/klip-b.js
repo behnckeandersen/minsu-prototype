@@ -157,7 +157,9 @@
     boks.hidden = false;
     $("kf-svar-tid").hidden = true;
     $("muligheder-overskrift").textContent = res.mangler ? "Det kan du gøre, når klippene ikke rækker" : "Det kan du gøre, når du er forsinket";
-    $("muligheder-indhold").innerHTML = '<ul>' +
+    var a = analyse(forloeb);
+    $("muligheder-indhold").innerHTML = '<p class="kf-hjaelp-tid">' + (res.mangler ? "Dine klip slipper op i " + mdTekst(a.opbrugt) + ". " : "") +
+      maaneder(a.udenSU) + " uden SU" + (a.slut ? ", færdig " + mdTekst(a.slut) : "") + ".</p><ul>" +
       '<li><strong>Slutlån.</strong> Du kan låne i op til 24 måneder til at gøre din uddannelse færdig. Dit uddannelsessted skal bekræfte, at du kan blive færdig inden for den tid.</li>' +
       (res.udenSU ? '<li><strong>Ekstra klip ved sygdom og andre særlige forhold.</strong> Er du forsinket af for eksempel sygdom, kan du søge om ekstra klip.</li>' : '') +
       (res.mangler ? '<li><strong>Udvidelse af rammen.</strong> Nogle forløb er normeret til mere end 58 måneder i alt, for eksempel medicin. Så kan rammen blive udvidet.</li>' : '') +
@@ -265,18 +267,36 @@
     b.addEventListener("click", fn);
     return b;
   }
-  // Startmåned (Rasmus 8. dec.): uddannelser starter typisk i september eller februar
+  // Startmåned (Rasmus 8. dec.): "Starter september 2028 · Ret". Ret folder små pilleknapper ud (ingen dropdown).
+  var retStart = null;  // id på den klods, hvis start er ved at blive rettet
   function startVaelger(b, t) {
-    var id = "kd-start-" + b.id, w = el("span", "kd-start");
-    var valgt = noegle(t.fra), fra = noegle(t.tidligst), muligheder = [];
-    for (var n = fra; n <= fra + 48; n++) { var mo = n % 12; if (mo === 1 || mo === 8 || n === valgt) muligheder.push(n); }
-    w.innerHTML = '<label class="kd-start-label" for="' + id + '">Starter</label><select class="form-select kd-start-valg" id="' + id + '">' +
-      muligheder.map(function (n) { return '<option value="' + n + '"' + (n === valgt ? " selected" : "") + '>' + mdTekst(n) + '</option>'; }).join("") + '</select>';
-    w.querySelector("select").addEventListener("change", function (e) {
-      b.start = fraNoegle(+e.target.value);
-      $("kd-status").textContent = navn(katalog[b.uddannelseId]) + " starter nu i " + mdTekst(+e.target.value) + ".";
-      opdater(id);
-    });
+    var w = el("div", "kd-start"), valgt = noegle(t.fra), fra = noegle(t.tidligst);
+    var linje = el("p", "kd-start-linje");
+    linje.appendChild(document.createTextNode("Starter " + mdTekst(valgt) + " · "));
+    var aaben = retStart === b.id;
+    var ret = knap(aaben ? "Luk" : "Ret", "function-link kd-start-ret", function () {
+      retStart = aaben ? null : b.id; opdater("kd-start-ret-" + b.id);
+    }, (aaben ? "Luk valg af start for " : "Ret start for ") + lilleNavn(katalog[b.uddannelseId]));
+    ret.id = "kd-start-ret-" + b.id;
+    ret.setAttribute("aria-expanded", aaben ? "true" : "false");
+    linje.appendChild(ret);
+    w.appendChild(linje);
+    if (aaben) {
+      var muligheder = [];
+      for (var n = fra; n <= fra + 36 && muligheder.length < 5; n++) { var mo = n % 12; if (mo === 1 || mo === 8 || n === valgt) muligheder.push(n); }
+      var r = el("div", "kd-start-piller"); r.setAttribute("role", "group"); r.setAttribute("aria-label", "Vælg start");
+      muligheder.forEach(function (n) {
+        var pb = knap(mdKort(n), "kd-start-pille", function () {
+          if (n === valgt) { retStart = null; opdater("kd-start-ret-" + b.id); return; }
+          b.start = fraNoegle(n); retStart = null;
+          $("kd-status").textContent = navn(katalog[b.uddannelseId]) + " starter nu i " + mdTekst(n) + ".";
+          opdater("kd-start-ret-" + b.id);
+        }, mdTekst(n));
+        pb.setAttribute("aria-pressed", n === valgt ? "true" : "false");
+        r.appendChild(pb);
+      });
+      w.appendChild(r);
+    }
     return w;
   }
   function tegnPlan(a) {
@@ -346,17 +366,20 @@
   }
 
   var SITUATIONER = [
-    { type: "skift", tekst: "Skift uddannelse" },
-    { type: "kandidat", tekst: "Tilføj en kandidat" },
-    { type: "pause", tekst: "Hold pause eller orlov" },
-    { type: "forsinkelse", tekst: "Tilføj en forsinkelse" }
+    { type: "skift", tekst: "Skift uddannelse", kort: "Skift" },
+    { type: "kandidat", tekst: "Tilføj en kandidat", kort: "Kandidat" },
+    { type: "pause", tekst: "Hold pause eller orlov", kort: "Pause" },
+    { type: "forsinkelse", tekst: "Tilføj en forsinkelse", kort: "Forsinkelse" }
   ];
   // Mobil: panelet folder sig ud lige under den knap, man trykker på (Rasmus 28. nov.). Desktop: under alle fire.
   var MOBIL = window.matchMedia("(max-width: 991.98px)");
   function placerPanel() {
     var c = $("kd-chips"), p = $("kd-panel"), aaben = c.querySelector(".kd-chip-aaben");
-    if (MOBIL.matches && aaben) aaben.insertAdjacentElement("afterend", p);
-    else c.insertAdjacentElement("afterend", p);
+    c.insertAdjacentElement("afterend", p);  // mobil: knapperne står i 2 × 2, panelet lige under dem
+    // Mobil: hjælpeboksen står efter planlisten, så knapperne kommer tættere på resultatet (Rasmus 8. dec.)
+    var mu = $("muligheder");
+    if (MOBIL.matches) { var k = $("kd-kvittering"); (k || $("kf-hvis-plan")).insertAdjacentElement("afterend", mu); }
+    else $("kd-gitter").insertAdjacentElement("afterend", mu);
   }
   function tegnChips() {
     var c = $("kd-chips");
@@ -365,7 +388,10 @@
     SITUATIONER.forEach(function (s) {
       if (s.type === "skift" && igang() < 0) return;
       var aaben = hvis && hvis.type === s.type;
-      var b = el("button", "kd-chip" + (aaben ? " kd-chip-aaben" : ""), s.tekst);
+      // Mobil: korte piller i 2 × 2 (Rasmus 8. dec.); det fulde navn er knappens tilgængelige navn
+      var b = el("button", "kd-chip" + (aaben ? " kd-chip-aaben" : ""));
+      b.innerHTML = '<span class="kd-chip-lang">' + s.tekst + '</span><span class="kd-chip-kort" aria-hidden="true">' + s.kort + '</span>';
+      b.setAttribute("aria-label", s.tekst);
       b.type = "button";
       b.setAttribute("aria-expanded", aaben ? "true" : "false");
       b.setAttribute("aria-controls", "kd-panel");
@@ -551,7 +577,7 @@
     kvittering.lyd = kvittering.tekst + " " + linjer.join(" ");
     var tk = el("div", "kd-kvittering-tekst");
     tk.appendChild(el("p", "kd-kvittering-hvad", kvittering.tekst));
-    tk.appendChild(el("p", "kd-kvittering-konsekvens", linjer.join(" ")));
+    // Kort kvittering (Rasmus 8. dec.): resultatet står i kortet og i bjælken. Konsekvensen læses stadig op.
     k.appendChild(tk);
     k.appendChild(knap("Fortryd seneste", "function-link", function () {
       forloeb = kvittering.forrige;
@@ -560,6 +586,27 @@
       $("kd-status").textContent = "Ændringen er fortrudt.";
     }));
   }
+
+  // ---------- Resultatbjælke (mobil): følger skærmen, når tallet er rullet ud af syne (Rasmus 8. dec.) ----------
+  function tegnBjaelke(a) {
+    var tal = a.res.mangler ? "−" + a.res.mangler + " klip for lidt" : a.res.tilbage + " klip til overs";
+    var tid = a.res.mangler ? "Klippene slipper op i " + mdTekst(a.opbrugt) : a.suSlut ? "SU til og med " + mdTekst(a.suSlut) : "";
+    if (a.res.udenSU && !a.res.mangler) tid = maaneder(a.res.udenSU) + " uden SU";
+    $("kf-bund-tal").textContent = tal;
+    $("kf-bund-tid").textContent = tid;
+    $("kf-bund-hjaelp").hidden = !(a.res.mangler || a.res.udenSU);
+    visBjaelke();
+  }
+  function visBjaelke() {
+    var bund = $("kf-bund"), t = $("kf-tal").getBoundingClientRect(), kort = $("kc-kort").getBoundingClientRect();
+    var vis = MOBIL.matches && t.bottom < 0 && kort.bottom > 120;
+    bund.hidden = !vis;
+    document.body.classList.toggle("kf-bund-vist", vis);
+  }
+  $("kf-bund-op").addEventListener("click", function () { $("kc-kort").scrollIntoView({ block: "start" }); $("kd-tid-titel").focus({ preventScroll: true }); });
+  $("kf-bund-hjaelp").addEventListener("click", function () { var m = $("muligheder"); m.setAttribute("tabindex", "-1"); m.scrollIntoView({ block: "center" }); m.focus({ preventScroll: true }); });
+  var rulVenter = false;
+  window.addEventListener("scroll", function () { if (rulVenter) return; rulVenter = true; requestAnimationFrame(function () { rulVenter = false; visBjaelke(); }); }, { passive: true });
 
   // ---------- Opdater ----------
   function opdater(fokusId) {
@@ -571,6 +618,8 @@
     tegnKvittering();
     tegnTidslinje(nu, foer);
     tegnPlan(nu);
+    placerPanel();
+    tegnBjaelke(nu);
     // Planlisten ruller ikke længere: med startfelterne skal hele listen kunne ses (Rasmus 8. dec.)
     if (kvittering) $("kd-status").textContent = kvittering.lyd || kvittering.tekst;
     if (fokusId) {
