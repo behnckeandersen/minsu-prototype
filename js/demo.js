@@ -12,9 +12,9 @@
   // ---------- Bar ----------
   var bar = document.createElement("nav");
   bar.className = "demo-bar";
-  bar.setAttribute("aria-label", "Demo: vælg tidspunkt i Frejas forløb");
+  bar.setAttribute("aria-label", "Demo: skift scenarie");
   bar.innerHTML = '<div class="container demo-bar-in">' +
-    '<span class="demo-bar-mrk">Frejas forløb</span>' +
+    '<span class="demo-bar-mrk">Skift scenarie</span>' +
     '<ul class="demo-faner no-max-width">' + SC.map(function (s, i) {
       var on = i + 1 === nr;
       return '<li><a class="demo-fane' + (on ? ' aktiv' : '') + '" href="' + url(i + 1) + '"' + (on ? ' aria-current="true"' : '') + '>' + (i + 1) + '. ' + s.bar + '</a></li>';

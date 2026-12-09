@@ -50,6 +50,7 @@
   var skjul;
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
+    besked.classList.toggle("vis", false);  // klik et andet sted skjuler beskeden
     if (!a) return;
     var id = a.getAttribute("href").slice(1);
     if (!id || document.getElementById(id)) return;
