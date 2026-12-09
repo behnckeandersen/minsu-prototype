@@ -1848,3 +1848,14 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
 }
 .fb .fb-mdr > li { list-style: none; &::before, &::marker { content: none; display: none; } }
 .fb .kc-kort .kf-hvis .kd-kvittering .kd-kvittering-tekst { flex: 1 1 100%; min-width: 0; p { white-space: normal; } }
+
+// Ansøgning (Rasmus 9. dec., efter brugertesten): det aktive trin skal være meget tydeligt.
+// Mørkeblå fra værktøjskortet og hvid tekst; prikken fyldt, så det ikke ligner de kommende trin.
+.ans-vej .ans-trin-nu .ans-trin-indhold {
+    background: linear-gradient(140deg, $kc-kort 0%, $kc-kort2 100%); box-shadow: 0 6px 18px rgba(20, 34, 46, 0.25); color: #fff;
+    .ans-trin-naar, .ans-trin-titel, .ans-trin-tekst { color: #fff; }
+    .ans-trin-naar { color: #DCE6EF; }
+    .ans-badge { background: #fff; color: $kc-kort; font-weight: 700; border: 0; }
+}
+.ans-vej .ans-trin-nu .ans-trin-prik { background: $kc-kort; border-color: $kc-kort; box-shadow: 0 0 0 5px rgba($kc-kort, 0.2);
+    position: relative; &::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; } }
