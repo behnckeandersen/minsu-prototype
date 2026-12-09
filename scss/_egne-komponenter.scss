@@ -1658,7 +1658,7 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
 .forside { background: #F3F4F6; }
 .forside-top { background: su.$su-blaagraa; padding: func.units(7) 0 func.units(8); }
 .forside .fokus-side { background: #fff; border-radius: func.border-radius('medium'); padding: func.units(2) func.units(4) func.units(4);
-    ul.overblik-liste { margin-top: 0; border-top: 0; }
+    ul.overblik-liste { margin-top: 0; border-top: 0; > li:last-child { border-bottom: 0; } }
     @include mixins.media-breakpoint-down(md) { margin-top: func.units(4); } }
 .forside .genveje { border-bottom: 0; padding-top: func.units(7); padding-bottom: 0; }
 // Genveje på desktop: to centrerede linjer, 5 øverst og 3 nederst (Rasmus 9. dec.).
