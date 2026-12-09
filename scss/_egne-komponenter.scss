@@ -999,21 +999,20 @@ a.forside-kort {
 // ------------------------------------------------------------
 // Forsidens personlige overblik (version 2): ét fokuskort + en liste
 // ------------------------------------------------------------
+// 9. dec.: samme mørkeblå flade som værktøjskortene (klip, fribeløb), i alle scenarier.
 .fokus {
-    background: su.$su-blaa;
+    background: linear-gradient(135deg, #14222E 0%, #22415C 100%);
     color: #fff;
     border-radius: func.border-radius('medium');
     padding: func.units(5);
-    &.fokus-advar { background: su.$su-orange-darker; }
     a { color: #fff; }
     a:focus { outline-color: #fff; }
 }
-.fokus-sub { margin: 0; color: #D4DCE2; font-size: 1.5rem; }
-.fokus-advar .fokus-sub { color: #F6E3D6; }
+.fokus-sub { margin: 0; color: #C9D6E2; font-size: 1.5rem; }
 .fokus-titel { margin: func.units(1) 0 0; color: #fff; font-size: 2.4rem; line-height: 1.2;
     @include mixins.media-breakpoint-up(md) { font-size: 3.2rem; } }
 .fokus-tekst { margin: func.units(3) 0 0; color: #fff; max-width: 60ch; }
-.fokus-note { margin: func.units(2) 0 0; font-size: 1.4rem; color: #F6E3D6; }
+.fokus-note { margin: func.units(2) 0 0; font-size: 1.4rem; color: #C9D6E2; }
 .fokus-link { margin: func.units(4) 0 0; font-weight: 600; }
 // Hele kortet er klikbart (Rasmus 30. nov.): linkets flade dækker kortet, så der stadig kun er ét link at tabbe til.
 .fokus.fokus-klik { position: relative; cursor: pointer; transition: filter 0.15s ease;
@@ -1021,14 +1020,25 @@ a.forside-kort {
     &:focus-within { outline: 3px solid su.$su-blaa; outline-offset: 3px; }
     .fokus-link a { position: static; &:focus { outline: none; }
         &::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; } } }
-.fokus-bar { height: 14px; border-radius: 7px; background: rgba(#fff, 0.3); overflow: hidden; margin-top: func.units(4);
-    i { display: block; height: 100%; background: #F5C400; border-radius: 7px; } }
+// Fribeløb i fokus: ringen fra fribeløbssiden (samme farver), mindre.
+.fokus-fb { display: flex; align-items: center; gap: func.units(5); margin-top: func.units(4);
+    @include mixins.media-breakpoint-down(sm) { flex-direction: column; align-items: flex-start; gap: func.units(4); } }
+.fokus-ring { position: relative; flex: 0 0 auto; width: 136px; height: 136px;
+    svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    circle { fill: none; stroke-width: 9; }
+    .fb-ring-bund { stroke: rgba(#fff, 0.14); }
+    .fb-ring-tjent { stroke: #E3A27A; }
+    .fb-ring-over { stroke: #FF6B4A; } }
+.fokus-ring-midt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    b { font-size: 3.2rem; line-height: 1; color: #fff; }
+    span { margin-top: 2px; font-size: 1.3rem; line-height: 1.2; color: #C9D6E2; } }
+.fokus-fb-tekst { flex: 1 1 auto; min-width: 0; .fokus-tekst { margin-top: 0; } }
 ol.fokus-trin {
     list-style: none; margin: func.units(4) 0 0; padding: 0;
     > li { position: relative; margin: 0; padding: 0 0 func.units(3) 28px; color: #fff;
         &::before { content: none !important; }
         > span[aria-hidden] { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #D4DCE2; }
-        &.ok > span[aria-hidden] { background: #7FD19B; border-color: #7FD19B; }
+        &.ok > span[aria-hidden] { background: #A8C3B5; border-color: #A8C3B5; }
         &.nu { font-weight: 700; }
         &.nu > span[aria-hidden] { background: #fff; border-color: #fff; box-shadow: 0 0 0 4px rgba(#fff, 0.3); }
         &:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 22px; bottom: 0; width: 2px; background: rgba(#fff, 0.35); }
@@ -1651,6 +1661,13 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
     ul.overblik-liste { margin-top: 0; border-top: 0; }
     @include mixins.media-breakpoint-down(md) { margin-top: func.units(4); } }
 .forside .genveje { border-bottom: 0; padding-top: func.units(7); padding-bottom: 0; }
+// Genveje på desktop: to centrerede linjer, 5 øverst og 3 nederst (Rasmus 9. dec.).
+// Et tomt flex-element i fuld bredde (ul::before, order 1) tvinger linjeskiftet efter femte genvej.
+@include mixins.media-breakpoint-up(lg) {
+    .forside ul.genveje-liste { flex: 1 1 auto; justify-content: center; row-gap: func.units(3);
+        &::before { content: ""; flex-basis: 100%; order: 1; height: 0; }
+        > li:nth-child(n+6) { order: 2; } }
+}
 .forside .genvej { background: #fff;
     &:hover, &:focus { background: su.$su-blaa; color: #fff; } }
 .forside .sit-kort { background: #fff; box-shadow: 0 1px 2px rgba(#000, 0.06);

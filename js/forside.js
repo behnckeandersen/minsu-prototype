@@ -51,11 +51,14 @@
       }).join("") + '</ol>' +
       '<p class="fokus-link"><a href="ansoegning.html">Se alle trin</a></p>';
   } else if (fokusType === "fribeloeb") {
-    fokus.classList.add("fokus-advar");
+    var pct = Math.round(andel * 100), r = 44, omk = 2 * Math.PI * r, del = Math.min(1, andel);
+    var ring = '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="fb-ring-bund" cx="50" cy="50" r="' + r + '"/>' +
+      '<circle class="' + (andel > 1 ? 'fb-ring-over' : 'fb-ring-tjent') + '" cx="50" cy="50" r="' + r + '" stroke-dasharray="' + (omk * del).toFixed(2) + ' ' + omk.toFixed(2) + '"/></svg>' +
+      '<div class="fokus-ring-midt"><b>' + pct + ' %</b><span>brugt</span></div>';
     html = '<p class="fokus-sub">Fribeløb ' + ind.aar + '</p><h2 class="fokus-titel" id="fokus-titel">Du kan tjene ' + kr(Math.max(0, loft - tjent)) + ' mere i år</h2>' +
-      '<div class="fokus-bar" role="img" aria-label="' + Math.round(andel * 100) + ' procent af dit fribeløb er brugt"><i style="width:' + Math.min(100, andel * 100).toFixed(1) + '%"></i></div>' +
-      '<p class="fokus-tekst">Du har tjent ' + kr(tjent) + ' af ' + kr(loft) + ' (' + Math.round(andel * 100) + ' %). Tjener du mere, skal du betale noget af din SU tilbage.</p>' +
-      '<p class="fokus-note">Din løn efter AM-bidrag, fra eIndkomst. Beregnet med satserne for ' + FR.satsAar + '.</p>' +
+      '<div class="fokus-fb"><div class="fokus-ring" role="img" aria-label="' + pct + ' procent af dit fribeløb er brugt">' + ring + '</div>' +
+      '<div class="fokus-fb-tekst"><p class="fokus-tekst">Du har tjent ' + kr(tjent) + ' af ' + kr(loft) + ' i år. Tjener du mere, skal du betale noget af din SU tilbage.</p>' +
+      '<p class="fokus-note">Din løn efter AM-bidrag, fra eIndkomst. Beregnet med satserne for ' + FR.satsAar + '.</p></div></div>' +
       '<p class="fokus-link"><a href="fribeloeb.html">Se dit fribeløb</a></p>';
   } else {
     html = '<p class="fokus-sub">Næste udbetaling</p><h2 class="fokus-titel" id="fokus-titel">' + (u.beloeb ? kr(u.beloeb) : kort(dato(u.dato))) + '</h2>' +
