@@ -1780,3 +1780,71 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
 }
 
 .kf-mu-link { color: su.$su-blaa; white-space: nowrap; }
+
+// ------------------------------------------------------------
+// Fribeløb, version 9. dec. (Rasmus): Skatteguidens elementer i klipværktøjets mørke kort
+// ------------------------------------------------------------
+.fb-snap { display: block; }
+@include mixins.media-breakpoint-up(lg) { .fb-snap { display: block; } }
+.fb-snap .kd-svar-tekst { margin: func.units(2) 0 0; }
+.fb-top { display: flex; align-items: center; gap: func.units(7); margin-top: func.units(4);
+    @include mixins.media-breakpoint-down(md) { flex-direction: column; align-items: stretch; gap: func.units(5); } }
+.fb-ring { position: relative; flex: 0 0 auto; width: 220px; height: 220px;
+    @include mixins.media-breakpoint-down(md) { width: 200px; height: 200px; margin: 0 auto; }
+    svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    circle { fill: none; stroke-width: 8; }
+    .fb-ring-bund { stroke: rgba(#fff, 0.14); }
+    .fb-ring-tjent { stroke: map-get($kf-farver, 1); }
+    .fb-ring-forv { stroke: rgba(map-get($kf-farver, 1), 0.45); }
+    .fb-ring-over { stroke: $kc-mangler; } }
+.fb-ring-midt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    b { font-size: 4.8rem; line-height: 1; color: #fff; }
+    span { margin-top: func.units(1); max-width: 12rem; font-size: 1.4rem; line-height: 1.3; color: #C9D6E2; } }
+.fb-tal { flex: 1 1 auto; min-width: 0; }
+.fb-blok + .fb-blok { margin-top: func.units(4); padding-top: func.units(4); border-top: 1px solid rgba(#fff, 0.16); }
+.fb-blok-l { margin: 0; font-size: 1.5rem; color: #C9D6E2; }
+.fb-blok-s { margin: 2px 0 0; font-size: 4rem; font-weight: 700; line-height: 1.15; color: #fff;
+    @include mixins.media-breakpoint-down(md) { font-size: 3.2rem; }
+    .kf-foer { display: block; font-size: 1.4rem; font-weight: 400; font-style: normal; color: #C9D6E2; }
+    &.fb-over { color: #FFB4A3; } }
+.fb-blok-f { margin: 2px 0 0; font-size: 1.4rem; color: #C9D6E2; }
+.fb-ret { font: inherit; color: #fff; text-decoration: underline; background: none; border: 0; padding: 0; cursor: pointer;
+    &:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } }
+.fb-timer-ret-felt { margin-top: func.units(2); .form-label { color: #fff; font-size: 1.4rem; } .form-input { max-width: 14rem; } }
+.fb .kf-hjaelp, .fb .kf-svar-tid { max-width: none; margin: func.units(6) 0 0; }
+.fb .kf-hjaelp { padding: func.units(3) func.units(4); }
+.fb .kf-hjaelp .kf-hjaelp-tid { margin: 0; font-weight: 400; }
+// Månedskalenderen
+.fb .fb-mdr { list-style: none; padding: 0; margin: func.units(6) 0 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; max-width: none;
+    @include mixins.media-breakpoint-up(md) { gap: 10px; } }
+.fb .fb-md { display: block; text-align: center; margin: 0; padding: 0; }
+.fb-md-knap { display: block; width: 100%; font: inherit; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 8px;
+    &:hover .fb-prik { box-shadow: 0 0 0 3px rgba(#fff, 0.35); }
+    &:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } }
+.fb .fb-md-navn { display: block; font-size: 1.3rem; font-weight: 600; color: #C9D6E2; }
+.fb-prik { display: block; aspect-ratio: 1; width: 100%; max-width: 34px; margin: 6px auto 0; border-radius: 50%; }
+.fb-prik-su { background: map-get($kf-farver, 2); }
+.fb-prik-fravalgt { background: transparent; box-shadow: inset 0 0 0 2.5px map-get($kf-farver, 1); }
+.fb-prik-udenfor { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(#C9D6E2, 0.5); }
+.fb-md-ude .fb-prik { opacity: 0.4; }
+.fb .fb-leg { flex-direction: row; flex-wrap: wrap; gap: func.units(2) func.units(5); margin-top: func.units(3);
+    > span { display: inline-flex; align-items: center; gap: func.units(2); }
+    .fb-prik { width: 14px; height: 14px; margin: 0; flex: none; } }
+// Opgørelsen
+.fb-op-titel { margin: 0 0 func.units(2); color: #fff; font-size: 2rem; }
+.fb-op { margin-bottom: func.units(7);
+    p { margin: 0 0 func.units(3); color: #C9D6E2; max-width: none; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: func.units(2) 0; border-top: 1px solid rgba(#fff, 0.16); color: #fff; }
+    td:last-child { text-align: right; white-space: nowrap; padding-left: func.units(3); }
+    .fb-op-sum td { font-weight: 700; border-bottom: 1px solid rgba(#fff, 0.16); }
+    .fb-op-sum td:last-child { color: map-get($kf-farver, 2); }
+    .fb-op-sum.fb-over td:last-child { color: #FFB4A3; } }
+.fb .kc-kort .kf-hvis .kf-hvis-tom { border-top: 0; padding-top: 0; }
+.fb .kc-kort .kf-hvis .kf-hvis-tom .kd-panel-hint { color: #C9D6E2; font-size: 1.4rem; }
+@include mixins.media-breakpoint-down(md) {
+    .fb .kc-kort .kf-hvis .kd-chip { text-align: center; }
+    .fb .kc-kort .kf-hvis { margin-top: func.units(6); }
+}
+.fb .fb-mdr > li { list-style: none; &::before, &::marker { content: none; display: none; } }
+.fb .kc-kort .kf-hvis .kd-kvittering .kd-kvittering-tekst { flex: 1 1 100%; min-width: 0; p { white-space: normal; } }

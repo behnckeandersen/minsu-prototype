@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Dit fribeløb – minSU (prototype)</title>
-  <link rel="stylesheet" href="css/minsu.css?v=202612082116">
+  <link rel="stylesheet" href="css/minsu.css?v=202612090656">
 </head>
 <body>
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -36,49 +36,60 @@
         <section class="kf-snap fb-snap" aria-labelledby="fb-snap-titel">
           <p class="kd-svar-dato" id="fb-dato"></p>
           <h2 class="kd-svar-titel" id="fb-snap-titel"></h2>
-          <div class="kf-bar" id="fb-bar" aria-hidden="true"><i></i></div>
-          <div class="kf-skala" aria-hidden="true"><span>0 kr.</span><span id="fb-skala-maks"></span></div>
-          <p class="kd-svar-tekst" id="fb-snap-tekst"></p>
+          <p class="kd-svar-tekst" id="fb-snap-tekst" hidden></p>
           <p class="fb-kilde" id="fb-kilde"></p>
-          <dl class="kd-tal" id="fb-snap-tal"></dl>
         </section>
 
+        <!-- Version 9. dec. (Rasmus): Skatteguidens elementer (ring, "så meget mere", timer, opgørelse, månedskalender)
+             i klipværktøjets mørke kort, med konsekvensen i en hvid boks under tallene -->
         <div class="kd ke kf fb" id="fb">
           <div class="kf-intro">
             <div class="kd-tid-top">
               <h2 class="kf-vt-titel" id="fb-vt-titel" tabindex="-1">Afprøv resten af året</h2>
             </div>
-            <p class="kf-vt-intro kf-vt-intro-tid">Læg din forventede løn ind, eller se, hvad det betyder at fravælge SU i en måned. Det ændrer ikke din SU.</p>
+            <p class="kf-vt-intro kf-vt-intro-tid">Fravælg SU i en måned, eller læg din forventede løn ind. Det ændrer ikke din SU.</p>
           </div>
 
           <section class="kd-tid vc" aria-label="Din indtjening">
             <div class="kc-kort" id="fb-kort">
               <div class="kf-kort-grid">
                 <div class="kf-kort-venstre">
-                  <div class="kf-top">
-                    <div class="kf-top-venstre">
-                      <div class="kf-navnelinje">
-                        <span class="kc-navn" id="fb-navn">Min indtjening</span>
-                        <button type="button" class="kc-ramme" id="fb-ramme-knap" aria-expanded="false" aria-controls="fb-ramme-forklaring">Fribeløb <span aria-hidden="true">ⓘ</span><span class="sr-only">: hvordan regnes det?</span></button>
-                      </div>
-                      <p class="kc-tal" id="fb-tal"></p>
-                      <p class="kg-tid" id="fb-tid"></p>
-                    </div>
-                    <div class="kc-forklaring kf-forklaring" id="fb-forklaring" aria-hidden="true"></div>
+                  <div class="kf-navnelinje">
+                    <span class="kc-navn" id="fb-navn">Min indtjening</span>
+                    <button type="button" class="kc-ramme" id="fb-ramme-knap" aria-expanded="false" aria-controls="fb-ramme-forklaring">Fribeløb <span aria-hidden="true">ⓘ</span><span class="sr-only">: hvordan regnes det?</span></button>
                   </div>
                   <div class="kc-ramme-forklaring" id="fb-ramme-forklaring" hidden></div>
-                  <div class="fb-aar" id="fb-aar" role="img"></div>
-                  <div class="fb-mdr" id="fb-mdr" aria-hidden="true"></div>
-                  <p class="kg-hul-info" id="fb-md-info" aria-hidden="true"></p>
+                  <div class="fb-top">
+                    <div class="fb-ring" id="fb-ring" role="img"></div>
+                    <div class="fb-tal">
+                      <div class="fb-blok"><p class="fb-blok-l" id="fb-rest-l"></p><p class="fb-blok-s" id="fb-rest"></p><p class="fb-blok-f" id="fb-rest-f"></p></div>
+                      <div class="fb-blok" id="fb-timer-blok"><p class="fb-blok-l">Så mange flere timer må du arbejde</p><p class="fb-blok-s" id="fb-timer"></p>
+                        <p class="fb-blok-f"><span id="fb-timer-f"></span> · <button type="button" class="fb-ret" id="fb-timer-ret" aria-expanded="false" aria-controls="fb-timer-ret-felt">Ret<span class="sr-only"> timeløn</span></button></p>
+                        <div class="fb-timer-ret-felt" id="fb-timer-ret-felt" hidden>
+                          <label class="form-label" for="fb-timeloen">Timeløn før AM-bidrag (kr.)</label>
+                          <input class="form-input" type="number" inputmode="numeric" min="1" id="fb-timeloen">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Konsekvensen: hvid boks, når man ender over; ellers svaret i en rolig boks (som klipsiden) -->
+                  <div class="kf-hjaelp fb-hjaelp" id="fb-hjaelp" hidden>
+                    <h3 class="sr-only" id="fb-hjaelp-titel">Hvis du tjener mere end dit fribeløb</h3>
+                    <div id="fb-hjaelp-indhold"></div>
+                  </div>
+                  <div class="kf-svar-tid fb-svar" id="fb-svar" hidden></div>
+                  <h3 class="sr-only" id="fb-mdr-titel">Dine SU-måneder</h3>
+                  <ul class="fb-mdr" id="fb-mdr" aria-labelledby="fb-mdr-titel"></ul>
+                  <div class="kc-forklaring kf-forklaring fb-leg" id="fb-forklaring" aria-hidden="true"></div>
                 </div>
                 <section class="kd-hvis kf-hvis" aria-labelledby="fb-hvis-titel">
-                  <h2 class="kd-h2" id="fb-hvis-titel">Afprøv en ændring</h2>
-                  <div class="kg-forslag" id="fb-forslag" hidden></div>
+                  <h3 class="fb-op-titel">Dit resultat</h3>
+                  <div class="fb-op" id="fb-op"></div>
+                  <h2 class="kd-h2" id="fb-hvis-titel" tabindex="-1">Afprøv en ændring</h2>
                   <div class="kd-chips" id="kd-chips"></div>
                   <div class="kd-panel" id="kd-panel" hidden></div>
                   <div class="kd-panel kf-hvis-tom" id="fb-tom">
-                    <p class="kd-panel-titel">Vælg en ændring</p>
-                    <p class="kd-panel-hint">Søjlerne og tallet viser med det samme, hvad ændringen betyder for dit fribeløb. Du kan prøve flere ting efter hinanden og fortryde undervejs.</p>
+                    <p class="kd-panel-hint">Du kan også trykke på en måned i kalenderen for at fravælge SU.</p>
                   </div>
                   <div class="kd-panel kf-hvis-plan" id="fb-plan" hidden>
                     <div class="kg-plan-top"><h3 class="kd-panel-titel" id="fb-plan-titel">Det du afprøver</h3><button type="button" class="function-link kg-forfra" id="fb-forfra">Start forfra</button></div>
@@ -87,10 +98,6 @@
                 </section>
               </div>
             </div>
-            <details class="kd-muligheder kf-muligheder fb-for-meget" id="fb-for-meget">
-              <summary>Hvis du tjener mere end dit fribeløb</summary>
-              <div id="fb-for-meget-indhold"></div>
-            </details>
           </section>
 
           <p class="sr-only" id="kd-status" aria-live="polite"></p>
@@ -132,12 +139,12 @@
     </div>
   </footer>
 
-  <script src="data/freja.js?v=202612082116"></script>
-  <script src="js/scenarie.js?v=202612082116"></script>
-  <script src="js/topnav.js?v=202612082116"></script>
-  <script src="js/fribeloeb-regler.js?v=202612082116"></script>
+  <script src="data/freja.js?v=202612090656"></script>
+  <script src="js/scenarie.js?v=202612090656"></script>
+  <script src="js/topnav.js?v=202612090656"></script>
+  <script src="js/fribeloeb-regler.js?v=202612090656"></script>
   <script src="assets/fds/js/dkfds.min.js"></script>
   <script>DKFDS.init();</script>
-  <script src="js/fribeloeb.js?v=202612082116"></script>
+  <script src="js/fribeloeb.js?v=202612090656"></script>
 </body>
 </html>
