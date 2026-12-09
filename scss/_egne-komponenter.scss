@@ -1884,7 +1884,7 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
 .ikke-bygget-link { opacity: 0.5; cursor: not-allowed !important; }
 .ikke-bygget { position: fixed; left: 0; top: 0; z-index: 1000; transform: translateY(6px);
     width: max-content; max-width: calc(100% - 24px); padding: 4px 10px; border-radius: 4px; text-align: center;
-    background: rgba(#1D2126, 0.92); color: #F2F4F6; font-size: 1.3rem; line-height: 1.8rem; font-weight: 400; border: 1px solid rgba(#fff, 0.6);
+    background: #6B7681; color: #fff; font-size: 1.3rem; line-height: 1.8rem; font-weight: 400; border: 1px solid rgba(#fff, 0.6);
     box-shadow: 0 2px 8px rgba(#000, 0.15);
     opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
     &:empty { padding: 0; box-shadow: none; border: 0; }
