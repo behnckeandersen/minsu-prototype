@@ -1908,7 +1908,7 @@ ul.mere-raekker { list-style: none; margin: 0; padding: 0; background: #fff; bor
 .mere-linjer { flex: 1; display: flex; flex-direction: column; gap: 8px;
     i { display: block; height: 10px; border-radius: 5px; background: #E3E7EB; }
     i + i { height: 8px; background: #EEF1F4; } }
-.mere-besked { position: relative; margin: -64px auto 0; max-width: 56rem; text-align: center; padding: 0 func.units(4);
+.mere-besked { position: relative; margin: -32px auto 0; max-width: 56rem; text-align: center; padding: 0 func.units(4);
     p { margin: func.units(2) auto 0; font-size: 1.4rem; line-height: 2rem; color: #3F4A54; } }
 .mere-titel { margin: 0; font-size: 2rem; line-height: 1.3; color: #1a1a1a; }
 .footer-kort { display: none; }
