@@ -1961,6 +1961,7 @@ body.demo-start { background: $d-bg; color: $d-tekst; min-height: 100vh;
     h1 { max-width: 20ch; margin: 0; } }
 p.demo-lead { font-size: 2rem; line-height: 3.2rem; color: $d-tekst; margin: func.units(5) 0 0; }
 p.demo-lead2 { color: $d-daempet; margin: func.units(3) 0 0; }
+p.demo-intro-start { color: $d-daempet; margin-top: func.units(3); }
 .demo-start-h2 { margin: func.units(9) 0 func.units(4); font-size: 2.4rem; }
 ul.demo-kort-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: func.units(4);
     @include mixins.media-breakpoint-up(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); }

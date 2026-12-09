@@ -38,6 +38,7 @@
   dlg.innerHTML = '<p class="demo-intro-over">Scenarie ' + nr + ' af 3</p>' +
     '<h2 class="demo-intro-titel" id="demo-intro-titel" tabindex="-1">' + s.titel + '</h2>' +
     '<p class="demo-intro-tekst">' + s.tekst + '</p>' +
+    '<p class="demo-intro-start">Du starter på forsiden.</p>' +
     '<form method="dialog"><button class="demo-knap" type="submit">Gå til scenariet</button></form>';
   document.body.appendChild(dlg);
   dlg.addEventListener("close", function () {
