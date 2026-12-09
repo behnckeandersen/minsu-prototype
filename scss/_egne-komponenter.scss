@@ -1893,3 +1893,22 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
         @include mixins.media-breakpoint-up(md) { font-size: 2.2rem; line-height: 3.2rem; padding: 0 10px; } }
     &:hover .logo-su { background: su.$su-orange-darker; } }
 .logo-su { background: su.$su-orange; color: #fff; border-radius: 999px; padding: 0 0.36em; font-size: 0.79em; line-height: 1.45; font-weight: 700; letter-spacing: 0; }
+
+// Forsiden: antydning af resten af minSU med fade og besked (Rasmus 9. dec.)
+.forside .situationer-sektion { padding-bottom: func.units(6); }
+.mere { padding: 0 0 func.units(9); }
+.mere-skitse { position: relative; display: grid; gap: func.units(5); max-height: 210px; overflow: hidden;
+    @include mixins.media-breakpoint-up(md) { grid-template-columns: 1fr 1fr; max-height: 230px; }
+    &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(#F3F4F6, 0) 35%, rgba(#F3F4F6, 0.8) 70%, #F3F4F6 95%); } }
+.mere-blok-titel { margin: 0 0 func.units(3); font-size: 2rem; color: su.$su-blaa; }
+ul.mere-raekker { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: func.border-radius('medium');
+    > li { display: flex; align-items: center; gap: func.units(3); margin: 0; padding: func.units(4); border-bottom: 1px solid #E3E7EB;
+        &::before { content: none !important; } &:last-child { border-bottom: 0; } } }
+.mere-ikon { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #E9EDF1; }
+.mere-linjer { flex: 1; display: flex; flex-direction: column; gap: 8px;
+    i { display: block; height: 10px; border-radius: 5px; background: #E3E7EB; }
+    i + i { height: 8px; background: #EEF1F4; } }
+.mere-besked { position: relative; margin: -64px auto 0; max-width: 56rem; text-align: center; padding: 0 func.units(4);
+    p { margin: func.units(2) auto 0; font-size: 1.4rem; line-height: 2rem; color: #3F4A54; } }
+.mere-titel { margin: 0; font-size: 2rem; line-height: 1.3; color: #1a1a1a; }
+.footer-kort { display: none; }
