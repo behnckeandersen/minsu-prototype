@@ -63,10 +63,12 @@
     besked.style.left = "0px"; besked.style.top = "0px";
     var w = besked.offsetWidth, h = besked.offsetHeight, kant = 12;
     var venstre = Math.max(kant, Math.min(x - w / 2, window.innerWidth - w - kant));
-    var top = y - h - 10;
+    var top = y - h - 8;
     if (top < kant) top = r.bottom + 10;  // ingen plads over: vis under
     besked.style.left = venstre + "px"; besked.style.top = top + "px";
     besked.classList.add("vis");
+    // Linket ser deaktiveret ud, så man kan se, hvad beskeden handler om (Rasmus 9. dec.).
+    a.classList.add("ikke-bygget-link");
     window.addEventListener("scroll", function () { besked.classList.toggle("vis", false); }, { once: true, passive: true });
     clearTimeout(skjul);
     skjul = setTimeout(function () { besked.classList.remove("vis"); besked.textContent = ""; }, 3500);
