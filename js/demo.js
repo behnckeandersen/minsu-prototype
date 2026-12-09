@@ -30,6 +30,41 @@
   var skip = document.querySelector(".skipnav");
   if (skip) skip.after(bar); else document.body.prepend(bar);
 
+  // ---------- Hjælpeboks første gang (Rasmus 9. dec.) ----------
+  // Vises én gang pr. besøg, når man kommer fra startsiden (?hjaelp=1). Peger op på baren.
+  var q = new URLSearchParams(location.search);
+  if (q.get("hjaelp") === "1") {
+    q.delete("hjaelp");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q.toString() : ""));
+    var vist = false; try { vist = sessionStorage.getItem("demoHjaelp") === "1"; sessionStorage.setItem("demoHjaelp", "1"); } catch (e) {}
+    if (!vist) {
+      var hj = document.createElement("div");
+      hj.className = "demo-hjaelp";
+      hj.setAttribute("role", "status");
+      hj.innerHTML = '<div class="container demo-hjaelp-in"><div class="demo-hjaelp-boks"><span class="demo-hjaelp-pil" aria-hidden="true"></span>' +
+        '<p>Du er på scenarie ' + nr + ' af 3. Skift til de andre her i toppen.</p>' +
+        '<button type="button" class="demo-hjaelp-ok">Forstået</button></div></div>';
+      bar.appendChild(hj);
+      var luk = function () { hj.remove(); document.removeEventListener("keydown", esc); };
+      var esc = function (e) { if (e.key === "Escape") luk(); };
+      hj.querySelector(".demo-hjaelp-ok").addEventListener("click", luk);
+      document.addEventListener("keydown", esc);
+      // Pilen peger på det aktive tidspunkt (fane på desktop, tal på mobil).
+      var placer = function () {
+        var akt = [].slice.call(bar.querySelectorAll(".demo-fane.aktiv, .demo-prik.aktiv")).filter(function (el) { return el.offsetParent; })[0];
+        var boks = hj.querySelector(".demo-hjaelp-boks");
+        if (!akt || !boks) return;
+        var r = akt.getBoundingClientRect(), b = boks.getBoundingClientRect();
+        var midt = r.left + r.width / 2;
+        var venstre = Math.max(0, Math.min(midt - 40, window.innerWidth - b.width - 16));
+        boks.style.marginLeft = Math.max(0, venstre - boks.parentNode.getBoundingClientRect().left - parseFloat(getComputedStyle(boks.parentNode).paddingLeft)) + "px";
+        var b2 = boks.getBoundingClientRect();
+        hj.querySelector(".demo-hjaelp-pil").style.left = (midt - b2.left - 8) + "px";
+      };
+      placer(); window.addEventListener("resize", placer);
+    }
+  }
+
   // ---------- Introkort ----------
   // Rasmus 9. dec.: kortet vises, når man vælger et andet tidspunkt i baren, FØR man skifter.
   // "Gå til tidspunktet" skifter; krydset (eller Esc) lukker, og man bliver, hvor man er.

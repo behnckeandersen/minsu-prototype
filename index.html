@@ -38,7 +38,7 @@
         { titel: "Hvor meget mere må jeg tjene?", tid: "November, andet studieår", tekst: "Freja har haft job ved siden af og har tjent næsten hele sit fribeløb." }
       ];
       document.getElementById("demo-kort").innerHTML = SC.map(function (s, i) {
-        return '<li><a class="demo-kort" href="forside.html?scenarie=' + (i + 1) + '">' +
+        return '<li><a class="demo-kort" href="forside.html?scenarie=' + (i + 1) + '&amp;hjaelp=1">' +
           '<span class="demo-kort-nr">' + s.tid + '</span>' +
           '<h3 class="demo-kort-titel">' + s.titel + '</h3>' +
           '<span class="demo-kort-tekst">' + s.tekst + '</span>' +

@@ -1946,6 +1946,17 @@ ul.demo-faner { display: flex; list-style: none; margin: 0; padding: 0;
     border: 1px solid rgba(#fff, 0.3); font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 1.5rem; color: $d-daempet !important; text-decoration: none;
     @include mixins.media-breakpoint-down(md) { display: grid; } }
 
+.demo-bar { position: sticky; }
+.demo-hjaelp { position: absolute; left: 0; right: 0; top: 100%; pointer-events: none; }
+.demo-hjaelp-boks { position: relative; display: inline-flex; align-items: center; gap: func.units(4); flex-wrap: wrap; max-width: 46rem; margin-top: 12px;
+    padding: func.units(3) func.units(4); background: $d-flade; color: $d-tekst; border: 1px solid rgba(#fff, 0.35); border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(#000, 0.35); pointer-events: auto;
+    p { margin: 0; font-size: 1.5rem; line-height: 2.2rem; color: $d-tekst; flex: 1 1 22rem; } }
+.demo-hjaelp-pil { position: absolute; top: -7px; left: 24px; width: 12px; height: 12px; background: $d-flade; transform: rotate(45deg);
+    border-left: 1px solid rgba(#fff, 0.35); border-top: 1px solid rgba(#fff, 0.35); }
+.demo-hjaelp-ok { background: $d-acc; color: $d-bg; border: 0; border-radius: 4px; font-weight: 600; font-size: 1.4rem; padding: 6px func.units(3); cursor: pointer;
+    &:focus { outline: 3px solid #fff; outline-offset: 2px; } }
+
 dialog.demo-intro { border: 0; padding: func.units(6); max-width: 56rem; width: calc(100% - #{func.units(8)}); background: $d-flade; color: $d-tekst;
     border-radius: 4px; border: 1px solid rgba(#fff, 0.35); border-top: 4px solid $d-acc;
     // Rasmus 9. dec.: mørkere filter + blur bag boksen, lys kant om boksen.
