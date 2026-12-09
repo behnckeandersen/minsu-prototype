@@ -22,10 +22,8 @@
     '<a class="demo-om" href="start.html">Om prototypen</a>' +
     '<ul class="demo-mobil no-max-width">' + SC.map(function (s, i) {
       var n = i + 1;
-      // Rasmus 9. dec.: aktivt tidspunkt = pille med tal + tekst, de andre = prik med tal.
-      return n === nr
-        ? '<li class="demo-li-pille"><a class="demo-pille" href="' + url(n) + '" aria-current="true"><span class="demo-nr" aria-hidden="true">' + n + '</span><span class="demo-pille-tekst">' + s.bar + '</span></a></li>'
-        : '<li><a class="demo-prik" href="' + url(n) + '" aria-label="' + n + '. ' + s.bar + '">' + n + '</a></li>';
+      // Rasmus 9. dec.: kun tal på mobil; det aktive er fyldt. Teksten står i introkortet og på startsiden.
+      return '<li><a class="demo-prik' + (n === nr ? ' aktiv' : '') + '" href="' + url(n) + '" aria-label="' + n + '. ' + s.bar + '"' + (n === nr ? ' aria-current="true"' : '') + '>' + n + '</a></li>';
     }).join("") + '</ul>' +
     '</div></div>';
   var skip = document.querySelector(".skipnav");
