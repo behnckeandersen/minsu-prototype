@@ -1880,12 +1880,12 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
     position: relative; &::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; } }
 
 // Besked ved links til dele, der ikke er bygget i prototypen (js/topnav.js), 9. dec.
-.ikke-bygget { position: fixed; left: 50%; bottom: func.units(6); z-index: 1000; transform: translate(-50%, 12px);
-    width: max-content; max-width: calc(100% - #{func.units(8)}); padding: func.units(3) func.units(5); border-radius: 24px; text-align: center;
-    background: #14222E; color: #fff; font-weight: 600; box-shadow: 0 4px 16px rgba(#000, 0.25);
+.ikke-bygget { position: fixed; left: 0; top: 0; z-index: 1000; transform: translateY(6px);
+    width: max-content; max-width: calc(100% - 24px); padding: func.units(2) func.units(4); border-radius: 24px; text-align: center;
+    background: #14222E; color: #fff; font-weight: 600; border: 1px solid #fff; box-shadow: 0 4px 16px rgba(#000, 0.25);
     opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
-    &:empty { padding: 0; box-shadow: none; }
-    &.vis { opacity: 1; transform: translate(-50%, 0); } }
+    &:empty { padding: 0; box-shadow: none; border: 0; }
+    &.vis { opacity: 1; transform: translateY(0); } }
 
 // Logo (Rasmus 9. dec., version A1): "min" + "SU" i su.dk's orange pille. Ikke Udbetaling Danmarks logo.
 .header .solution-info .solution-heading a.logo { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: #14222E; text-decoration: none; letter-spacing: -0.3px; line-height: 1;

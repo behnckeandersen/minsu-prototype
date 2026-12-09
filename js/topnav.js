@@ -55,7 +55,18 @@
     if (!id || document.getElementById(id)) return;
     e.preventDefault();
     besked.textContent = "Denne del er ikke med i prototypen.";
+    // Rasmus 9. dec.: beskeden vises der, hvor man klikker (over punktet), ikke i bunden.
+    var r = a.getBoundingClientRect();
+    var x = e.clientX || (r.left + r.width / 2), y = e.clientY ? Math.min(e.clientY, r.top) : r.top;
+    besked.classList.toggle("vis", false);
+    besked.style.left = "0px"; besked.style.top = "0px";
+    var w = besked.offsetWidth, h = besked.offsetHeight, kant = 12;
+    var venstre = Math.max(kant, Math.min(x - w / 2, window.innerWidth - w - kant));
+    var top = y - h - 10;
+    if (top < kant) top = r.bottom + 10;  // ingen plads over: vis under
+    besked.style.left = venstre + "px"; besked.style.top = top + "px";
     besked.classList.add("vis");
+    window.addEventListener("scroll", function () { besked.classList.toggle("vis", false); }, { once: true, passive: true });
     clearTimeout(skjul);
     skjul = setTimeout(function () { besked.classList.remove("vis"); besked.textContent = ""; }, 3500);
   });
