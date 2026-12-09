@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="assets/favicon-16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/minsu.css?v=202612091024">
+  <link rel="stylesheet" href="css/minsu.css?v=202612091034">
 </head>
 <body class="demo-start">
   <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
@@ -22,26 +22,25 @@
   <main id="main-content" class="container demo-start-in">
     <h1>Et minSU, der tilpasser sig den studerende</h1>
     <p class="demo-lead">Prototypen er et udsnit af et fuldt redesign af minSU, hvor forsiden tilpasser sig den studerende med generativ UI. For at vise det har prototypen tre indgange: de tre situationer, som personaen Freja møder i projektets brugerrejse.</p>
-    <p class="demo-lead2">Fordi det er et udsnit, er ikke alle dele af platformen bygget. Det, der ikke er med, er markeret.</p>
-    <p class="demo-lead2">Hvert scenarie starter på forsiden af minSU, ligesom når den studerende logger ind. Derfra finder du selv vej videre.</p>
-    <h2 class="demo-start-h2">Vælg et scenarie</h2>
+    <p class="demo-lead2">Hvert tidspunkt starter på forsiden. Dele, der ikke er bygget, er markeret.</p>
+    <h2 class="demo-start-h2">Vælg et tidspunkt i Frejas forløb</h2>
     <ul class="demo-kort-liste no-max-width" id="demo-kort"></ul>
     <p class="demo-selv"><a href="index.html">Udforsk prototypen selv <span aria-hidden="true">→</span></a></p>
-    <p class="demo-fod">Studieprototype fra et bachelorprojekt. Ikke en officiel løsning fra Udbetaling Danmark. Alle data er opdigtede. Den rigtige SU-side er <a href="https://www.su.dk">su.dk</a>.</p>
+    <p class="demo-fod">Studieprototype fra et bachelorprojekt. Ikke en officiel løsning. Data er opdigtede.</p>
   </main>
-  <script src="data/freja.js?v=202612091024"></script>
-  <script src="js/scenarie.js?v=202612091024"></script>
+  <script src="data/freja.js?v=202612091034"></script>
+  <script src="js/scenarie.js?v=202612091034"></script>
   <script>
     // Byg scenariekortene ud fra demo-teksterne (samme kilde som baren) uden at vise baren her.
     (function () {
       var SC = [
-        { titel: "Hvor langt er min ansøgning?", tekst: "minSU viser, hvor langt ansøgningen er, og hvornår pengene kommer." },
-        { titel: "Rækker mine klip?", tekst: "Den studerende vil vide, om klippene rækker til hele forløbet. minSU lader hende afprøve det." },
-        { titel: "Hvor meget mere må jeg tjene?", tekst: "minSU gør opmærksom på, at fribeløbet er tæt på, og hjælper med, hvad man kan gøre." }
+        { titel: "Hvor langt er min ansøgning?", tid: "August, lige optaget", tekst: "Freja er optaget på sin uddannelse og søgte SU i går." },
+        { titel: "Rækker mine klip?", tid: "Januar, fire måneder inde", tekst: "Freja har læst i fire måneder og overvejer sit videre forløb." },
+        { titel: "Hvor meget mere må jeg tjene?", tid: "November, andet studieår", tekst: "Freja har haft job ved siden af og har tjent næsten hele sit fribeløb." }
       ];
       document.getElementById("demo-kort").innerHTML = SC.map(function (s, i) {
         return '<li><a class="demo-kort" href="index.html?scenarie=' + (i + 1) + '">' +
-          '<span class="demo-kort-nr">Scenarie ' + (i + 1) + '</span>' +
+          '<span class="demo-kort-nr">' + s.tid + '</span>' +
           '<h3 class="demo-kort-titel">' + s.titel + '</h3>' +
           '<span class="demo-kort-tekst">' + s.tekst + '</span>' +
           '<span class="demo-kort-pil" aria-hidden="true">→</span></a></li>';

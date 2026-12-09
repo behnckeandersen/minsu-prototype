@@ -3,16 +3,16 @@
 (function () {
   var nr = +(window.SCENARIE_NR || 1);
   var SC = window.DEMO_SCENARIER = [
-    { kort: "Ansøgning", titel: "Hvor langt er min ansøgning?", tekst: "minSU viser, hvor langt ansøgningen er, og hvornår pengene kommer." },
-    { kort: "Klip", titel: "Rækker mine klip?", tekst: "Den studerende vil vide, om klippene rækker til hele forløbet. minSU lader hende afprøve det." },
-    { kort: "Fribeløb", titel: "Hvor meget mere må jeg tjene?", tekst: "minSU gør opmærksom på, at fribeløbet er tæt på, og hjælper med, hvad man kan gøre." }
+    { kort: "Ansøgning", titel: "Hvor langt er min ansøgning?", tid: "August, lige optaget", tekst: "Freja er optaget på sin uddannelse og søgte SU i går." },
+    { kort: "Klip", titel: "Rækker mine klip?", tid: "Januar, fire måneder inde", tekst: "Freja har læst i fire måneder og overvejer sit videre forløb." },
+    { kort: "Fribeløb", titel: "Hvor meget mere må jeg tjene?", tid: "November, andet studieår", tekst: "Freja har haft job ved siden af og har tjent næsten hele sit fribeløb." }
   ];
   var url = function (n) { return "index.html?scenarie=" + n + "&intro=1"; };
 
   // ---------- Bar ----------
   var bar = document.createElement("nav");
   bar.className = "demo-bar";
-  bar.setAttribute("aria-label", "Demo: vælg scenarie");
+  bar.setAttribute("aria-label", "Demo: vælg tidspunkt i Frejas forløb");
   bar.innerHTML = '<div class="container demo-bar-in">' +
     '<a class="demo-bar-mrk" href="start.html">Demo</a>' +
     '<ul class="demo-faner no-max-width">' + SC.map(function (s, i) {
@@ -21,9 +21,9 @@
     }).join("") + '</ul>' +
     '<a class="demo-om" href="start.html">Om prototypen</a>' +
     '<div class="demo-mobil">' +
-      (nr > 1 ? '<a class="demo-pil" href="' + url(nr - 1) + '" aria-label="Forrige scenarie">‹</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
+      (nr > 1 ? '<a class="demo-pil" href="' + url(nr - 1) + '" aria-label="Forrige tidspunkt">‹</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
       '<a class="demo-mobil-tekst" href="start.html">' + nr + '/3 <span>· ' + SC[nr - 1].kort + '</span></a>' +
-      (nr < 3 ? '<a class="demo-pil" href="' + url(nr + 1) + '" aria-label="Næste scenarie">›</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
+      (nr < 3 ? '<a class="demo-pil" href="' + url(nr + 1) + '" aria-label="Næste tidspunkt">›</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
     '</div></div>';
   var skip = document.querySelector(".skipnav");
   if (skip) skip.after(bar); else document.body.prepend(bar);
@@ -35,11 +35,10 @@
   var dlg = document.createElement("dialog");
   dlg.className = "demo-intro";
   dlg.setAttribute("aria-labelledby", "demo-intro-titel");
-  dlg.innerHTML = '<p class="demo-intro-over">Scenarie ' + nr + ' af 3</p>' +
+  dlg.innerHTML = '<p class="demo-intro-over">Tidspunkt ' + nr + ' af 3 · ' + s.tid + '</p>' +
     '<h2 class="demo-intro-titel" id="demo-intro-titel" tabindex="-1">' + s.titel + '</h2>' +
     '<p class="demo-intro-tekst">' + s.tekst + '</p>' +
-    '<p class="demo-intro-start">Du starter på forsiden.</p>' +
-    '<form method="dialog"><button class="demo-knap" type="submit">Gå til scenariet</button></form>';
+    '<form method="dialog"><button class="demo-knap" type="submit">Gå til forsiden</button></form>';
   document.body.appendChild(dlg);
   dlg.addEventListener("close", function () {
     q.delete("intro");
