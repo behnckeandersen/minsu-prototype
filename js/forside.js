@@ -78,7 +78,7 @@
   // ---------- Listen: resten af byggeklodserne ----------
   var rk = [];
   rk.push({ titel: "Dine klip", lille: d.klip.brugt ? d.klip.brugt + " brugt af " + d.klip.samlet : "Din bachelor bruger " + d.uddannelse.normeretMaaneder,
-            vaerdi: klipTilbage + " tilbage", href: "klip.html" });
+            vaerdi: klipTilbage + " tilbage", href: "klip-b.html" });
   if (fokusType !== "udbetaling") rk.push({ titel: "Næste udbetaling",
             lille: u.beloeb ? kort(dato(u.dato)) + ", før skat" : "Forventet " + kort(dato(u.dato)),
             vaerdi: u.beloeb ? kr(u.beloeb) : "Efter afgørelsen" });

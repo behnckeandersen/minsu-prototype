@@ -7,7 +7,7 @@
   var PUNKTER = [
     { navn: "Overblik", href: "./", sider: ["index.html", ""] },
     { navn: "Min ansøgning", href: "ansoegning.html", sider: ["ansoegning.html"] },
-    { navn: "Mine klip", href: "klip.html", sider: ["klip.html", "klip-b.html"] },
+    { navn: "Mine klip", href: "klip-b.html", sider: ["klip.html", "klip-b.html"] },
     { navn: "Fribeløb", href: "fribeloeb.html", sider: ["fribeloeb.html"] },
     { navn: "Udbetalinger", href: "#udbetalinger", sider: [] },
     { navn: "Breve", href: "#breve", sider: [] },
@@ -41,5 +41,23 @@
     knap.querySelector("span").textContent = aaben ? "Luk" : "Menu";
   }
   knap.addEventListener("click", function () { saet(!nav.classList.contains("aaben")); });
+
+  // Links til dele, der ikke er bygget (href="#noget" uden mål på siden): vis en kort besked i stedet for ingenting.
+  var besked = document.createElement("div");
+  besked.className = "ikke-bygget";
+  besked.setAttribute("role", "status");
+  document.body.appendChild(besked);
+  var skjul;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if (!id || document.getElementById(id)) return;
+    e.preventDefault();
+    besked.textContent = "Denne del er ikke med i prototypen.";
+    besked.classList.add("vis");
+    clearTimeout(skjul);
+    skjul = setTimeout(function () { besked.classList.remove("vis"); besked.textContent = ""; }, 3500);
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("aaben")) { saet(false); knap.focus(); } });
 })();

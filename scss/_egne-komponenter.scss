@@ -1876,3 +1876,11 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
 }
 .ans-vej .ans-trin-nu .ans-trin-prik { background: $kc-kort; border-color: $kc-kort; box-shadow: 0 0 0 5px rgba($kc-kort, 0.2);
     position: relative; &::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; } }
+
+// Besked ved links til dele, der ikke er bygget i prototypen (js/topnav.js), 9. dec.
+.ikke-bygget { position: fixed; left: 50%; bottom: func.units(6); z-index: 1000; transform: translate(-50%, 12px);
+    width: max-content; max-width: calc(100% - #{func.units(8)}); padding: func.units(3) func.units(5); border-radius: 24px; text-align: center;
+    background: #14222E; color: #fff; font-weight: 600; box-shadow: 0 4px 16px rgba(#000, 0.25);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+    &:empty { padding: 0; box-shadow: none; }
+    &.vis { opacity: 1; transform: translate(-50%, 0); } }
