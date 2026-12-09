@@ -1884,3 +1884,12 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
     opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
     &:empty { padding: 0; box-shadow: none; }
     &.vis { opacity: 1; transform: translate(-50%, 0); } }
+
+// Logo (Rasmus 9. dec., version A1): "min" + "SU" i su.dk's orange pille. Ikke Udbetaling Danmarks logo.
+.header .solution-info .solution-heading a.logo { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: #14222E; text-decoration: none; letter-spacing: -0.3px; line-height: 1;
+    font-size: 2.6rem; @include mixins.media-breakpoint-up(md) { font-size: 2.8rem; }
+    &:visited, &:hover { color: #14222E; }
+    .logo-su { color: #fff; font-size: 2rem; line-height: 3rem; padding: 0 9px;
+        @include mixins.media-breakpoint-up(md) { font-size: 2.2rem; line-height: 3.2rem; padding: 0 10px; } }
+    &:hover .logo-su { background: su.$su-orange-darker; } }
+.logo-su { background: su.$su-orange; color: #fff; border-radius: 999px; padding: 0 0.36em; font-size: 0.79em; line-height: 1.45; font-weight: 700; letter-spacing: 0; }
