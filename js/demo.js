@@ -3,9 +3,9 @@
 (function () {
   var nr = +(window.SCENARIE_NR || 1);
   var SC = window.DEMO_SCENARIER = [
-    { kort: "Ansøgning", titel: "Hvor langt er min ansøgning?", tid: "August, lige optaget", tekst: "Freja er optaget på sin uddannelse og søgte SU i går." },
-    { kort: "Klip", titel: "Rækker mine klip?", tid: "Januar, fire måneder inde", tekst: "Freja har læst i fire måneder og overvejer sit videre forløb." },
-    { kort: "Fribeløb", titel: "Hvor meget mere må jeg tjene?", tid: "November, andet studieår", tekst: "Freja har haft job ved siden af og har tjent næsten hele sit fribeløb." }
+    { kort: "Ansøgning", bar: "August, har søgt SU", titel: "Hvor langt er min ansøgning?", tid: "August, lige optaget", tekst: "Freja er optaget på sin uddannelse og søgte SU i går." },
+    { kort: "Klip", bar: "Januar, overvejer forløbet", titel: "Rækker mine klip?", tid: "Januar, fire måneder inde", tekst: "Freja har læst i fire måneder og overvejer sit videre forløb." },
+    { kort: "Fribeløb", bar: "November, tæt på fribeløbet", titel: "Hvor meget mere må jeg tjene?", tid: "November, andet studieår", tekst: "Freja har haft job ved siden af og har tjent næsten hele sit fribeløb." }
   ];
   var url = function (n) { return "index.html?scenarie=" + n + "&intro=1"; };
 
@@ -14,15 +14,15 @@
   bar.className = "demo-bar";
   bar.setAttribute("aria-label", "Demo: vælg tidspunkt i Frejas forløb");
   bar.innerHTML = '<div class="container demo-bar-in">' +
-    '<a class="demo-bar-mrk" href="start.html">Demo</a>' +
+    '<a class="demo-bar-mrk" href="start.html">Frejas forløb</a>' +
     '<ul class="demo-faner no-max-width">' + SC.map(function (s, i) {
       var on = i + 1 === nr;
-      return '<li><a class="demo-fane' + (on ? ' aktiv' : '') + '" href="' + url(i + 1) + '"' + (on ? ' aria-current="true"' : '') + '>' + (i + 1) + '. ' + s.kort + '</a></li>';
+      return '<li><a class="demo-fane' + (on ? ' aktiv' : '') + '" href="' + url(i + 1) + '"' + (on ? ' aria-current="true"' : '') + '>' + (i + 1) + '. ' + s.bar + '</a></li>';
     }).join("") + '</ul>' +
     '<a class="demo-om" href="start.html">Om prototypen</a>' +
     '<div class="demo-mobil">' +
       (nr > 1 ? '<a class="demo-pil" href="' + url(nr - 1) + '" aria-label="Forrige tidspunkt">‹</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
-      '<a class="demo-mobil-tekst" href="start.html">' + SC[nr - 1].kort + ' <span>' + nr + ' af 3</span></a>' +
+      '<a class="demo-mobil-tekst" href="start.html">' + SC[nr - 1].bar + ' <span>' + nr + ' af 3</span></a>' +
       (nr < 3 ? '<a class="demo-pil" href="' + url(nr + 1) + '" aria-label="Næste tidspunkt">›</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
     '</div></div>';
   var skip = document.querySelector(".skipnav");
