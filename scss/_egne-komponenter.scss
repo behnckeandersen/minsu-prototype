@@ -1981,7 +1981,7 @@ body.demo-start { background: $d-bg; color: $d-tekst; min-height: 100vh;
 .demo-start-hoved-in { display: flex; align-items: center; padding-top: func.units(4); padding-bottom: func.units(4); }
 .demo-logo { display: inline-flex; align-items: center; gap: 4px; font-size: 2.6rem; font-weight: 600; color: #fff; line-height: 1;
     .logo-su { background: su.$su-orange; color: #fff; border-radius: 999px; padding: 0 9px; font-size: 2rem; line-height: 3rem; font-weight: 700; } }
-.demo-start-mrk { margin-left: auto; font-size: 1.4rem; color: $d-daempet; }
+.demo-start-mrk { margin-left: auto; padding-left: func.units(4); text-align: right; font-size: 1.4rem; color: $d-daempet; }
 .demo-start-in { padding-top: func.units(9); padding-bottom: func.units(9);
     h1 { max-width: 20ch; margin: 0; } }
 p.demo-lead, p.demo-lead2, p.demo-fod { max-width: 64rem; }
