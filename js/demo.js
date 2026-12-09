@@ -22,7 +22,7 @@
     '<a class="demo-om" href="start.html">Om prototypen</a>' +
     '<div class="demo-mobil">' +
       (nr > 1 ? '<a class="demo-pil" href="' + url(nr - 1) + '" aria-label="Forrige tidspunkt">‹</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
-      '<a class="demo-mobil-tekst" href="start.html">' + SC[nr - 1].bar + ' <span>' + nr + ' af 3</span></a>' +
+      '<a class="demo-mobil-tekst" href="start.html">' + SC[nr - 1].bar + '</a>' +
       (nr < 3 ? '<a class="demo-pil" href="' + url(nr + 1) + '" aria-label="Næste tidspunkt">›</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
     '</div></div>';
   var skip = document.querySelector(".skipnav");
