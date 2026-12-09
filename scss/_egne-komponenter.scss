@@ -1855,7 +1855,7 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
     background: linear-gradient(140deg, $kc-kort 0%, $kc-kort2 100%); box-shadow: 0 6px 18px rgba(20, 34, 46, 0.25); color: #fff;
     .ans-trin-naar, .ans-trin-titel, .ans-trin-tekst { color: #fff; }
     .ans-trin-naar { color: #DCE6EF; }
-    .ans-badge { background: transparent; color: #DCE6EF; font-weight: 600; border: 1px solid rgba(#fff, 0.35); }
+    .ans-badge { background: rgba(#fff, 0.14); color: #fff; font-weight: 600; border: 0; }
 }
 .ans-vej .ans-trin-nu .ans-trin-prik { background: $kc-kort; border-color: $kc-kort; box-shadow: 0 0 0 5px rgba($kc-kort, 0.2);
     position: relative; &::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; } }
