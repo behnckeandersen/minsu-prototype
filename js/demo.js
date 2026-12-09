@@ -39,7 +39,7 @@
   dlg.innerHTML = '<p class="demo-intro-over">Tidspunkt ' + nr + ' af 3: ' + s.tid.charAt(0).toLowerCase() + s.tid.slice(1) + '</p>' +
     '<h2 class="demo-intro-titel" id="demo-intro-titel" tabindex="-1">' + s.titel + '</h2>' +
     '<p class="demo-intro-tekst">' + s.tekst + '</p>' +
-    '<form method="dialog"><button class="demo-knap" type="submit">Gå til forsiden</button></form>';
+    '<form method="dialog"><button class="demo-knap" type="submit">Gå til tidspunktet</button></form>';
   document.body.appendChild(dlg);
   dlg.addEventListener("close", function () {
     q.delete("intro");
