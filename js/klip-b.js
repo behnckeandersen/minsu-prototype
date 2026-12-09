@@ -89,13 +89,13 @@
         var n = noegle(frem(t.fra, k)), c;
         if (b.slags === "pause") c = { t: "pause", titel: "Pause uden SU" };
         else if (b.slags === "forsinkelse") c = { t: "uden", titel: "Forsinket, uden SU" };
-        else if (r.ugyldig) c = { t: "ugyldig", f: r.farve, titel: navn(r.u) + " · tæller ikke med" };
+        else if (r.ugyldig) c = { t: "ugyldig", f: r.farve, titel: navn(r.u) + ", tæller ikke med" };
         else if (k < r.bruger) {
           var brugtNu = b.stopEfter ? b.stopEfter : (b.brugt || 0);
-          c = { t: k < brugtNu ? "brugt" : "plan", f: b.stopEfter ? "s" : r.farve, afventer: !!b.afventer && k >= brugtNu, titel: navn(r.u) + (k < brugtNu ? " · klip brugt" : " · SU, 1 klip") };
+          c = { t: k < brugtNu ? "brugt" : "plan", f: b.stopEfter ? "s" : r.farve, afventer: !!b.afventer && k >= brugtNu, titel: navn(r.u) + (k < brugtNu ? ", klip brugt" : ", SU, 1 klip") };
           suSlut = n;
         } else {
-          c = { t: "mangler", f: r.farve, titel: navn(r.u) + " · ingen klip tilbage" };
+          c = { t: "mangler", f: r.farve, titel: navn(r.u) + ", ingen klip tilbage" };
           if (opbrugt == null) opbrugt = n;
         }
         celler[n] = c;
@@ -206,8 +206,8 @@
       for (var k = 0; k < t.antal; k++) {
         var n = noegle(frem(t.fra, k));
         var d = { n: n, f: b.stopEfter ? "stoppet" : r.farve, brugt: k < brugtNu, afventer: !!b.afventer && k >= brugtNu,
-                  titel: mdKort(n) + " · " + navn(r.u) + (k < brugtNu ? " · brugt" : ""), navn: lilleNavn(r.u) };
-        if (k < r.bruger) h.push(d); else { d.titel = navn(r.u) + " · ikke dækket"; m.push(d); }
+                  titel: mdKort(n) + ", " + navn(r.u) + (k < brugtNu ? ", brugt" : ""), navn: lilleNavn(r.u) };
+        if (k < r.bruger) h.push(d); else { d.titel = navn(r.u) + ", ikke dækket"; m.push(d); }
       }
     });
     return { h: h, m: m };
@@ -236,7 +236,7 @@
       html += '<span class="kal-aar">' + y + '</span>';
       for (var mm = 0; mm < 12; mm++) {
         var n = y * 12 + mm, c = a.celler[n], fc = c && c.f === "s" ? "stoppet" : c && c.f;
-        var t = mdKort(n) + (c ? " · " + c.titel : "");
+        var t = mdKort(n) + (c ? ", " + c.titel : "");
         if (!c || c.t === "pause") html += '<span class="kal-tom" title="' + esc(t) + '"></span>';
         else if (c.t === "uden") html += '<span class="kal-tom kal-uden" title="' + esc(t) + '"></span>';
         else if (c.t === "ugyldig") html += '<span class="kal-tom kal-ugyldig" title="' + esc(t) + '"></span>';
@@ -249,7 +249,7 @@
     // Svaret i tid under kalenderen, når klippene rækker (og man ikke er forsinket)
     var ok = a.slut != null && !a.res.mangler && !a.res.udenSU;
     $("kf-svar-tid").hidden = !ok;
-    if (ok) $("kf-svar-tid").innerHTML = '<p class="kf-svar-tid-titel">Dine klip rækker til hele forløbet' + (a.f.some(function (b) { return b.afventer; }) ? ', hvis din ansøgning bliver godkendt' : '') + '.</p><p>SU til og med ' + mdTekst(a.suSlut) + ' · færdig ' + mdTekst(a.slut) + '</p>';
+    if (ok) $("kf-svar-tid").innerHTML = '<p class="kf-svar-tid-titel">Dine klip rækker til hele forløbet' + (a.f.some(function (b) { return b.afventer; }) ? ', hvis din ansøgning bliver godkendt' : '') + '.</p><p>SU til og med ' + mdTekst(a.suSlut) + '. Færdig ' + mdTekst(a.slut) + '.</p>';
     g.setAttribute("aria-label", "Klippekort med " + RAMME + " klip. " + beskrivTidslinje(a) + " " + (a.res.mangler ? klip(a.res.mangler) + " for lidt." : klip(a.res.tilbage) + " tilbage."));
     $("kd-preview-tag").hidden = true;  // F: ændringer markeres ikke (Rasmus 28. nov.)
 
@@ -303,7 +303,7 @@
   function startVaelger(b, t) {
     var w = el("div", "kd-start"), valgt = noegle(t.fra), fra = noegle(t.tidligst);
     var linje = el("p", "kd-start-linje");
-    linje.appendChild(document.createTextNode("Starter " + mdTekst(valgt) + " · "));
+    linje.appendChild(document.createTextNode("Starter " + mdTekst(valgt) + " "));
     var aaben = retStart === b.id;
     var ret = knap(aaben ? "Luk" : "Ret", "function-link kd-start-ret", function () {
       retStart = aaben ? null : b.id; opdater("kd-start-ret-" + b.id);
@@ -344,17 +344,17 @@
       var titel, meta;
       if (b.slags !== "uddannelse") {
         titel = b.slags === "pause" ? "Pause eller orlov" : "Forsinkelse";
-        meta = periode(t.fra, t.antal) + " · uden SU · 0 klip";
+        meta = periode(t.fra, t.antal) + ", uden SU, 0 klip";
       } else {
         titel = navn(r.u);
         if (r.ugyldig) meta = "Tæller ikke med. En kandidat kræver en færdig bachelor først.";
-        else if (b.stopEfter) meta = periode(t.fra, t.antal) + " · " + klip(b.stopEfter) + " brugt";  // kortere (Rasmus 8. dec.)
-        else meta = periode(t.fra, t.antal) + " · " + klip(r.u.klip) + (b.brugt ? " · " + b.brugt + " brugt" : "") + (r.mangler ? " · " + r.mangler + " uden klip" : "");
+        else if (b.stopEfter) meta = periode(t.fra, t.antal) + ", " + klip(b.stopEfter) + " brugt";  // kortere (Rasmus 8. dec.)
+        else meta = periode(t.fra, t.antal) + ", " + klip(r.u.klip) + (b.brugt ? ", " + b.brugt + " brugt" : "") + (r.mangler ? ", " + r.mangler + " uden klip" : "");
       }
       tekst.innerHTML = '<span class="kd-plan-navn">' + esc(titel) + (b.afventer ? ' <span class="badge badge-warning">Ansøgt</span>' : '') + '</span><span class="kd-plan-meta">' + esc(meta) + '</span>';
       li.appendChild(tekst);
       if (b.slags === "uddannelse" && !b.stopEfter && !b.brugt && !b.afventer && !r.ugyldig) tekst.appendChild(startVaelger(b, t));
-      if (!b.stopEfter && !r.ugyldig) tomListe.appendChild(el("li", "", titel + " · " + periode(t.fra, t.antal)));
+      if (!b.stopEfter && !r.ugyldig) tomListe.appendChild(el("li", "", titel + ", " + periode(t.fra, t.antal)));
       if (b.stopEfter) {
         li.appendChild(knap("Fortryd skiftet", "function-link", function () {
           var f = forloeb, idx = f.indexOf(b), n = f[idx + 1];

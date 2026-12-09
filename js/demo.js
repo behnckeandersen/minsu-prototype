@@ -22,7 +22,7 @@
     '<a class="demo-om" href="start.html">Om prototypen</a>' +
     '<div class="demo-mobil">' +
       (nr > 1 ? '<a class="demo-pil" href="' + url(nr - 1) + '" aria-label="Forrige tidspunkt">‹</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
-      '<a class="demo-mobil-tekst" href="start.html">' + nr + '/3 <span>· ' + SC[nr - 1].kort + '</span></a>' +
+      '<a class="demo-mobil-tekst" href="start.html">' + SC[nr - 1].kort + ' <span>' + nr + ' af 3</span></a>' +
       (nr < 3 ? '<a class="demo-pil" href="' + url(nr + 1) + '" aria-label="Næste tidspunkt">›</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
     '</div></div>';
   var skip = document.querySelector(".skipnav");
@@ -35,7 +35,7 @@
   var dlg = document.createElement("dialog");
   dlg.className = "demo-intro";
   dlg.setAttribute("aria-labelledby", "demo-intro-titel");
-  dlg.innerHTML = '<p class="demo-intro-over">Tidspunkt ' + nr + ' af 3 · ' + s.tid + '</p>' +
+  dlg.innerHTML = '<p class="demo-intro-over">Tidspunkt ' + nr + ' af 3: ' + s.tid.charAt(0).toLowerCase() + s.tid.slice(1) + '</p>' +
     '<h2 class="demo-intro-titel" id="demo-intro-titel" tabindex="-1">' + s.titel + '</h2>' +
     '<p class="demo-intro-tekst">' + s.tekst + '</p>' +
     '<form method="dialog"><button class="demo-knap" type="submit">Gå til forsiden</button></form>';

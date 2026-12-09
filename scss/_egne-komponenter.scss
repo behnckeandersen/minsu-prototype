@@ -3,6 +3,8 @@
 @use 'tema-su' as su;
 @use 'dkfds/src/stylesheets/functions' as func;
 @use 'dkfds/src/stylesheets/mixins' as mixins;
+// Værktøjets mørkeblå (Rasmus 9. dec.): ensfarvet, ingen gradient; samme farve alle steder.
+$vaerktoej-blaa: #1B3044;
 
 // Bånd med baggrundsfarve i fuld bredde, som su.dk's blågrå topmodul.
 .baand-su {
@@ -1001,7 +1003,7 @@ a.forside-kort {
 // ------------------------------------------------------------
 // 9. dec.: samme mørkeblå flade som værktøjskortene (klip, fribeløb), i alle scenarier.
 .fokus {
-    background: linear-gradient(135deg, #14222E 0%, #22415C 100%);
+    background: $vaerktoej-blaa;
     color: #fff;
     border-radius: func.border-radius('medium');
     padding: func.units(5);
@@ -1079,7 +1081,7 @@ $kc-mangler: #FF6B4A;
 .kc-omraade { margin-top: func.units(5); }
 .kc-kort {
     position: relative;
-    background: linear-gradient(140deg, $kc-kort 0%, $kc-kort2 100%);
+    background: $vaerktoej-blaa;
     color: #fff;
     border-radius: 20px;
     padding: func.units(5) func.units(5) func.units(6);
@@ -1869,7 +1871,7 @@ ul.topnav-liste { list-style: none; margin: 0; padding: 0;
 // Ansøgning (Rasmus 9. dec., efter brugertesten): det aktive trin skal være meget tydeligt.
 // Mørkeblå fra værktøjskortet og hvid tekst; prikken fyldt, så det ikke ligner de kommende trin.
 .ans-vej .ans-trin-nu .ans-trin-indhold {
-    background: linear-gradient(140deg, $kc-kort 0%, $kc-kort2 100%); box-shadow: 0 6px 18px rgba(20, 34, 46, 0.25); color: #fff;
+    background: $vaerktoej-blaa; box-shadow: 0 6px 18px rgba(20, 34, 46, 0.25); color: #fff;
     .ans-trin-naar, .ans-trin-titel, .ans-trin-tekst { color: #fff; }
     .ans-trin-naar { color: #DCE6EF; }
     .ans-badge { background: rgba(#fff, 0.14); color: #fff; font-weight: 600; border: 0; }

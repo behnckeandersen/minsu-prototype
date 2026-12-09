@@ -266,7 +266,7 @@
       var li = el("li", "kd-plan-punkt");
       li.appendChild(el("span", "kd-prik fb-prik-forv"));
       var t = el("span", "kd-plan-tekst");
-      t.innerHTML = '<span class="kd-plan-navn">Forventet løn</span><span class="kd-plan-meta">' + kr(aendr.forventet[forv[0]]) + ' om måneden · ' + MDR_K[forv[0]] + (forv.length > 1 ? ' – ' + MDR_K[forv[forv.length - 1]] : '') + '</span>';
+      t.innerHTML = '<span class="kd-plan-navn">Forventet løn</span><span class="kd-plan-meta">' + kr(aendr.forventet[forv[0]]) + ' om måneden, ' + MDR_K[forv[0]] + (forv.length > 1 ? ' – ' + MDR_K[forv[forv.length - 1]] : '') + '</span>';
       li.appendChild(t);
       li.appendChild(knap("×", "kd-fjern", function () { aendr.forventet = {}; kvittering = null; opdater("fb-hvis-titel"); }));
       li.lastChild.setAttribute("aria-label", "Fjern forventet løn");
@@ -276,7 +276,7 @@
       var li = el("li", "kd-plan-punkt");
       li.appendChild(el("span", "kd-prik fb-prik-fra"));
       var t = el("span", "kd-plan-tekst");
-      t.innerHTML = '<span class="kd-plan-navn">SU fravalgt i ' + MDR[m] + '</span><span class="kd-plan-meta">+' + kr(a.satser.mellemste - a.satser.laveste) + ' i fribeløb · ca. ' + kr(a.suPrMd) + ' mindre i SU</span>';
+      t.innerHTML = '<span class="kd-plan-navn">SU fravalgt i ' + MDR[m] + '</span><span class="kd-plan-meta">+' + kr(a.satser.mellemste - a.satser.laveste) + ' i fribeløb, ca. ' + kr(a.suPrMd) + ' mindre i SU</span>';
       li.appendChild(t);
       li.appendChild(knap("×", "kd-fjern", function () { aendr.fravalgt.splice(aendr.fravalgt.indexOf(m), 1); kvittering = null; opdater("fb-hvis-titel"); }));
       li.lastChild.setAttribute("aria-label", "Fjern fravalg i " + MDR[m]);
