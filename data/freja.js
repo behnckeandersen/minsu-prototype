@@ -10,7 +10,7 @@
       normeretMaaneder: 34                      // su.dk: 3-årig bachelor = 34 klip
     },
     situationer: [
-      { id: "kandidat",  href: "klip-b.html", ikon: "flag", titel: "Jeg vil læse en kandidat", tekst: "Se, om dine klip rækker." },
+      { id: "kandidat",  href: "klip-b.html", ikon: "flag", titel: "Jeg vil læse en uddannelse mere", tekst: "Se, om dine klip rækker." },
       { id: "orlov",     ikon: "hourglass",         titel: "Jeg vil holde orlov eller pause",  tekst: "Se, hvad det betyder for din SU." },
       { id: "skift",     href: "klip-b.html", ikon: "sync", titel: "Jeg vil skifte uddannelse", tekst: "Se, hvad der sker med dine klip." },
       { id: "job", href: "fribeloeb.html", ikon: "payments",          titel: "Jeg har et job ved siden af",      tekst: "Se, hvor meget du kan tjene." },
