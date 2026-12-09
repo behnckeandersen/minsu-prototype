@@ -1954,6 +1954,11 @@ p.demo-intro-tekst { margin: func.units(3) 0 0; color: $d-tekst; }
 .demo-knap { margin-top: func.units(5); background: $d-acc; color: $d-bg; font-weight: 600; font-size: 1.6rem; line-height: 2.4rem;
     padding: func.units(2) func.units(5); border-radius: 4px;
     &:hover { background: lighten($d-acc, 6%); } &:focus { outline: 3px solid #fff; outline-offset: 2px; } }
+a.demo-knap { display: inline-block; text-decoration: none; color: $d-bg !important; }
+.demo-luk { position: absolute; top: func.units(3); right: func.units(3); width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
+    background: transparent; border: 0; border-radius: 4px; color: $d-daempet; font-size: 2.8rem; line-height: 1; cursor: pointer;
+    &:hover { color: #fff; background: rgba(#fff, 0.08); } &:focus { outline: 3px solid $d-acc; outline-offset: 0; } }
+dialog.demo-intro .demo-intro-over { padding-right: 48px; }
 
 body.demo-start { background: $d-bg; color: $d-tekst; min-height: 100vh;
     a { color: $d-tekst; } a:focus { outline-color: $d-acc; }

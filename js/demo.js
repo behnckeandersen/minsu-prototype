@@ -1,5 +1,5 @@
 // Demo-lag til eksaminatorer (Rasmus 9. dec. 2026): mørk bar øverst med de tre scenarier
-// og et introkort, når man går ind i et scenarie (?intro=1). Erstatter scenarievælgeren.
+// og et introkort, når man vælger et andet tidspunkt i baren. Erstatter scenarievælgeren.
 (function () {
   var nr = +(window.SCENARIE_NR || 1);
   var SC = window.DEMO_SCENARIER = [
@@ -7,7 +7,7 @@
     { kort: "Klip", bar: "Januar, overvejer SU-klip", titel: "Rækker mine klip?", tid: "Januar, fire måneder inde", tekst: "Freja har læst i fire måneder og overvejer sit videre forløb." },
     { kort: "Fribeløb", bar: "November, tæt på fribeløbet", titel: "Hvor meget mere må jeg tjene?", tid: "November, andet studieår", tekst: "Freja har haft job ved siden af og har tjent næsten hele sit fribeløb." }
   ];
-  var url = function (n) { return "index.html?scenarie=" + n + "&intro=1"; };
+  var url = function (n) { return "index.html?scenarie=" + n; };
 
   // ---------- Bar ----------
   var bar = document.createElement("nav");
@@ -30,22 +30,36 @@
   if (skip) skip.after(bar); else document.body.prepend(bar);
 
   // ---------- Introkort ----------
-  var q = new URLSearchParams(location.search);
-  if (q.get("intro") !== "1" || typeof HTMLDialogElement === "undefined") return;
-  var s = SC[nr - 1];
-  var dlg = document.createElement("dialog");
-  dlg.className = "demo-intro";
-  dlg.setAttribute("aria-labelledby", "demo-intro-titel");
-  dlg.innerHTML = '<p class="demo-intro-over">Tidspunkt ' + nr + ' af 3: ' + s.tid.charAt(0).toLowerCase() + s.tid.slice(1) + '</p>' +
-    '<h2 class="demo-intro-titel" id="demo-intro-titel" tabindex="-1">' + s.titel + '</h2>' +
-    '<p class="demo-intro-tekst">' + s.tekst + '</p>' +
-    '<form method="dialog"><button class="demo-knap" type="submit">Gå til tidspunktet</button></form>';
-  document.body.appendChild(dlg);
-  dlg.addEventListener("close", function () {
-    q.delete("intro");
-    history.replaceState(null, "", location.pathname + "?" + q.toString());
-    var h = document.querySelector("main h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+  // Rasmus 9. dec.: kortet vises, når man vælger et andet tidspunkt i baren, FØR man skifter.
+  // "Gå til tidspunktet" skifter; krydset (eller Esc) lukker, og man bliver, hvor man er.
+  if (typeof HTMLDialogElement === "undefined") return;
+  var dlg = null, udloeser = null;
+  function visIntro(n, fra) {
+    var s = SC[n - 1];
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "demo-intro";
+      dlg.setAttribute("aria-labelledby", "demo-intro-titel");
+      document.body.appendChild(dlg);
+      dlg.addEventListener("close", function () { if (udloeser) udloeser.focus(); });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });  // klik uden for boksen
+    }
+    udloeser = fra;
+    dlg.innerHTML = '<button type="button" class="demo-luk" aria-label="Luk, og bliv på det tidspunkt, du er på">×</button>' +
+      '<p class="demo-intro-over">Tidspunkt ' + n + ' af 3: ' + s.tid.charAt(0).toLowerCase() + s.tid.slice(1) + '</p>' +
+      '<h2 class="demo-intro-titel" id="demo-intro-titel" tabindex="-1">' + s.titel + '</h2>' +
+      '<p class="demo-intro-tekst">' + s.tekst + '</p>' +
+      '<a class="demo-knap" href="' + url(n) + '">Gå til tidspunktet</a>';
+    dlg.querySelector(".demo-luk").addEventListener("click", function () { dlg.close(); });
+    dlg.showModal();
+    dlg.querySelector("h2").focus();
+  }
+  bar.addEventListener("click", function (e) {
+    var a = e.target.closest("a.demo-fane, a.demo-prik");
+    if (!a || a.getAttribute("aria-current") === "true") return;
+    var n = +new URLSearchParams(a.getAttribute("href").split("?")[1]).get("scenarie");
+    if (!n) return;
+    e.preventDefault();
+    visIntro(n, a);
   });
-  dlg.showModal();
-  dlg.querySelector("h2").focus();
 })();
