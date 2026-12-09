@@ -20,11 +20,10 @@
   wrap.className = "scenarie-vaelger";
   wrap.innerHTML =
     '<button type="button" class="function-link scenarie-knap" aria-expanded="false" aria-controls="scenarie-boks">' +
-      'Scenarie ' + nr + ({ 'klip.html': ' · A', 'klip-b.html': ' · B' }[location.pathname.split('/').pop()] || '') +
+      'Scenarie ' + nr +
     '</button>' +
     '<div class="scenarie-boks" id="scenarie-boks" hidden>' +
       '<ul class="scenarie-liste" aria-label="Scenarie"></ul>' +
-      '<p class="scenarie-ab" aria-label="Klipberegner"><span>Klip</span></p>' +
     '</div>';
   inner.appendChild(wrap);
 
@@ -40,19 +39,6 @@
     a.innerHTML = '<span class="scenarie-nr">' + n + '</span>' + (S[n].kort || S[n].titel);
     li.appendChild(a);
     liste.appendChild(li);
-  });
-
-  // Version A og B af klipberegneren (samme scenarie)
-  var her = location.pathname.split("/").pop();
-  var ab = wrap.querySelector(".scenarie-ab");
-  [["klip.html", "A", "Version A: klippekort med måneder"], ["klip-b.html", "B", "Version B: klippekort med runde klip"]].forEach(function (v) {
-    var a = document.createElement("a");
-    a.className = "scenarie-ab-valg" + (her === v[0] ? " valgt" : "");
-    a.href = v[0] + "?scenarie=" + nr;
-    a.textContent = v[1];
-    a.setAttribute("aria-label", v[2]);
-    if (her === v[0]) a.setAttribute("aria-current", "page");
-    ab.appendChild(a);
   });
 
   function luk() { boks.hidden = true; knap.setAttribute("aria-expanded", "false"); }

@@ -7,7 +7,7 @@
   var PUNKTER = [
     { navn: "Overblik", href: "./", sider: ["index.html", ""] },
     { navn: "Min ansøgning", href: "ansoegning.html", sider: ["ansoegning.html"] },
-    { navn: "Mine klip", href: "klip-b.html", sider: ["klip.html", "klip-b.html"] },
+    { navn: "Mine klip", href: "klip-b.html", sider: ["klip-b.html"] },
     { navn: "Fribeløb", href: "fribeloeb.html", sider: ["fribeloeb.html"] },
     { navn: "Udbetalinger", href: "#udbetalinger", sider: [] },
     { navn: "Breve", href: "#breve", sider: [] },
