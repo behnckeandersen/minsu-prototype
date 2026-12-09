@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>minSU – Overblik</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/minsu.css?v=202612091145">
+</head>
+<body>
+  <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
+
+  <header class="header">
+    <div class="solution-info">
+      <div class="solution-info-inner container">
+        <div class="solution-heading">
+          <a class="logo" href="forside.html" aria-label="minSU, forside">min<span class="logo-su">SU</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="forside">
+    <div class="forside-top">
+    <div class="container">
+      <h1 id="hilsen" class="mt-0">Hej</h1>
+      <p class="font-lead">Her kan du se, hvordan det står til med din SU.</p>
+
+      <!-- Personligt overblik (version 2): ét fokuskort + en liste.
+           Byggeklodserne er faste; hvilken der står i fokus, vælges efter regler i js/forside.js -->
+      <div class="fokus-layout mt-6">
+        <section class="fokus" id="fokus" aria-labelledby="fokus-titel"></section>
+        <div class="fokus-side">
+          <h2 class="sr-only">Mere om din SU</h2>
+          <ul class="overblik-liste no-max-width" id="overblik-liste"></ul>
+          <p class="dash-hvorfor" id="dash-hvorfor" hidden></p>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Situationer: faste indgange, sekundære til det personlige overblik øverst (Rasmus 9. dec.: genveje fjernet) -->
+    <section class="situationer-sektion" aria-labelledby="situation-overskrift">
+      <div class="container">
+        <h2 id="situation-overskrift" class="mb-5">Leder du efter noget andet?</h2>
+        <ul id="situationer" class="sit-gitter no-max-width"></ul>
+      </div>
+    </section>
+    <!-- Antydning af resten af minSU, som ikke er bygget (Rasmus 9. dec.). Skitsen er kun visuel. -->
+    <section class="mere" aria-labelledby="mere-titel">
+      <div class="container">
+        <div class="mere-skitse" aria-hidden="true">
+          <div class="mere-blok"><h3 class="mere-blok-titel">Dine seneste breve</h3><ul class="mere-raekker no-max-width"><li><span class="mere-ikon"></span><span class="mere-linjer"><i style="width:70%"></i><i style="width:40%"></i></span></li><li><span class="mere-ikon"></span><span class="mere-linjer"><i style="width:55%"></i><i style="width:35%"></i></span></li><li><span class="mere-ikon"></span><span class="mere-linjer"><i style="width:62%"></i><i style="width:45%"></i></span></li></ul></div>
+          <div class="mere-blok"><h3 class="mere-blok-titel">Udbetalinger</h3><ul class="mere-raekker no-max-width"><li><span class="mere-ikon"></span><span class="mere-linjer"><i style="width:48%"></i><i style="width:30%"></i></span></li><li><span class="mere-ikon"></span><span class="mere-linjer"><i style="width:52%"></i><i style="width:30%"></i></span></li><li><span class="mere-ikon"></span><span class="mere-linjer"><i style="width:45%"></i><i style="width:30%"></i></span></li></ul></div>
+        </div>
+        <div class="mere-besked">
+          <h2 id="mere-titel" class="mere-titel">Resten af minSU er ikke en del af prototypen</h2>
+          <p>Studieprototype fra et bachelorprojekt. Ikke en officiel løsning fra Udbetaling Danmark. Alle data er opdigtede. Den rigtige SU-side er <a href="https://www.su.dk">su.dk</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-kort" aria-label="Sidefod"></footer>
+
+  <script src="data/freja.js?v=202612091145"></script>
+  <script src="js/scenarie.js?v=202612091145"></script>
+  <script src="js/demo.js?v=202612091145"></script>
+  <script src="js/topnav.js?v=202612091145"></script>
+  <script src="js/fribeloeb-regler.js?v=202612091145"></script>
+  <script src="js/forside.js?v=202612091145"></script>
+  <script src="assets/fds/js/dkfds.min.js"></script>
+  <script>DKFDS.init();</script>
+</body>
+</html>

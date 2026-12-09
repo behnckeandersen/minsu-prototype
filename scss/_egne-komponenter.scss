@@ -1942,6 +1942,9 @@ ul.demo-faner { display: flex; list-style: none; margin: 0; padding: 0;
 .demo-prik { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(#fff, 0.3);
     font-size: 1.3rem; font-weight: 600; color: $d-daempet !important; text-decoration: none; }
 .demo-prik.aktiv { background: $d-tekst; border-color: $d-tekst; color: $d-bg !important; }
+.demo-info { display: none; width: 30px; height: 30px; flex: none; place-items: center; margin-left: 12px; align-self: center; border-radius: 50%;
+    border: 1px solid rgba(#fff, 0.3); font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 1.5rem; color: $d-daempet !important; text-decoration: none;
+    @include mixins.media-breakpoint-down(md) { display: grid; } }
 
 dialog.demo-intro { border: 0; padding: func.units(6); max-width: 56rem; width: calc(100% - #{func.units(8)}); background: $d-flade; color: $d-tekst;
     border-radius: 4px; border: 1px solid rgba(#fff, 0.35); border-top: 4px solid $d-acc;

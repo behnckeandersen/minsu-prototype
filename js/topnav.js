@@ -5,7 +5,7 @@
   if (!header) return;
   var her = location.pathname.split("/").pop() || "index.html";
   var PUNKTER = [
-    { navn: "Overblik", href: "./", sider: ["index.html", ""] },
+    { navn: "Overblik", href: "forside.html", sider: ["forside.html"] },
     { navn: "Min ansøgning", href: "ansoegning.html", sider: ["ansoegning.html"] },
     { navn: "Mine klip", href: "klip-b.html", sider: ["klip-b.html"] },
     { navn: "Fribeløb", href: "fribeloeb.html", sider: ["fribeloeb.html"] },

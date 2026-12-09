@@ -6,7 +6,7 @@
     "build:css": "sass --no-source-map --style=compressed --load-path=node_modules scss/minsu.scss css/minsu.css",
     "copy:assets": "rm -rf assets/fds && mkdir -p assets/fds && cp -r node_modules/dkfds/dist/fonts node_modules/dkfds/dist/img node_modules/dkfds/dist/js assets/fds/",
     "build": "npm run copy:assets && npm run build:css",
-    "bump": "v=$(date +%Y%m%d%H%M) && sed -i -E \"s#\\\\?v=[0-9]+\\\"#?v=$v\\\"#g\" index.html klip-b.html fribeloeb.html ansoegning.html start.html"
+    "bump": "v=$(date +%Y%m%d%H%M) && sed -i -E \"s#\\\\?v=[0-9]+\\\"#?v=$v\\\"#g\" index.html forside.html klip-b.html fribeloeb.html ansoegning.html"
   },
   "devDependencies": {
     "dkfds": "11.3.0",
