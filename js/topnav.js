@@ -47,10 +47,15 @@
   besked.className = "ikke-bygget";
   besked.setAttribute("role", "status");
   document.body.appendChild(besked);
-  var skjul;
+  var skjul, sidsteLink = null;
+  // Skjul beskeden og giv linket sit udseende tilbage (Rasmus 9. dec.).
+  function skjulBesked() {
+    besked.classList.toggle("vis", false);
+    if (sidsteLink) { sidsteLink.classList.toggle("ikke-bygget-link", false); sidsteLink = null; }
+  }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
-    besked.classList.toggle("vis", false);  // klik et andet sted skjuler beskeden
+    skjulBesked();  // klik et andet sted skjuler beskeden
     if (!a) return;
     var id = a.getAttribute("href").slice(1);
     if (!id || document.getElementById(id)) return;
@@ -68,10 +73,10 @@
     besked.style.left = venstre + "px"; besked.style.top = top + "px";
     besked.classList.add("vis");
     // Linket ser deaktiveret ud, så man kan se, hvad beskeden handler om (Rasmus 9. dec.).
-    a.classList.add("ikke-bygget-link");
-    window.addEventListener("scroll", function () { besked.classList.toggle("vis", false); }, { once: true, passive: true });
+    a.classList.add("ikke-bygget-link"); sidsteLink = a;
+    window.addEventListener("scroll", skjulBesked, { once: true, passive: true });
     clearTimeout(skjul);
-    skjul = setTimeout(function () { besked.classList.remove("vis"); besked.textContent = ""; }, 3500);
+    skjul = setTimeout(function () { skjulBesked(); besked.textContent = ""; }, 3500);
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("aaben")) { saet(false); knap.focus(); } });
 })();
