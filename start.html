@@ -21,7 +21,7 @@
   </header>
   <main id="main-content" class="container demo-start-in">
     <h1>Et minSU, der tilpasser sig den studerende</h1>
-    <p class="demo-lead">Prototypen er et udsnit af et fuldt redesign af minSU. Den viser tre situationer for den samme studerende, Freja.</p>
+    <p class="demo-lead">Prototypen er et udsnit af et fuldt redesign af minSU, hvor forsiden tilpasser sig den studerende med generativ UI. For at vise det har prototypen tre indgange: de tre situationer, som personaen Freja møder i projektets brugerrejse.</p>
     <p class="demo-lead2">Fordi det er et udsnit, er ikke alle dele af platformen bygget. Det, der ikke er med, er markeret.</p>
     <p class="demo-lead2">Hvert scenarie starter på forsiden af minSU, ligesom når den studerende logger ind. Derfra finder du selv vej videre.</p>
     <h2 class="demo-start-h2">Vælg et scenarie</h2>
@@ -40,7 +40,7 @@
         { titel: "Hvor meget mere må jeg tjene?", tekst: "minSU gør opmærksom på, at fribeløbet er tæt på, og hjælper med, hvad man kan gøre." }
       ];
       document.getElementById("demo-kort").innerHTML = SC.map(function (s, i) {
-        return '<li><a class="demo-kort" href="index.html?scenarie=' + (i + 1) + '&amp;intro=1">' +
+        return '<li><a class="demo-kort" href="index.html?scenarie=' + (i + 1) + '">' +
           '<span class="demo-kort-nr">Scenarie ' + (i + 1) + '</span>' +
           '<h3 class="demo-kort-titel">' + s.titel + '</h3>' +
           '<span class="demo-kort-tekst">' + s.tekst + '</span>' +
