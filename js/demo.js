@@ -20,10 +20,13 @@
       return '<li><a class="demo-fane' + (on ? ' aktiv' : '') + '" href="' + url(i + 1) + '"' + (on ? ' aria-current="true"' : '') + '>' + (i + 1) + '. ' + s.bar + '</a></li>';
     }).join("") + '</ul>' +
     '<a class="demo-om" href="start.html">Om prototypen</a>' +
-    '<div class="demo-mobil">' +
-      (nr > 1 ? '<a class="demo-pil" href="' + url(nr - 1) + '" aria-label="Forrige tidspunkt">‹</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
-      '<a class="demo-mobil-tekst" href="start.html">' + SC[nr - 1].bar + '</a>' +
-      (nr < 3 ? '<a class="demo-pil" href="' + url(nr + 1) + '" aria-label="Næste tidspunkt">›</a>' : '<span class="demo-pil" aria-hidden="true"></span>') +
+    '<ul class="demo-mobil no-max-width">' + SC.map(function (s, i) {
+      var n = i + 1;
+      // Rasmus 9. dec.: aktivt tidspunkt = pille med tal + tekst, de andre = prik med tal.
+      return n === nr
+        ? '<li class="demo-li-pille"><a class="demo-pille" href="' + url(n) + '" aria-current="true"><span class="demo-nr" aria-hidden="true">' + n + '</span><span class="demo-pille-tekst">' + s.bar + '</span></a></li>'
+        : '<li><a class="demo-prik" href="' + url(n) + '" aria-label="' + n + '. ' + s.bar + '">' + n + '</a></li>';
+    }).join("") + '</ul>' +
     '</div></div>';
   var skip = document.querySelector(".skipnav");
   if (skip) skip.after(bar); else document.body.prepend(bar);
