@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>minSU – Om prototypen</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/minsu.css?v=202612091009">
+</head>
+<body class="demo-start">
+  <a class="skipnav" href="#main-content">Gå til sidens indhold</a>
+  <header class="demo-start-hoved">
+    <div class="container demo-start-hoved-in">
+      <span class="demo-logo" aria-label="minSU">min<span class="logo-su">SU</span></span>
+      <span class="demo-start-mrk">Prototype · bachelorprojekt</span>
+    </div>
+  </header>
+  <main id="main-content" class="container demo-start-in">
+    <h1>Et minSU, der tilpasser sig den studerende</h1>
+    <p class="demo-lead">Prototypen er et udsnit af et fuldt redesign af minSU. Den viser tre situationer for den samme studerende, Freja.</p>
+    <p class="demo-lead2">Fordi det er et udsnit, er ikke alle dele af platformen bygget. Det, der ikke er med, er markeret.</p>
+    <h2 class="demo-start-h2">Vælg et scenarie</h2>
+    <ul class="demo-kort-liste no-max-width" id="demo-kort"></ul>
+    <p class="demo-selv"><a href="index.html">Udforsk prototypen selv <span aria-hidden="true">→</span></a></p>
+    <p class="demo-fod">Studieprototype fra et bachelorprojekt. Ikke en officiel løsning fra Udbetaling Danmark. Alle data er opdigtede. Den rigtige SU-side er <a href="https://www.su.dk">su.dk</a>.</p>
+  </main>
+  <script src="data/freja.js?v=202612091009"></script>
+  <script src="js/scenarie.js?v=202612091009"></script>
+  <script>
+    // Byg scenariekortene ud fra demo-teksterne (samme kilde som baren) uden at vise baren her.
+    (function () {
+      var SC = [
+        { titel: "Hvor langt er min ansøgning?", tekst: "minSU viser, hvor langt ansøgningen er, og hvornår pengene kommer." },
+        { titel: "Rækker mine klip?", tekst: "Den studerende vil vide, om klippene rækker til hele forløbet. minSU lader hende afprøve det." },
+        { titel: "Hvor meget mere må jeg tjene?", tekst: "minSU gør opmærksom på, at fribeløbet er tæt på, og hjælper med, hvad man kan gøre." }
+      ];
+      document.getElementById("demo-kort").innerHTML = SC.map(function (s, i) {
+        return '<li><a class="demo-kort" href="index.html?scenarie=' + (i + 1) + '&amp;intro=1">' +
+          '<span class="demo-kort-nr">Scenarie ' + (i + 1) + '</span>' +
+          '<h3 class="demo-kort-titel">' + s.titel + '</h3>' +
+          '<span class="demo-kort-tekst">' + s.tekst + '</span>' +
+          '<span class="demo-kort-pil" aria-hidden="true">→</span></a></li>';
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

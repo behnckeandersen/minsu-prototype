@@ -13,41 +13,5 @@
   window.SCENARIE_NR = nr;
   window.PROTOTYPE_DATA = S[nr];
 
-  // Knap og boks i headeren
-  var inner = document.querySelector(".solution-info-inner");
-  if (!inner) return;
-  var wrap = document.createElement("div");
-  wrap.className = "scenarie-vaelger";
-  wrap.innerHTML =
-    '<button type="button" class="function-link scenarie-knap" aria-expanded="false" aria-controls="scenarie-boks">' +
-      'Scenarie ' + nr +
-    '</button>' +
-    '<div class="scenarie-boks" id="scenarie-boks" hidden>' +
-      '<ul class="scenarie-liste" aria-label="Scenarie"></ul>' +
-    '</div>';
-  inner.appendChild(wrap);
-
-  var knap = wrap.querySelector(".scenarie-knap");
-  var boks = wrap.querySelector(".scenarie-boks");
-  var liste = wrap.querySelector(".scenarie-liste");
-  Object.keys(S).forEach(function (n) {
-    var li = document.createElement("li");
-    var a = document.createElement("a");
-    a.className = "scenarie-valg" + (n === nr ? " valgt" : "");
-    a.href = location.pathname + "?scenarie=" + n;
-    if (n === nr) a.setAttribute("aria-current", "true");
-    a.innerHTML = '<span class="scenarie-nr">' + n + '</span>' + (S[n].kort || S[n].titel);
-    li.appendChild(a);
-    liste.appendChild(li);
-  });
-
-  function luk() { boks.hidden = true; knap.setAttribute("aria-expanded", "false"); }
-  knap.addEventListener("click", function (e) {
-    e.stopPropagation();
-    var aaben = boks.hidden;
-    boks.hidden = !aaben;
-    knap.setAttribute("aria-expanded", aaben ? "true" : "false");
-  });
-  document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) luk(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { luk(); knap.focus(); } });
+  // Scenarievælgeren i headeren er erstattet af demo-baren (js/demo.js), 9. dec. 2026.
 })();

@@ -1912,3 +1912,67 @@ ul.mere-raekker { list-style: none; margin: 0; padding: 0; background: #fff; bor
     p { margin: func.units(2) auto 0; font-size: 1.4rem; line-height: 2rem; color: #3F4A54; } }
 .mere-titel { margin: 0; font-size: 2rem; line-height: 1.3; color: #1a1a1a; }
 .footer-kort { display: none; }
+
+// ------------------------------------------------------------
+// Demo-lag til eksaminatorer (Rasmus 9. dec.): mørk udgave af FDS.
+// Næsten sort, neutral flade (ikke minSU's mørkeblå), orange accent fra logoet.
+// ------------------------------------------------------------
+$d-bg: #121417; $d-flade: #1D2126; $d-kant: #3A414A; $d-tekst: #F2F4F6; $d-daempet: #A9B2BC; $d-acc: #E08A55;
+.demo-bar { position: sticky; top: 0; z-index: 900; background: $d-bg; color: $d-tekst; border-bottom: 1px solid $d-kant; }
+.demo-bar-in { display: flex; align-items: stretch; min-height: 48px; }
+.demo-bar a { color: $d-tekst; &:focus { outline: 3px solid $d-acc; outline-offset: -3px; } }
+.demo-bar-mrk { display: flex; align-items: center; font-size: 1.4rem; font-weight: 600; color: $d-daempet !important; text-decoration: none;
+    padding-right: func.units(5); margin-right: func.units(2); border-right: 1px solid $d-kant;
+    @include mixins.media-breakpoint-down(md) { border-right: 0; padding-right: func.units(2); } }
+ul.demo-faner { display: flex; list-style: none; margin: 0; padding: 0;
+    > li { margin: 0; padding: 0; display: flex; &::before { content: none !important; } }
+    @include mixins.media-breakpoint-down(md) { display: none; } }
+.demo-fane { display: flex; align-items: center; padding: 4px func.units(4) 0; font-size: 1.4rem; font-weight: 600; color: $d-daempet !important;
+    text-decoration: none; border-bottom: 4px solid transparent;
+    &:hover { color: #fff !important; }
+    &.aktiv { color: #fff !important; border-bottom-color: $d-acc; } }
+.demo-om { margin-left: auto; display: flex; align-items: center; font-size: 1.4rem;
+    @include mixins.media-breakpoint-down(md) { display: none !important; } }
+.demo-mobil { display: none; flex: 1; align-items: center; justify-content: space-between;
+    @include mixins.media-breakpoint-down(md) { display: flex; } }
+.demo-pil { width: 44px; height: 44px; display: grid; place-items: center; font-size: 2.2rem; text-decoration: none; }
+.demo-mobil-tekst { font-size: 1.4rem; font-weight: 600; text-decoration: none; span { font-weight: 400; color: $d-daempet; } }
+
+dialog.demo-intro { border: 0; padding: func.units(6); max-width: 56rem; width: calc(100% - #{func.units(8)}); background: $d-flade; color: $d-tekst;
+    border-radius: 4px; border-top: 4px solid $d-acc;
+    &::backdrop { background: rgba(#000, 0.6); }
+    @include mixins.media-breakpoint-down(md) { margin: auto 0 0; width: 100%; max-width: 100%; border-radius: 4px 4px 0 0; padding: func.units(5); } }
+.demo-intro-over { margin: 0; font-size: 1.4rem; font-weight: 600; color: $d-daempet; }
+.demo-intro-titel { margin: func.units(1) 0 0; color: #fff; font-size: 2.4rem; &:focus { outline: none; } }
+p.demo-intro-tekst { margin: func.units(3) 0 0; color: $d-tekst; }
+.demo-knap { margin-top: func.units(5); background: $d-acc; color: $d-bg; font-weight: 600; font-size: 1.6rem; line-height: 2.4rem;
+    padding: func.units(2) func.units(5); border-radius: 4px;
+    &:hover { background: lighten($d-acc, 6%); } &:focus { outline: 3px solid #fff; outline-offset: 2px; } }
+
+body.demo-start { background: $d-bg; color: $d-tekst; min-height: 100vh;
+    a { color: $d-tekst; } a:focus { outline-color: $d-acc; }
+    h1, h2, h3 { color: #fff; } }
+.demo-start-hoved { border-bottom: 1px solid $d-kant; }
+.demo-start-hoved-in { display: flex; align-items: center; padding-top: func.units(4); padding-bottom: func.units(4); }
+.demo-logo { display: inline-flex; align-items: center; gap: 4px; font-size: 2.6rem; font-weight: 600; color: #fff; line-height: 1;
+    .logo-su { background: su.$su-orange; color: #fff; border-radius: 999px; padding: 0 9px; font-size: 2rem; line-height: 3rem; font-weight: 700; } }
+.demo-start-mrk { margin-left: auto; font-size: 1.4rem; color: $d-daempet; }
+.demo-start-in { padding-top: func.units(9); padding-bottom: func.units(9);
+    h1 { max-width: 20ch; margin: 0; } }
+p.demo-lead { font-size: 2rem; line-height: 3.2rem; color: $d-tekst; margin: func.units(5) 0 0; }
+p.demo-lead2 { color: $d-daempet; margin: func.units(3) 0 0; }
+.demo-start-h2 { margin: func.units(9) 0 func.units(4); font-size: 2.4rem; }
+ul.demo-kort-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: func.units(4);
+    @include mixins.media-breakpoint-up(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    > li { margin: 0; padding: 0; display: flex; &::before { content: none !important; } } }
+a.demo-kort { position: relative; flex: 1; display: block; background: $d-flade; border: 1px solid $d-kant; border-radius: 4px;
+    padding: func.units(5) func.units(5) func.units(9); text-decoration: none; color: $d-tekst; max-width: none;
+    &:hover { border-color: $d-daempet; .demo-kort-titel { text-decoration-thickness: 2px; } }
+    &:focus { outline: 3px solid $d-acc; outline-offset: 2px; } }
+.demo-kort-nr { display: block; font-size: 1.4rem; font-weight: 600; color: $d-daempet; }
+h3.demo-kort-titel { margin: func.units(1) 0 0; font-size: 2rem; line-height: 2.8rem; text-decoration: underline; text-underline-offset: 3px; }
+.demo-kort-tekst { display: block; margin-top: func.units(2); line-height: 2.4rem; }
+.demo-kort-pil { position: absolute; right: func.units(4); bottom: func.units(4); width: 32px; height: 32px; display: grid; place-items: center;
+    background: $d-acc; color: $d-bg; border-radius: 4px; font-weight: 700; }
+p.demo-selv { margin: func.units(6) 0 0; font-weight: 600; }
+p.demo-fod { margin: func.units(9) 0 0; padding-top: func.units(5); border-top: 1px solid $d-kant; font-size: 1.4rem; line-height: 2rem; color: $d-daempet; }
