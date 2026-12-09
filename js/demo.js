@@ -4,7 +4,7 @@
   var nr = +(window.SCENARIE_NR || 1);
   var SC = window.DEMO_SCENARIER = [
     { kort: "Ansøgning", bar: "August, har søgt SU", titel: "Hvor langt er min ansøgning?", tid: "August, lige optaget", tekst: "Freja er optaget på sin uddannelse og søgte SU i går." },
-    { kort: "Klip", bar: "Januar, overvejer forløbet", titel: "Rækker mine klip?", tid: "Januar, fire måneder inde", tekst: "Freja har læst i fire måneder og overvejer sit videre forløb." },
+    { kort: "Klip", bar: "Januar, overvejer SU-klip", titel: "Rækker mine klip?", tid: "Januar, fire måneder inde", tekst: "Freja har læst i fire måneder og overvejer sit videre forløb." },
     { kort: "Fribeløb", bar: "November, tæt på fribeløbet", titel: "Hvor meget mere må jeg tjene?", tid: "November, andet studieår", tekst: "Freja har haft job ved siden af og har tjent næsten hele sit fribeløb." }
   ];
   var url = function (n) { return "index.html?scenarie=" + n + "&intro=1"; };
