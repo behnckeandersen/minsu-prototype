@@ -340,7 +340,7 @@ button.klip {
 // Scenarievælger i headeren (kun til test af prototypen)
 // ------------------------------------------------------------
 .solution-info-inner { position: relative; }
-.solution-info-inner .additional-info { margin-left: auto; }
+.solution-info-inner .solution-heading { margin-right: auto; }
 .scenarie-vaelger {
     margin-left: func.units(5);
     align-self: center;
